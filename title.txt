@@ -1,0 +1,6 @@
+---
+title: Reporte técnico: Sistema de acoplamiento molecular
+subtitle: Trabajo Terminal No. 2015-A043
+authors: Inés A. Almanza Román, Daniel Espinosa Galindo, Jesús A. Fernandez Flores
+language: es-MX
+...

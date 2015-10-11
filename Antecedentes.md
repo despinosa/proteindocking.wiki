@@ -4,7 +4,7 @@ El presente trabajo se enfoca en el análisis de algunas moléculas esenciales y
 En bioinformática comunmente se requiere ubicar precisamente la posición de cada uno de los átomos de las biomoléculas estudiadas. Existen dos principales maneras de realizar esto:
 
 1. Coordenadas cartesianas $(x, y, z)$: Definir las coordenadas cartesianas de todos los átomos presentes.
-2. Coordenadas internas: En estas la posición del átomo es descrita de manera relativa en cómo está posicionada a los demás átomos. Dichas coordenadas usualmente son escritas como una matriz-Z (Z-matrix). La matriz-Z contiene una línea por cada átomo en el sistema.
+2. Coordenadas internas: En estas la posición del átomo es descrita de manera relativa en cómo está posicionada a los demás átomos. Dichas coordenadas usualmente son escritas como una matriz-Z (_Z-matrix_). La matriz-Z contiene una línea por cada átomo en el sistema.
 
 ![Conformación alternada del etano.](img/etano.png)
 
@@ -38,7 +38,9 @@ Un aminoácido es una molécula orgánica con un grupo amino (-NH2) y un grupo c
 Todos los aminoácidos componentes de las proteínas son L-alfa-aminoácidos. Esto significa que el grupo amino está unido al carbono contiguo al grupo carboxilo (carbono alfa) o, dicho de otro modo, que tanto el carboxilo como el amino están unidos al mismo carbono; además, a este carbono alfa se unen un hidrógeno y una cadena (habitualmente denominada cadena lateral o radical R) de estructura variable, que determina la identidad y las propiedades de cada uno de los diferentes aminoácidos. Existen cientos de radicales por lo que se conocen cientos de aminoácidos diferentes, pero sólo 22 forman parte de las proteínas y tienen codones específicos en el código genético.
 
 La unión de varios aminoácidos da lugar a cadenas llamadas péptidos o polipéptidos, que se denominan proteínas cuando la cadena polipeptídica supera una cierta longitud (entre 50 y 100 residuos aminoácidos, dependiendo de los autores) o la masa molecular total supera las 5000 uma y, especialmente, cuando tienen una estructura tridimensional estable definida.
-![Estructura básica de un aminoácido.](img/aminoácido.jpg)
+
+![Estructura básica de un aminoácido.](img/aminoacido.jpg)
+
 ## Proteína
 ## Ligando
 

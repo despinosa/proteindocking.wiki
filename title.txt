@@ -12,7 +12,7 @@ creator:
 - role: author
 - text: Jesús A. Fernandez Flores
 - role: drt
-- text: Dr. Jorge Luis Rosas Trigueros
+- text: Dr. Jorge L. Rosas Trigueros
 - role: drt
 - text: Dra. Rosaura Palma Orozco
 language: es-MX

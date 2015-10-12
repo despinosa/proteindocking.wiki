@@ -54,7 +54,7 @@ references:
   type: article-journal
   author:
   - family: Berman
-    given: H. M.
+    given: H.M.
   - family: Westbrook
     given: J.
   - family: Feng
@@ -77,6 +77,16 @@ references:
   issue: 28
   page: 235-242
   language: en-GB
+
+- id: laguna06
+  type: webpage
+  URL: http://laguna.fmedic.unam.mx/~3dmolvis/proteina/
+  accessed:
+    date-parts:
+    - - 2015
+      - 10
+      - 10
+  title: "Proteínas"
 
 - id: teodoro01
   type: article-journal
@@ -132,6 +142,26 @@ references:
   language: en-US
 
 - id: geppert10
+  type: paper-conference
+  author:
+  - family: Geppert
+    given: T.
+  - family: Proschak
+    given: E.
+  - family: Schneider
+    given: G.
+  issued:
+    date-parts:
+    - - 2010
+      - 7
+  title: 'Protein-protein docking by shape-complementarity and property matching'
+  container-title: Journal of Computational Chemistry
+  volume: 31
+  issue: 9
+  page: 1919-1928
+  language: en-US
+
+- id: chancon09
   type: paper-conference
   author:
   - family: Geppert

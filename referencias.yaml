@@ -1,0 +1,211 @@
+---
+references:
+- id: cohen04
+  type: article-journal
+  author:
+  - family: Cohen
+    given: J.
+  issued:
+    date-parts:
+    - - 2004
+      - 6
+  title: 'Bioinformatics—An Introduction for Computer Scientists'
+  container-title: ACM Computing Surveys
+  volume: 36
+  issue: 2
+  page: 122–158
+  language: en-US
+
+- id: pauling51
+  type: article-journal
+  author:
+  - family: Pauling
+    given: Linus
+  - family: Corey
+    given: Robert B.
+  - family: Branson
+    given: H. R.
+  issued:
+    date-parts:
+    - - 1951
+      - 2
+  title: 'The Structure of Proteins: Two Hydrogen-BondedHelical Configurations of the Polypeptide Chain'
+  container-title: ACM Computing Surveys
+  volume: 36
+  issue: 2
+  page: 122–158
+  language: en-US
+
+- id: tramontano06
+  type: book
+  author:
+  - family: Tramontano
+    given: Anna
+  issued:
+    date-parts:
+    - - 2006
+  title: 'Protein Structure Prediction, Concepts and Applications'
+  edition: 2
+  publisher: Wiley-VCH
+  publisher-place: Weinheim, Germany
+  language: en-GB
+
+- id: berman00
+  type: article-journal
+  author:
+  - family: Berman
+    given: H. M.
+  - family: Westbrook
+    given: J.
+  - family: Feng
+    given: Z.
+  - family: Gilliland
+    given: G.
+  - family: Bhat
+    given: T.N.
+  - family: Weissig
+    given: H.
+  - family: Shindyalov
+    given: I.N.
+  - family: Bourne
+    given: P.E.
+  issued:
+    date-parts:
+    - - 2000
+  title: 'The Protein Data Bank'
+  container-title: Nucleic Acids Research
+  issue: 28
+  page: 235-242
+  language: en-GB
+
+- id: teodoro01
+  type: article-journal
+  author:
+  - family: Teodoro
+    given: M. L.
+  - family: Philips
+    given: G. N.
+  - family: Kavraki
+    given: L. E.
+  issued:
+    date-parts:
+    - - 2001
+  title: 'Molecular docking: A problem with thousands of degrees of freedom'
+  container-title: IEEE International Conference on Robotics and Automation
+  volume: 8
+  issue: 1
+  page: 960-966
+  language: en-US
+
+- id: leach01
+  type: book
+  author:
+  - family: Leach
+    given: C.
+  issued:
+    date-parts:
+    - - 2001
+  title: 'Molecular Modelling, Principles and Applications'
+  edition: 2
+  publisher: Pearson Education
+  publisher-place: Harlow, England
+  language: en-GB
+
+- id: bajaj11
+  type: paper-conference
+  author:
+  - family: Bajaj
+    given: C.
+  - family: Chowdhury
+    given: R.
+  - family: Siddavanahalli
+    given: V.
+  issued:
+    date-parts:
+    - - 2011
+      - 1
+  title: 'F2Dock: fast Fourier protein-protein docking'
+  container-title: IEEE/ACM. Trans. Comput. Biol. Bioinform.
+  volume: 8
+  issue: 1
+  page: 45-58
+  language: en-US
+
+- id: geppert10
+  type: paper-conference
+  author:
+  - family: Geppert
+    given: T.
+  - family: Proschak
+    given: E.
+  - family: Schneider
+    given: G.
+  issued:
+    date-parts:
+    - - 2010
+      - 7
+  title: 'Protein-protein docking by shape-complementarity and property matching'
+  container-title: Journal of Computational Chemistry
+  volume: 31
+  issue: 9
+  page: 1919-1928
+  language: en-US
+
+- id: morris98
+  type: article-journal
+  author:
+  - family: Morris
+    given: Garrett M.
+  - family: Goodsell
+    given: David S.
+  - family: Halliday
+    given: Robert S.
+  - family: Huey
+    given: Ruth
+  - family: Hart
+    given: William E.
+  - family: Belew
+    given: Richard K.
+  - family: Olson
+    given: Arthur J.
+  issued:
+    date-parts:
+    - - 1998
+      - 11
+      - 15
+  title: 'Automated Docking Using a Lamarckian Genetic Algorithm and an Empirical Binding Free Energy Function'
+  container-title: Journal of Computational Chemistry
+  volume: 19
+  issue: 4
+  page: 1639–1662
+  language: en-US
+
+- id: hornby09
+  type: article-journal
+  author:
+  - family: Hornby
+    given: Gregory S.
+  issued:
+    date-parts:
+    - - 2009
+      - 7
+  title: 'The Age-Layered Population Structure (ALPS) Evolutionary Algorithm'
+  language: en-US
+  publisher: NASA Ames Research Center
+  publisher-place: Moffett Field, CA USA
+
+- id: klotz74
+  type: article-journal
+  author:
+  - family: Klotz
+    given: Irving M.
+  issued:
+    date-parts:
+    - - 1974
+      - 12
+  title: 'Protein Interactions with Small Molecules'
+  container-title: Accounts of Chemical Research
+  volume: 7
+  page: 162-168
+  language: en-US
+...

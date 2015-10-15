@@ -141,6 +141,22 @@ references:
   page: 45-58
   language: en-US
 
+- id: levitt01
+  type: paper-conference
+  author:
+  - family: Levitt
+    given: Micheal
+  issued:
+    date-parts:
+    - - 2001
+      - 5
+  title: 'The birth of computational structural biology'
+  container-title: nature structural biology
+  volume: 8
+  issue: 5
+  page: 392-393
+  language: en-US
+
 - id: geppert10
   type: paper-conference
   author:

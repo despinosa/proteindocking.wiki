@@ -240,6 +240,20 @@ references:
   publisher: NASA Ames Research Center
   publisher-place: Moffett Field, CA USA
 
+- id: sternberg01
+  type: book
+  author:  
+  - family: Sternberg
+    given: Michael J. E.
+  issued:
+    date-parts:
+    - - 1997
+  title: 'Protein Structure Prediction : A Practical Approach:'
+  edition: 1
+  publisher: Oxford
+  publisher-place:  London, UK
+  language: en-GB
+
 - id: klotz74
   type: article-journal
   author:

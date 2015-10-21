@@ -1,0 +1,1217 @@
+{
+	"auto_complete":
+	{
+		"selected_items":
+		[
+			[
+				"sle",
+				"sleep_timer"
+			],
+			[
+				"client",
+				"clients"
+			],
+			[
+				"print",
+				"print_addr"
+			],
+			[
+				"sock",
+				"sock_desc"
+			],
+			[
+				"clock",
+				"clock_t"
+			],
+			[
+				"clo",
+				"clock_t"
+			],
+			[
+				"cle",
+				"clients_deltat"
+			],
+			[
+				"clients_de",
+				"clients_deltat"
+			],
+			[
+				"old",
+				"old_time"
+			],
+			[
+				"ne",
+				"new_time"
+			],
+			[
+				"rea",
+				"read	(server.c)"
+			],
+			[
+				"time",
+				"time_t"
+			],
+			[
+				"clie",
+				"clients_time"
+			],
+			[
+				"cli",
+				"clients_time"
+			],
+			[
+				"soc",
+				"sock_desc"
+			],
+			[
+				"sl",
+				"sleep_time"
+			],
+			[
+				"ser",
+				"serv_desc"
+			],
+			[
+				"clients",
+				"clients_desc"
+			],
+			[
+				"tie",
+				"time_t"
+			],
+			[
+				"ar",
+				"argv"
+			],
+			[
+				"serv",
+				"serv_desc"
+			],
+			[
+				"int_",
+				"int_ptr"
+			],
+			[
+				"so",
+				"sock_id"
+			],
+			[
+				"pri",
+				"print_addr"
+			],
+			[
+				"arg",
+				"argv	(client.c)"
+			],
+			[
+				"par",
+				"PARENT_SERVER"
+			],
+			[
+				"answ",
+				"answers"
+			],
+			[
+				"ques",
+				"questions"
+			],
+			[
+				"encode",
+				"encode_name"
+			],
+			[
+				"upd",
+				"udp_sock"
+			],
+			[
+				"int_to",
+				"int_to_bitarray"
+			],
+			[
+				"enco",
+				"encode_address"
+			],
+			[
+				"Not",
+				"NotImplemented"
+			],
+			[
+				"en",
+				"endianness	(README.rst)"
+			],
+			[
+				"bit",
+				"bitarray"
+			],
+			[
+				"add",
+				"address"
+			],
+			[
+				"NOt",
+				"NotImplemented"
+			],
+			[
+				"dec",
+				"decode_question"
+			],
+			[
+				"decode",
+				"decode_question"
+			],
+			[
+				"q",
+				"qdcount"
+			],
+			[
+				"len",
+				"length"
+			],
+			[
+				"que",
+				"questions"
+			],
+			[
+				"label",
+				"label_len"
+			],
+			[
+				"labe",
+				"label_len"
+			],
+			[
+				"from",
+				"frombytes"
+			],
+			[
+				"deco",
+				"decode_header"
+			],
+			[
+				"dum",
+				"dump"
+			],
+			[
+				"form",
+				"form	Tag"
+			],
+			[
+				"al",
+				"align	(index.html)"
+			],
+			[
+				"fo",
+				"for	for (…) {…} (Improved Native For-Loop)"
+			],
+			[
+				"for",
+				"for	for (…) {…}"
+			],
+			[
+				"o",
+				"open"
+			],
+			[
+				"se",
+				"server"
+			],
+			[
+				"Clo",
+				"Clock"
+			],
+			[
+				"sc",
+				"score"
+			],
+			[
+				"remo",
+				"removed"
+			],
+			[
+				"car",
+				"card1_idimg"
+			],
+			[
+				"card",
+				"card2_idimg"
+			],
+			[
+				"so_",
+				"socket_"
+			],
+			[
+				"sche",
+				"schedule_once"
+			],
+			[
+				"remove",
+				"remove_pair"
+			],
+			[
+				"img",
+				"img_id"
+			],
+			[
+				"sen",
+				"send"
+			],
+			[
+				"Serv",
+				"ServidorWeb"
+			],
+			[
+				"Server",
+				"ServerSocket"
+			],
+			[
+				"inde",
+				"indexOf"
+			],
+			[
+				"re",
+				"req"
+			],
+			[
+				"prin",
+				"println"
+			],
+			[
+				"h",
+				"html"
+			],
+			[
+				"Ser",
+				"ServidorWeb"
+			],
+			[
+				"Buffe",
+				"BufferedOutputStream"
+			],
+			[
+				"S",
+				"Socket"
+			],
+			[
+				"send",
+				"send_files"
+			],
+			[
+				"st",
+				"start_1p"
+			],
+			[
+				"grid",
+				"GridLayout"
+			],
+			[
+				"flip",
+				"flip_back"
+			],
+			[
+				"Bo",
+				"BoxLayout"
+			],
+			[
+				"A",
+				"AKNOWLEDGE"
+			],
+			[
+				"sema",
+				"games_sema"
+			],
+			[
+				"rec",
+				"recv"
+			],
+			[
+				"_",
+				"_file"
+			],
+			[
+				"G",
+				"GridLayout"
+			],
+			[
+				"bo",
+				"BoxLayout"
+			],
+			[
+				"Memorama",
+				"MemoramaApp"
+			],
+			[
+				"Fli",
+				"flip_back"
+			],
+			[
+				"id",
+				"id_img"
+			],
+			[
+				"cd",
+				"cli_id"
+			],
+			[
+				"s",
+				"sizeof"
+			],
+			[
+				"cl",
+				"cli_id"
+			],
+			[
+				"ma",
+				"main	main()"
+			],
+			[
+				"in",
+				"inc	#include \"…\""
+			],
+			[
+				"Memo",
+				"MemoramaApp"
+			],
+			[
+				"fli",
+				"flip_back"
+			],
+			[
+				"archi",
+				"archivos"
+			],
+			[
+				"arch",
+				"archivo"
+			],
+			[
+				"if",
+				"ifmain	if __name__ == '__main__'"
+			],
+			[
+				"c",
+				"Carta"
+			],
+			[
+				"Data",
+				"DatagramPacket"
+			],
+			[
+				"t",
+				"t	test"
+			],
+			[
+				"tr",
+				"try"
+			],
+			[
+				"Da",
+				"DatagramPacket"
+			],
+			[
+				"pr",
+				"println"
+			],
+			[
+				"std",
+				"std_logic_vector"
+			],
+			[
+				"pro",
+				"prog_counter"
+			],
+			[
+				"ent",
+				"entity"
+			],
+			[
+				"pac",
+				"package"
+			],
+			[
+				"arc",
+				"architecture"
+			],
+			[
+				"pass",
+				"password"
+			],
+			[
+				"de",
+				"n_devs"
+			],
+			[
+				"do",
+				"double"
+			],
+			[
+				"co",
+				"cout"
+			],
+			[
+				"e",
+				"end1"
+			],
+			[
+				"proble",
+				"problem"
+			],
+			[
+				"op",
+				"operations"
+			],
+			[
+				"cons",
+				"consumptions"
+			],
+			[
+				"clk",
+				"clk_in"
+			],
+			[
+				"enroll",
+				"enrollment"
+			],
+			[
+				"max",
+				"max_length"
+			],
+			[
+				"ra",
+				"raw_input"
+			],
+			[
+				"po",
+				"problems"
+			]
+		]
+	},
+	"buffers":
+	[
+		{
+			"file": "0. Introducción.md",
+			"settings":
+			{
+				"buffer_size": 1327,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "referencias.yaml",
+			"settings":
+			{
+				"buffer_size": 5043,
+				"line_ending": "Unix"
+			}
+		}
+	],
+	"build_system": "",
+	"build_system_choices":
+	[
+		[
+			[
+				[
+					"Packages/C++/C++ Single File.sublime-build",
+					""
+				],
+				[
+					"Packages/C++/C++ Single File.sublime-build",
+					"Run"
+				]
+			],
+			[
+				"Packages/C++/C++ Single File.sublime-build",
+				"Run"
+			]
+		],
+		[
+			[
+				[
+					"Packages/Java/Ant.sublime-build",
+					""
+				],
+				[
+					"Packages/Java/JavaC.sublime-build",
+					""
+				]
+			],
+			[
+				"Packages/Java/JavaC.sublime-build",
+				""
+			]
+		],
+		[
+			[
+				[
+					"Packages/Makefile/Make.sublime-build",
+					""
+				],
+				[
+					"Packages/Makefile/Make.sublime-build",
+					"Clean"
+				],
+				[
+					"Packages/Markdown Preview/Markdown.sublime-build",
+					""
+				],
+				[
+					"Packages/SublimeREPL/sublimerepl_build_system_hack.sublime-build",
+					""
+				]
+			],
+			[
+				"Packages/Markdown Preview/Markdown.sublime-build",
+				""
+			]
+		],
+		[
+			[
+				[
+					"Packages/Python/Python.sublime-build",
+					""
+				],
+				[
+					"Packages/Python/Python.sublime-build",
+					"Syntax Check"
+				]
+			],
+			[
+				"Packages/Python/Python.sublime-build",
+				""
+			]
+		]
+	],
+	"build_varint": "",
+	"command_palette":
+	{
+		"height": 87.0,
+		"last_filter": "remop",
+		"selected_items":
+		[
+			[
+				"remop",
+				"Package Control: Remove Package"
+			],
+			[
+				"insp",
+				"Package Control: Install Package"
+			],
+			[
+				"pacins",
+				"Package Control: Install Package"
+			],
+			[
+				"pac",
+				"Package Control: Install Package"
+			],
+			[
+				"p",
+				"Pandoc"
+			],
+			[
+				"pp",
+				"Preferences: Package Control Settings – Default"
+			],
+			[
+				"o",
+				"Package Control: Upgrade/Overwrite All Packages"
+			],
+			[
+				"pref",
+				"Preferences: Browse Packages"
+			],
+			[
+				"",
+				"About"
+			],
+			[
+				"pa",
+				"Pandoc"
+			],
+			[
+				"pan",
+				"Pandoc"
+			],
+			[
+				"pand",
+				"Pandoc"
+			],
+			[
+				"inst",
+				"Package Control: Install Package"
+			]
+		],
+		"width": 486.0
+	},
+	"console":
+	{
+		"height": 126.0,
+		"history":
+		[
+			"pandoc"
+		]
+	},
+	"distraction_free":
+	{
+		"menu_visible": true,
+		"show_minimap": false,
+		"show_open_files": true,
+		"show_tabs": false,
+		"side_bar_visible": true,
+		"status_bar_visible": false
+	},
+	"expanded_folders":
+	[
+		"/Users/supernaut/Documents/proteindocking.wiki",
+		"/Users/supernaut/Documents/proteindocking.wiki/img"
+	],
+	"file_history":
+	[
+		"/Users/supernaut/Documents/proteindocking.wiki/Makefile",
+		"/Users/supernaut/Documents/instru/projectreport.md",
+		"/Users/supernaut/Documents/proteindocking.wiki/abstract.tex",
+		"/Users/supernaut/Documents/proteindocking.wiki/4. Aproximaciones previas.md",
+		"/Users/supernaut/Documents/proteindocking.wiki/3. Planteamiento del problema.md",
+		"/Users/supernaut/Documents/proteindocking.wiki/2. Bioinformática.md",
+		"/Users/supernaut/Documents/proteindocking.wiki/1. Fundamento científico.md",
+		"/Users/supernaut/Documents/proteindocking.wiki/0. Introducción.md",
+		"/Users/supernaut/Documents/bio/prac6/p6_proteins.mdown",
+		"/Users/supernaut/Developer/proteindocking.wiki/referencias.yaml",
+		"/Users/supernaut/Developer/proteindocking.wiki/4. Aproximaciones previas.md",
+		"/Users/supernaut/Developer/proteindocking.wiki/1. Fundamento científico.md",
+		"/Users/supernaut/Developer/proteindocking.wiki/2. Bioinformática.md",
+		"/Users/supernaut/Developer/proteindocking.wiki/3. Planteamiento del problema.md",
+		"/Users/supernaut/Developer/proteindocking.wiki/0. Introducción.md",
+		"/Users/supernaut/Developer/proteindocking.wiki/abstract.tex",
+		"/Users/supernaut/Developer/proteindocking.wiki/Makefile",
+		"/Users/supernaut/Developer/redes2/pairs/makefile",
+		"/Users/supernaut/.pandoc/templates/default.latex",
+		"/Users/supernaut/Downloads/SistemasDistribuidos/prac1.mdown",
+		"/Users/supernaut/Developer/proteindocking.wiki/9. Referencias.md",
+		"/Users/supernaut/Developer/proteindocking.wiki/abstract.txt",
+		"/Users/supernaut/Developer/proteindocking.wiki/title.txt",
+		"/Users/supernaut/Developer/proteindocking.wiki/Introducción.md",
+		"/Users/supernaut/Developer/proteindocking.wiki/Introducción.md",
+		"/Users/supernaut/Developer/proteindocking.wiki/5. Solución propuesta.md",
+		"/Users/supernaut/Developer/proteindocking.wiki/8. Conclusiones.md",
+		"/Users/supernaut/Developer/proteindocking.wiki/Referencias.md",
+		"/Users/supernaut/Developer/proteindocking.wiki/Diseño.md",
+		"/Users/supernaut/Developer/proteindocking.wiki/Análisis.md",
+		"/Users/supernaut/Developer/proteindocking.wiki/Bioinformática.md",
+		"/Users/supernaut/Developer/proteindocking.wiki/Aproximaciones previas.md",
+		"/Users/supernaut/Developer/proteindocking.wiki/Fundamento científico.md",
+		"/Users/supernaut/Developer/proteindocking.wiki/Fundamento científico.md",
+		"/Users/supernaut/Developer/proteindocking.wiki/Soluciones previas.md",
+		"/Users/supernaut/Developer/proteindocking.wiki/01. Antecedentes.md",
+		"/Users/supernaut/Documents/bio/prac6/data/1HHO.pdb",
+		"/System/Library/Sandbox/rootless.conf",
+		"/Users/supernaut/Developer/proteindocking.wiki/reportetecnico.tex",
+		"/Users/supernaut/Developer/proteindocking.wiki/Antecedentes.md",
+		"/Users/supernaut/Library/Application Support/Sublime Text 3/Packages/Default/Preferences.sublime-settings",
+		"/Users/supernaut/Documents/bio/prac9/p9_pymol.mdown",
+		"/Users/supernaut/Library/Application Support/Sublime Text 3/Packages/User/Preferences.sublime-settings",
+		"/Users/supernaut/Library/Application Support/Sublime Text 3/Packages/Markdown Preview/MarkdownPreview.sublime-settings",
+		"/Users/supernaut/Library/Application Support/Sublime Text 3/Packages/MarkdownEditing/Bold and Italic Markers.tmPreferences",
+		"/Users/supernaut/Library/Application Support/Sublime Text 3/Packages/MarkdownEditing/README.md",
+		"/Users/supernaut/Documents/bio/prac9/p9_pymol.pdf",
+		"/Users/supernaut/Developer/distribuidos/berkeley/client.c",
+		"/Users/supernaut/Developer/distribuidos/berkeley/server.c",
+		"/Users/supernaut/Documents/distribuidos/tarea1.mdown",
+		"/Users/supernaut/Documents/bio/prac8/p8_alignment.mdown",
+		"/Volumes/llave/distribuidos/berkeley/client.c",
+		"/Users/supernaut/Developer/distribuidos/timesync/server.c",
+		"/Users/supernaut/Developer/distribuidos/timesync/client.c",
+		"/Users/supernaut/Library/Application Support/Sublime Text 3/Packages/User/Default (OSX).sublime-keymap",
+		"/Users/supernaut/Library/Application Support/Sublime Text 3/Packages/Default/Default (OSX).sublime-keymap",
+		"/Users/supernaut/Developer/distribuidos/berkeley/test.c",
+		"/Users/supernaut/Google Drive/otro/curriculum.mdown",
+		"/Users/supernaut/Downloads/01-rc.cir",
+		"/Volumes/WD 1T/daniel/movies/Avengers Age of Ultron (2015) [1080p]/avengers-age-of-ultron.srt",
+		"/Users/supernaut/Developer/distribuidos/berkeley/hashtable.c",
+		"/Users/supernaut/Downloads/escuela/redes2/bucketsort_base/server2.c",
+		"/Users/supernaut/Google Drive/client.c",
+		"/Volumes/WD 1T/daniel/music/playlists/Unknown Artist - .m3u",
+		"/Users/supernaut/Documents/websec/proy1/lib/python2.7/site-packages/django/core/serializers/python.py",
+		"/Volumes/sda1/holi.txt",
+		"/Users/supernaut/Downloads/Amazon.com - Order 116-5182157-8141863.html",
+		"/Users/supernaut/Developer/redes2/dnsserver/dnsserver.py",
+		"/Users/supernaut/Developer/redes2/bucketsort/LinServer.cpp",
+		"/Users/supernaut/Developer/redes2/bucketsort/LinClient.cpp",
+		"/Users/supernaut/Downloads/bitarray-0.8.1/README.rst",
+		"/Users/supernaut/Developer/redes2/dnsserver/hosts",
+		"/Users/supernaut/Developer/redes2/dnsserver/resrecords.sql",
+		"/etc/pf.anchors/dnsserver.forwarding",
+		"/Users/supernaut/Developer/redes2/diccionario/backup/diccionario.txt",
+		"/Users/supernaut/Developer/redes2/diccionario/diccionario.txt",
+		"/etc/pf-dnsserver.conf",
+		"/etc/pf.conf",
+		"/Users/supernaut/sudo",
+		"/Users/supernaut/.Trash/reply.html",
+		"/Users/supernaut/Developer/redes2/servidor/index.html",
+		"/Users/supernaut/Developer/redes2/servidor/form_get.html",
+		"/Users/supernaut/Developer/redes2/servidor/form_post.html",
+		"/Users/supernaut/Downloads/redes2/calladito/ExamenAxel2doparcial/src/NodoServidor2/Files/dic_palabras.txt",
+		"/Users/supernaut/.bash_profile",
+		"/Users/supernaut/.bashrc",
+		"/Users/supernaut/.bash",
+		"/Volumes/DANIEL/ /Todas las Prácticas/Examen cliente/src/examen/cliente/Cliente.java",
+		"/Volumes/DANIEL/ /Todas las Prácticas/Examen cliente/build/classes/examen/cliente/Cliente.class",
+		"/Users/supernaut/Developer/redes2/diccionario/src/NodoServidor1/Files/dic_palabras.txt",
+		"/Users/supernaut/Library/Application Support/Sublime Text 3/Packages/Modific/Modific.sublime-settings",
+		"/Users/supernaut/Developer/redes2/Othelo/src/MiCanvas.java",
+		"/Users/supernaut/Developer/other/cov_matrix.py",
+		"/Users/supernaut/Documents/syssim/proy_final/reporte_sim.mdown",
+		"/Users/supernaut/Developer/redes2/pairs/PairsApp.py",
+		"/Users/supernaut/Developer/redes2/pairs/pairs.kv",
+		"/Users/supernaut/Developer/redes2/pairs/pairs_other.kv",
+		"/Users/supernaut/Library/Application Support/Sublime Text 3/Packages/User/Modific.sublime-settings",
+		"/Users/supernaut/Developer/redes2/other/cov_matrix.py",
+		"/Users/supernaut/Developer/redes2/pairs/serv/PairsApp.py",
+		"/Users/supernaut/Developer/redes2/pairs/serv/pairs_other.kv",
+		"/Users/supernaut/Developer/redes2/pairs/cli/PairsApp.py",
+		"/Users/supernaut/Developer/redes2/pairs/cli/pairs_other.kv",
+		"/Users/supernaut/Developer/redes2/eg/RMI2/Server.java",
+		"/Users/supernaut/Developer/redes2/eg/RMI2/Client.java",
+		"/Users/supernaut/Documents/liderazgo/reseña.mdown",
+		"/Users/supernaut/Documents/liderazgo/entrevista.mdown",
+		"/Users/supernaut/Developer/redes2/web/ServidorWeb.java",
+		"/Users/supernaut/Downloads/karelyacc.py",
+		"/Users/supernaut/Developer/redes2/servidorweb/untitled",
+		"/Users/supernaut/Developer/redes2/memorama/memorama.kv",
+		"/Users/supernaut/Documents/syssim/t2_syssim.mdown",
+		"/Users/supernaut/Developer/redes2/memorama/serv/servidor.py",
+		"/Users/supernaut/Developer/redes2/memorama/cli/MemoramaApp.py",
+		"/Users/supernaut/Documents/syssim/modelo.mdown",
+		"/Users/supernaut/Developer/redes2/multicast_c/mc_texto.c",
+		"/Users/supernaut/Library/Application Support/Sublime Text 3/Packages/Package Control/Package Control.sublime-settings",
+		"/Users/supernaut/Documents/syssim/t3_syssim.mdown",
+		"/Users/supernaut/Documents/dish.mdown",
+		"/Users/supernaut/Developer/redes2/memorama/test.c",
+		"/Users/supernaut/Developer/redes2/memorama/MemoramaApp.py",
+		"/Users/supernaut/Developer/redes2/memorama/servidor.py",
+		"/Users/supernaut/Documents/syssim/modelo.py",
+		"/Users/supernaut/Developer/redes2/memorama/memorama_ingame.kv",
+		"/Users/supernaut/Developer/redes2/eco_c/cli_eco.c",
+		"/Users/supernaut/Developer/redes2/memorama/Memorama.kv",
+		"/Users/supernaut/Developer/redes2/memorama/Memorama.kv.yaml",
+		"/Users/supernaut/Developer/redes2/carrito/src/supernaut/redes2/carrito/Galeria.java"
+	],
+	"find":
+	{
+		"height": 35.0
+	},
+	"find_in_files":
+	{
+		"height": 93.0,
+		"where_history":
+		[
+			"<open folders>",
+			"/Users/supernaut/Documents/imganal/example2",
+			""
+		]
+	},
+	"find_state":
+	{
+		"case_sensitive": true,
+		"find_history":
+		[
+			"\\newpage",
+			"\\newline",
+			"&",
+			"quad",
+			"medmuskip",
+			"\\>",
+			"and",
+			"newline",
+			"\n",
+			"\\hfill",
+			"evolutivos",
+			"péptidos",
+			"[hornby09]",
+			"[morris98]",
+			"[6]",
+			"[4]",
+			"[3]",
+			"[2]",
+			"[1]",
+			"[3]",
+			"[5]",
+			"edit",
+			"subt",
+			"delimiter",
+			",",
+			"[7]",
+			".",
+			"Oct",
+			"abs",
+			"maketitle",
+			"break",
+			"# ",
+			".\n",
+			"O",
+			"Ȧ",
+			"dot",
+			"folding",
+			",",
+			"# ",
+			"#",
+			"polipéptidos",
+			"##",
+			"polipéptidos",
+			"proteínas",
+			"\n				",
+			"&",
+			"parse_addr",
+			"serve",
+			"{ \"k",
+			"super+v",
+			"old_time",
+			"server_fd",
+			"gap",
+			"clients_time",
+			"q_clients",
+			"recv_time",
+			"converted",
+			"pos_neg",
+			"serv_addr",
+			"serv_desc",
+			"sleep_time",
+			"init",
+			"sleep_time",
+			"sleep",
+			"ntop",
+			"sockfd",
+			"p_int",
+			"_fd",
+			"sock_fd",
+			"sock_id",
+			"serv_id",
+			"current_time",
+			"serv_addr",
+			"cli_id",
+			"sock_id",
+			"new_sock_id",
+			"sock_id",
+			"result",
+			"reverse",
+			".",
+			"QTY2",
+			"\n",
+			"black",
+			"2",
+			"-",
+			"skuId",
+			"bestbuy",
+			"gb",
+			"self",
+			"encode_name",
+			"self",
+			"int_to_arr",
+			"encode_answer",
+			"encode_address",
+			"encode_name",
+			"self",
+			"+=",
+			"is_response",
+			"encode_header",
+			"self.id",
+			"print",
+			"''",
+			"print",
+			"self",
+			"int",
+			"print",
+			"Answer",
+			"address",
+			"address.data",
+			"address",
+			"__new__",
+			"newone",
+			"__init__",
+			"token",
+			"domain",
+			"answer",
+			"answers",
+			"socket_",
+			"udp_sock",
+			"bitarray",
+			"opt_code",
+			"self",
+			"ar_count",
+			"ns_count",
+			"an_count",
+			"qd_count",
+			"r_code",
+			"self.ra"
+		],
+		"highlight": true,
+		"in_selection": false,
+		"preserve_case": false,
+		"regex": false,
+		"replace_history":
+		[
+			"[@hornby09]",
+			"[@morris98]",
+			"[[morris98]]",
+			"[[hornby09]]",
+			"[[@geppert10]]",
+			"[[@morris98]]",
+			"[[@leach01]]",
+			"[[@teodoro01]]",
+			"first_serve",
+			"is_response",
+			"'",
+			"    ",
+			"	",
+			"error",
+			"myerror",
+			"/**/printf",
+			"	",
+			"put_back_pair",
+			"switch_turn",
+			"\\w+",
+			"flip_solo",
+			"init_solo",
+			"init_multi",
+			"flip_multi",
+			"    ",
+			" = ",
+			"return 1;",
+			"msj_out",
+			"serv",
+			"DatagramSocket",
+			"servidor",
+			"ArrayList",
+			"HashTable",
+			"apMat",
+			"apPat",
+			"work.microprocessor_package.all",
+			"work.bin_to_bcd_package.all",
+			"work.microprocessor_constants.all",
+			"library work;\nuse microprocessor_constants.all;",
+			"use microprocessor_constants.all;\n",
+			"library work;\nuse microprocessor_package.all;\n",
+			"microprocessor_constants",
+			"microprocessor__package",
+			"microprocessor__generics",
+			"    ",
+			" B  ",
+			"consumptions",
+			"problem.operations",
+			"problem.devices",
+			"devs",
+			"devices",
+			"n_ops",
+			"n_devs",
+			"##",
+			"###",
+			"+",
+			"edo_sig",
+			"edo_pre",
+			"  ",
+			"std_logic_vector",
+			"when",
+			"type",
+			"ARCH_ESTADOS",
+			"case",
+			"begin",
+			"process",
+			"if",
+			"end",
+			"signal",
+			"constant",
+			"architecture",
+			"entity",
+			"use",
+			"ESTADOS_HOLA",
+			"    ",
+			"sel",
+			"  ",
+			"vio",
+			"`",
+			"previous"
+		],
+		"reverse": false,
+		"show_context": true,
+		"use_buffer2": true,
+		"whole_word": false,
+		"wrap": true
+	},
+	"groups":
+	[
+		{
+			"selected": 0,
+			"sheets":
+			[
+				{
+					"buffer": 0,
+					"file": "0. Introducción.md",
+					"semi_transient": true,
+					"settings":
+					{
+						"buffer_size": 1327,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								0,
+								0
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/MarkdownEditing/Markdown.tmLanguage"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 0,
+					"type": "text"
+				}
+			]
+		},
+		{
+			"selected": 0,
+			"sheets":
+			[
+				{
+					"buffer": 1,
+					"file": "referencias.yaml",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 5043,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								3002,
+								3002
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/YAML/YAML.tmLanguage",
+							"tab_size": 2,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 1,
+					"type": "text"
+				}
+			]
+		}
+	],
+	"incremental_find":
+	{
+		"height": 23.0
+	},
+	"input":
+	{
+		"height": 31.0
+	},
+	"layout":
+	{
+		"cells":
+		[
+			[
+				0,
+				0,
+				1,
+				1
+			],
+			[
+				1,
+				0,
+				2,
+				1
+			]
+		],
+		"cols":
+		[
+			0.0,
+			0.738164934864,
+			1.0
+		],
+		"rows":
+		[
+			0.0,
+			1.0
+		]
+	},
+	"menu_visible": true,
+	"output.exec":
+	{
+		"height": 100.0
+	},
+	"output.find_results":
+	{
+		"height": 112.0
+	},
+	"output.markdown":
+	{
+		"height": 100.0
+	},
+	"pinned_build_system": "",
+	"project": "proteindocking.wiki.sublime-project",
+	"replace":
+	{
+		"height": 42.0
+	},
+	"save_all_on_build": true,
+	"select_file":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+			[
+				"",
+				"~/Documents/bio/prac11/p11_potential.mdown"
+			],
+			[
+				"p",
+				"~/Documents/bio/prac7/p7_psp.mdown"
+			]
+		],
+		"width": 0.0
+	},
+	"select_project":
+	{
+		"height": 500.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 380.0
+	},
+	"select_symbol":
+	{
+		"height": 127.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 392.0
+	},
+	"selected_group": 0,
+	"settings":
+	{
+	},
+	"show_minimap": false,
+	"show_open_files": false,
+	"show_tabs": true,
+	"side_bar_visible": true,
+	"side_bar_width": 150.0,
+	"status_bar_visible": true,
+	"template_settings":
+	{
+	}
+}

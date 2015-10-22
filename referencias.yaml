@@ -50,6 +50,20 @@ references:
   publisher-place: Weinheim, Germany
   language: en-GB
 
+- id: sternberg01
+  type: book
+  author:  
+  - family: Sternberg
+    given: Michael J. E.
+  issued:
+    date-parts:
+    - - 1997
+  title: 'Protein Structure Prediction : A Practical Approach:'
+  edition: 1
+  publisher: Oxford
+  publisher-place:  London, UK
+  language: en-GB
+
 - id: berman00
   type: article-journal
   author:
@@ -118,7 +132,7 @@ references:
   title: 'Molecular Modelling, Principles and Applications'
   edition: 2
   publisher: Pearson Education
-  publisher-place: Harlow, England
+  publisher-place: Harlow, UK
   language: en-GB
 
 - id: bajaj11
@@ -151,7 +165,7 @@ references:
     - - 2001
       - 5
   title: 'The birth of computational structural biology'
-  container-title: nature structural biology
+  container-title: Nature structural biology
   volume: 8
   issue: 5
   page: 392-393
@@ -177,24 +191,32 @@ references:
   page: 1919-1928
   language: en-US
 
-- id: chancon09
-  type: paper-conference
+- id: garzon09
+  type: article-journal
   author:
-  - family: Geppert
-    given: T.
-  - family: Proschak
-    given: E.
-  - family: Schneider
-    given: G.
+  - family: Garzon
+    given: José I.
+  - family: Lopéz-Blanco
+    given: José R.
+  - family: Pons
+    given: Carles
+  - family: Kovacs
+    given: Julio
+  - family: Abagyan
+    given: Ruben
+  - family: Fernandez-Recio
+    given: Juan
+  - family: Chancon
+    given: Pablo
   issued:
     date-parts:
-    - - 2010
+    - - 2009
       - 7
-  title: 'Protein-protein docking by shape-complementarity and property matching'
-  container-title: Journal of Computational Chemistry
-  volume: 31
-  issue: 9
-  page: 1919-1928
+  title: 'FRODOCK: a new approach for fast rotational protein–protein docking'
+  container-title: Structural bioinformatics
+  volume: 25
+  issue: 19
+  page: 2544-2551
   language: en-US
 
 - id: morris98
@@ -239,20 +261,6 @@ references:
   language: en-US
   publisher: NASA Ames Research Center
   publisher-place: Moffett Field, CA USA
-
-- id: sternberg01
-  type: book
-  author:  
-  - family: Sternberg
-    given: Michael J. E.
-  issued:
-    date-parts:
-    - - 1997
-  title: 'Protein Structure Prediction : A Practical Approach:'
-  edition: 1
-  publisher: Oxford
-  publisher-place:  London, UK
-  language: en-GB
 
 - id: klotz74
   type: article-journal

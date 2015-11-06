@@ -4286,8 +4286,13 @@
 											"showShadow": true,
 											"containerChangeable": false,
 											"containerExtending": false,
+<<<<<<< HEAD:staruml/proteindocking_clases.mdj.prj
 											"left": 168,
 											"top": -1080,
+=======
+											"left": 1176,
+											"top": -1368,
+>>>>>>> origin/master:staruml/proteindocking_clases.prj
 											"width": 0,
 											"height": 13,
 											"autoResize": false,
@@ -4310,8 +4315,13 @@
 											"showShadow": true,
 											"containerChangeable": false,
 											"containerExtending": false,
+<<<<<<< HEAD:staruml/proteindocking_clases.mdj.prj
 											"left": 557,
 											"top": 303,
+=======
+											"left": 893,
+											"top": 207,
+>>>>>>> origin/master:staruml/proteindocking_clases.prj
 											"width": 148,
 											"height": 13,
 											"autoResize": false,
@@ -4335,9 +4345,15 @@
 											"showShadow": true,
 											"containerChangeable": false,
 											"containerExtending": false,
+<<<<<<< HEAD:staruml/proteindocking_clases.mdj.prj
 											"left": 168,
 											"top": -1080,
 											"width": 81,
+=======
+											"left": 1176,
+											"top": -1368,
+											"width": 80,
+>>>>>>> origin/master:staruml/proteindocking_clases.prj
 											"height": 13,
 											"autoResize": false,
 											"underline": false,
@@ -4360,8 +4376,13 @@
 											"showShadow": true,
 											"containerChangeable": false,
 											"containerExtending": false,
+<<<<<<< HEAD:staruml/proteindocking_clases.mdj.prj
 											"left": 168,
 											"top": -1080,
+=======
+											"left": 1176,
+											"top": -1368,
+>>>>>>> origin/master:staruml/proteindocking_clases.prj
 											"width": 0,
 											"height": 13,
 											"autoResize": false,
@@ -4379,8 +4400,13 @@
 									"showShadow": true,
 									"containerChangeable": false,
 									"containerExtending": false,
+<<<<<<< HEAD:staruml/proteindocking_clases.mdj.prj
 									"left": 552,
 									"top": 296,
+=======
+									"left": 888,
+									"top": 200,
+>>>>>>> origin/master:staruml/proteindocking_clases.prj
 									"width": 158,
 									"height": 25,
 									"autoResize": false,
@@ -4425,8 +4451,13 @@
 											"showShadow": true,
 											"containerChangeable": false,
 											"containerExtending": false,
+<<<<<<< HEAD:staruml/proteindocking_clases.mdj.prj
 											"left": 557,
 											"top": 326,
+=======
+											"left": 893,
+											"top": 230,
+>>>>>>> origin/master:staruml/proteindocking_clases.prj
 											"width": 148,
 											"height": 13,
 											"autoResize": false,
@@ -4453,8 +4484,13 @@
 											"showShadow": true,
 											"containerChangeable": false,
 											"containerExtending": false,
+<<<<<<< HEAD:staruml/proteindocking_clases.mdj.prj
 											"left": 557,
 											"top": 341,
+=======
+											"left": 893,
+											"top": 245,
+>>>>>>> origin/master:staruml/proteindocking_clases.prj
 											"width": 148,
 											"height": 13,
 											"autoResize": false,
@@ -4473,8 +4509,13 @@
 									"showShadow": true,
 									"containerChangeable": false,
 									"containerExtending": false,
+<<<<<<< HEAD:staruml/proteindocking_clases.mdj.prj
 									"left": 552,
 									"top": 321,
+=======
+									"left": 888,
+									"top": 225,
+>>>>>>> origin/master:staruml/proteindocking_clases.prj
 									"width": 158,
 									"height": 38,
 									"autoResize": false
@@ -4507,8 +4548,13 @@
 											"showShadow": true,
 											"containerChangeable": false,
 											"containerExtending": false,
+<<<<<<< HEAD:staruml/proteindocking_clases.mdj.prj
 											"left": 557,
 											"top": 364,
+=======
+											"left": 893,
+											"top": 268,
+>>>>>>> origin/master:staruml/proteindocking_clases.prj
 											"width": 148,
 											"height": 13,
 											"autoResize": false,
@@ -4527,8 +4573,13 @@
 									"showShadow": true,
 									"containerChangeable": false,
 									"containerExtending": false,
+<<<<<<< HEAD:staruml/proteindocking_clases.mdj.prj
 									"left": 552,
 									"top": 359,
+=======
+									"left": 888,
+									"top": 263,
+>>>>>>> origin/master:staruml/proteindocking_clases.prj
 									"width": 158,
 									"height": 23,
 									"autoResize": false
@@ -4581,10 +4632,17 @@
 									"showShadow": true,
 									"containerChangeable": false,
 									"containerExtending": false,
+<<<<<<< HEAD:staruml/proteindocking_clases.mdj.prj
 									"left": 552,
 									"top": 382,
 									"width": 158,
 									"height": 23,
+=======
+									"left": 784,
+									"top": -912,
+									"width": 10,
+									"height": 10,
+>>>>>>> origin/master:staruml/proteindocking_clases.prj
 									"autoResize": false
 								},
 								{
@@ -4605,8 +4663,13 @@
 									"showShadow": true,
 									"containerChangeable": false,
 									"containerExtending": false,
+<<<<<<< HEAD:staruml/proteindocking_clases.mdj.prj
 									"left": 112,
 									"top": -720,
+=======
+									"left": 784,
+									"top": -912,
+>>>>>>> origin/master:staruml/proteindocking_clases.prj
 									"width": 10,
 									"height": 10,
 									"autoResize": false
@@ -4621,8 +4684,13 @@
 							"showShadow": true,
 							"containerChangeable": true,
 							"containerExtending": false,
+<<<<<<< HEAD:staruml/proteindocking_clases.mdj.prj
 							"left": 552,
 							"top": 296,
+=======
+							"left": 888,
+							"top": 200,
+>>>>>>> origin/master:staruml/proteindocking_clases.prj
 							"width": 158,
 							"height": 109,
 							"autoResize": false,
@@ -4992,6 +5060,196 @@
 								"$ref": "AAAAAAFQ1WwiNnVsnU0="
 							},
 							"model": {
+<<<<<<< HEAD:staruml/proteindocking_clases.mdj.prj
+=======
+								"$ref": "AAAAAAFQ2vGlyZ7Kr2A="
+							},
+							"subViews": [
+								{
+									"_type": "EdgeLabelView",
+									"_id": "AAAAAAFQ2vGlyp7NFhA=",
+									"_parent": {
+										"$ref": "AAAAAAFQ2vGlyp7M6ys="
+									},
+									"model": {
+										"$ref": "AAAAAAFQ2vGlyZ7Kr2A="
+									},
+									"visible": false,
+									"enabled": true,
+									"lineColor": "#000000",
+									"fillColor": "#ffffff",
+									"fontColor": "#000000",
+									"font": "Arial;13;0",
+									"showShadow": true,
+									"containerChangeable": false,
+									"containerExtending": false,
+									"left": 949,
+									"top": 156,
+									"width": 0,
+									"height": 13,
+									"autoResize": false,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "AAAAAAFQ2vGlyp7M6ys="
+									},
+									"edgePosition": 1,
+									"underline": false,
+									"horizontalAlignment": 2,
+									"verticalAlignment": 5
+								},
+								{
+									"_type": "EdgeLabelView",
+									"_id": "AAAAAAFQ2vGly57ODaI=",
+									"_parent": {
+										"$ref": "AAAAAAFQ2vGlyp7M6ys="
+									},
+									"model": {
+										"$ref": "AAAAAAFQ2vGlyZ7Kr2A="
+									},
+									"visible": null,
+									"enabled": true,
+									"lineColor": "#000000",
+									"fillColor": "#ffffff",
+									"fontColor": "#000000",
+									"font": "Arial;13;0",
+									"showShadow": true,
+									"containerChangeable": false,
+									"containerExtending": false,
+									"left": 934,
+									"top": 156,
+									"width": 0,
+									"height": 13,
+									"autoResize": false,
+									"alpha": 1.5707963267948966,
+									"distance": 30,
+									"hostEdge": {
+										"$ref": "AAAAAAFQ2vGlyp7M6ys="
+									},
+									"edgePosition": 1,
+									"underline": false,
+									"horizontalAlignment": 2,
+									"verticalAlignment": 5
+								},
+								{
+									"_type": "EdgeLabelView",
+									"_id": "AAAAAAFQ2vGly57PHok=",
+									"_parent": {
+										"$ref": "AAAAAAFQ2vGlyp7M6ys="
+									},
+									"model": {
+										"$ref": "AAAAAAFQ2vGlyZ7Kr2A="
+									},
+									"visible": false,
+									"enabled": true,
+									"lineColor": "#000000",
+									"fillColor": "#ffffff",
+									"fontColor": "#000000",
+									"font": "Arial;13;0",
+									"showShadow": true,
+									"containerChangeable": false,
+									"containerExtending": false,
+									"left": 978,
+									"top": 155,
+									"width": 0,
+									"height": 13,
+									"autoResize": false,
+									"alpha": -1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "AAAAAAFQ2vGlyp7M6ys="
+									},
+									"edgePosition": 1,
+									"underline": false,
+									"horizontalAlignment": 2,
+									"verticalAlignment": 5
+								}
+							],
+							"visible": true,
+							"enabled": true,
+							"lineColor": "#000000",
+							"fillColor": "#ffffff",
+							"fontColor": "#000000",
+							"font": "Arial;13;0",
+							"showShadow": true,
+							"containerChangeable": false,
+							"containerExtending": false,
+							"head": {
+								"$ref": "AAAAAAFQ2vFaS5w4rLA="
+							},
+							"tail": {
+								"$ref": "AAAAAAFQ2ZmkgDspoTk="
+							},
+							"lineStyle": 1,
+							"points": "965:199;963:126",
+							"stereotypeDisplay": "label",
+							"showVisibility": true,
+							"showProperty": true,
+							"nameLabel": {
+								"$ref": "AAAAAAFQ2vGlyp7NFhA="
+							},
+							"stereotypeLabel": {
+								"$ref": "AAAAAAFQ2vGly57ODaI="
+							},
+							"propertyLabel": {
+								"$ref": "AAAAAAFQ2vGly57PHok="
+							}
+						},
+						{
+							"_type": "UMLNoteView",
+							"_id": "AAAAAAFQ2vMXU8W574k=",
+							"_parent": {
+								"$ref": "AAAAAAFQ1WwiNnVsnU0="
+							},
+							"visible": true,
+							"enabled": true,
+							"lineColor": "#000000",
+							"fillColor": "#ffffff",
+							"fontColor": "#000000",
+							"font": "Arial;13;0",
+							"showShadow": true,
+							"containerChangeable": false,
+							"containerExtending": false,
+							"left": 1480,
+							"top": 344,
+							"width": 88,
+							"height": 38,
+							"autoResize": false,
+							"text": "cromosoma de ALPS",
+							"wordWrap": true
+						},
+						{
+							"_type": "UMLNoteLinkView",
+							"_id": "AAAAAAFQ2vMXXsW8um8=",
+							"_parent": {
+								"$ref": "AAAAAAFQ1WwiNnVsnU0="
+							},
+							"visible": true,
+							"enabled": true,
+							"lineColor": "#000000",
+							"fillColor": "#ffffff",
+							"fontColor": "#000000",
+							"font": "Arial;13;0",
+							"showShadow": true,
+							"containerChangeable": false,
+							"containerExtending": false,
+							"head": {
+								"$ref": "AAAAAAFQ2vMXU8W574k="
+							},
+							"tail": {
+								"$ref": "AAAAAAFQ2X2pn+uW1bE="
+							},
+							"lineStyle": 1,
+							"points": "1523:423;1523:382"
+						},
+						{
+							"_type": "UMLClassView",
+							"_id": "AAAAAAFQ2vZdWuThiGk=",
+							"_parent": {
+								"$ref": "AAAAAAFQ1WwiNnVsnU0="
+							},
+							"model": {
+>>>>>>> origin/master:staruml/proteindocking_clases.prj
 								"$ref": "AAAAAAFQ1W2TvXYrADE="
 							},
 							"subViews": [
@@ -6349,8 +6607,13 @@
 									"showShadow": true,
 									"containerChangeable": false,
 									"containerExtending": false,
+<<<<<<< HEAD:staruml/proteindocking_clases.mdj.prj
 									"left": 616,
 									"top": 419,
+=======
+									"left": 951,
+									"top": 327,
+>>>>>>> origin/master:staruml/proteindocking_clases.prj
 									"width": 0,
 									"height": 13,
 									"autoResize": false,
@@ -6382,8 +6645,13 @@
 									"showShadow": true,
 									"containerChangeable": false,
 									"containerExtending": false,
+<<<<<<< HEAD:staruml/proteindocking_clases.mdj.prj
 									"left": 601,
 									"top": 419,
+=======
+									"left": 936,
+									"top": 327,
+>>>>>>> origin/master:staruml/proteindocking_clases.prj
 									"width": 0,
 									"height": 13,
 									"autoResize": false,
@@ -6415,8 +6683,13 @@
 									"showShadow": true,
 									"containerChangeable": false,
 									"containerExtending": false,
+<<<<<<< HEAD:staruml/proteindocking_clases.mdj.prj
 									"left": 645,
 									"top": 420,
+=======
+									"left": 980,
+									"top": 328,
+>>>>>>> origin/master:staruml/proteindocking_clases.prj
 									"width": 0,
 									"height": 13,
 									"autoResize": false,
@@ -6447,7 +6720,11 @@
 								"$ref": "AAAAAAFQ2vZdWuThiGk="
 							},
 							"lineStyle": 1,
+<<<<<<< HEAD:staruml/proteindocking_clases.mdj.prj
 							"points": "631:447;631:405",
+=======
+							"points": "967:383;966:286",
+>>>>>>> origin/master:staruml/proteindocking_clases.prj
 							"stereotypeDisplay": "label",
 							"showVisibility": true,
 							"showProperty": true,
@@ -7716,8 +7993,13 @@
 									"showShadow": true,
 									"containerChangeable": false,
 									"containerExtending": false,
+<<<<<<< HEAD:staruml/proteindocking_clases.mdj.prj
 									"left": 332,
 									"top": 252,
+=======
+									"left": 824,
+									"top": 221,
+>>>>>>> origin/master:staruml/proteindocking_clases.prj
 									"width": 0,
 									"height": 13,
 									"autoResize": false,
@@ -7749,8 +8031,13 @@
 									"showShadow": true,
 									"containerChangeable": false,
 									"containerExtending": false,
+<<<<<<< HEAD:staruml/proteindocking_clases.mdj.prj
 									"left": 346,
 									"top": 248,
+=======
+									"left": 824,
+									"top": 206,
+>>>>>>> origin/master:staruml/proteindocking_clases.prj
 									"width": 0,
 									"height": 13,
 									"autoResize": false,
@@ -7782,8 +8069,13 @@
 									"showShadow": true,
 									"containerChangeable": false,
 									"containerExtending": false,
+<<<<<<< HEAD:staruml/proteindocking_clases.mdj.prj
 									"left": 303,
 									"top": 261,
+=======
+									"left": 824,
+									"top": 251,
+>>>>>>> origin/master:staruml/proteindocking_clases.prj
 									"width": 0,
 									"height": 13,
 									"autoResize": false,
@@ -7815,8 +8107,13 @@
 									"showShadow": true,
 									"containerChangeable": false,
 									"containerExtending": false,
+<<<<<<< HEAD:staruml/proteindocking_clases.mdj.prj
 									"left": 332,
 									"top": 253,
+=======
+									"left": 786,
+									"top": 221,
+>>>>>>> origin/master:staruml/proteindocking_clases.prj
 									"width": 0,
 									"height": 13,
 									"autoResize": false,
@@ -7848,8 +8145,13 @@
 									"showShadow": true,
 									"containerChangeable": false,
 									"containerExtending": false,
+<<<<<<< HEAD:staruml/proteindocking_clases.mdj.prj
 									"left": 346,
 									"top": 252,
+=======
+									"left": 789,
+									"top": 207,
+>>>>>>> origin/master:staruml/proteindocking_clases.prj
 									"width": 0,
 									"height": 13,
 									"autoResize": false,
@@ -7881,9 +8183,15 @@
 									"showShadow": true,
 									"containerChangeable": false,
 									"containerExtending": false,
+<<<<<<< HEAD:staruml/proteindocking_clases.mdj.prj
 									"left": 321,
 									"top": 239,
 									"width": 7.22998046875,
+=======
+									"left": 782,
+									"top": 248,
+									"width": 0,
+>>>>>>> origin/master:staruml/proteindocking_clases.prj
 									"height": 13,
 									"autoResize": false,
 									"alpha": 0.8449904865717508,
@@ -7915,8 +8223,13 @@
 									"showShadow": true,
 									"containerChangeable": false,
 									"containerExtending": false,
+<<<<<<< HEAD:staruml/proteindocking_clases.mdj.prj
 									"left": 332,
 									"top": 251,
+=======
+									"left": 861,
+									"top": 221,
+>>>>>>> origin/master:staruml/proteindocking_clases.prj
 									"width": 0,
 									"height": 13,
 									"autoResize": false,
@@ -7948,8 +8261,13 @@
 									"showShadow": true,
 									"containerChangeable": false,
 									"containerExtending": false,
+<<<<<<< HEAD:staruml/proteindocking_clases.mdj.prj
 									"left": 344,
 									"top": 245,
+=======
+									"left": 858,
+									"top": 207,
+>>>>>>> origin/master:staruml/proteindocking_clases.prj
 									"width": 0,
 									"height": 13,
 									"autoResize": false,
@@ -7981,8 +8299,13 @@
 									"showShadow": true,
 									"containerChangeable": false,
 									"containerExtending": false,
+<<<<<<< HEAD:staruml/proteindocking_clases.mdj.prj
 									"left": 306,
 									"top": 263,
+=======
+									"left": 865,
+									"top": 248,
+>>>>>>> origin/master:staruml/proteindocking_clases.prj
 									"width": 0,
 									"height": 13,
 									"autoResize": false,
@@ -8061,7 +8384,11 @@
 								"$ref": "AAAAAAFQ2UU0SIhoxWA="
 							},
 							"lineStyle": 1,
+<<<<<<< HEAD:staruml/proteindocking_clases.mdj.prj
 							"points": "311:239;325:287",
+=======
+							"points": "761:242;887:242",
+>>>>>>> origin/master:staruml/proteindocking_clases.prj
 							"stereotypeDisplay": "label",
 							"showVisibility": true,
 							"showProperty": true,

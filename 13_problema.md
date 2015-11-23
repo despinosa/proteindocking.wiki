@@ -12,4 +12,3 @@ Se han identificado tres clasificaciones de los complejos proteína-ligando de a
 
 El presente trabajo se enfoca a darle solución al acoplamiento en el segundo caso (B). Se ha revisado ya la importancia de las enzimas en procesos metabólicos y, por consecuencia, su utilidad como objetivo en el desarrollo de fármacos. Además, debido a que el ligando tiende a ser mucho más pequeño que la macromolécula de proteína, resulta más factible modelar satisfactoriamiente las deformaciones que éste pudiera mostrar.
 
-\newpage

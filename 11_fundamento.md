@@ -74,11 +74,10 @@ Aquí se enlistan algunos aspectos importantes de la dinámica de las proteínas
 
 + Los ángulos dihedrales de la columna vertebral relativamente no tienen restricciones y se llaman grados de libertad 'suaves'. Movimientos en éstos ángulos (en la superficie de la proteína) son de alta amplitud y relativamente baja frecuencia.
 
-Formalmente, las interacciones equivalen a un conjunto de campos de fuerza física. Se tiene un modelo general de física clasica que define la energía potencial en un determinado estado de las moléculas, que a su vez dependerá de las posiciones de cada átomo. [[@leach01]]
+Formalmente, las interacciones equivalen a un conjunto de campos de fuerza física. Se tiene un modelo general que conjunta la física clásica con la mecánica cuántica para determinar la energía potencial en un cierto estado de las moléculas, dado por las posiciones de cada átomo. [[@leach01]]
 
 $$U = \sum_{\text{enlaces} b} \frac{1}{2} k_b (b - b_0)^2 + \sum_{\text{ángulos} \Theta} \frac{1}{2} k_\Theta (\Theta - \Theta_0)^2 + \sum_{\text{torsión} \Phi} k_\Phi(1 - cos(n \Phi + \delta))$$
 $$+ \sum_{\text{pares no enlazados} r} \epsilon (\frac{r_0}{r}^{12} - 2 \frac{r_0}{r}^6) + \sum_{\text{cargas} i, j} 332 \frac{q_i q_j}{r}$$
 
 Los primeros dos términos reflejan el elongamiento y doblez de los enlaces entre atomos, descritos mediante la ley de Hooke. El tercer término representa la torsion de los ángulos obtenida de cálculos de física cuántica. El último término es producto de la fuerza electrostática entre las cargas elementales en las moléculas modeladas. Diversos autores proponen más o menos términos, pero en general, se reconoce la validez del modelo. [[@leach01]]
 
-\newpage

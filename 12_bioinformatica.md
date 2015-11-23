@@ -50,48 +50,48 @@ Una secuencia bajo formato FASTA comienza con una descripción en una única lí
 ## Aplicaciones
 Existen varias aplicaciones que modelan la dinámica molecular y ofrecen varias opciones para trabajar sobre el modelo de una proteína.
 
-### NAMD
-NAMD es un código paralelo de dinámica molecular, orientado a objetos, diseñado para la simulación de grandes sistemas moleculares. Preparación y análisis de simulación se integra en el paquete de visualización VMD. 
-
 ### PyMOL
 PyMOL es un visor molecular de código abierto y auspiciado por usuarios creado por Warren Lyford Delano y comercializado por Delano Scientific LLC, una compañía dedicada a la creación de herramientas accesibles universalmente para las comunidades científicas y educacionales. PyMOL es apropiado para producir imágenes 3D de alta calidad de moléculas pequeñas y de macromoléculas biológicas, como las proteínas.
 
 PyMOL es una de las pocas herramientas de visualización de fuente abierta disponibles para biología estructural. La parte Py de su nombre alude al hecho de que extiende a, y es extensible mediante el lenguaje de programación Python, debido a lo cual puede ser extendido para realizar análisis complejos de estructuras moleculares utilizando bibliotecas disponibles para Python como NumPy o pylab. PyMOL es un software ampliamente usado y difundido en el ámbito científico y es facilmente escalable.
 
-Se pueden hacer varias cosas con PyMOL, por ejemplo: se puede simplemente visualizar la proteína
+#### Pruebas
+La utilidad de PyMOL es muy amplia. Su principal aplicación es la visualización de una biomolécula en 3D.
 
 ![Visualización simple de una proteina](img/PyMOL1.png)
 
-Se puede resaltar por colores el inicio y fin de una cadena
+Se puede resaltar por colores el inicio y fin de una cadena.
 
 ![Inicio y fin de una cadena](img/PyMOL2.png)
 
-O ver cada cadena de un diferente color
+O ver cada cadena de un diferente color.
 
 ![Resaltar por color las cadenas](img/PyMOL3.png)
 
-También existe una opción para tomar una imagen de una molécula de alta resolución
+También existe una opción para tomar una imagen de una molécula de alta resolución.
 
 ![Molécula en alta resolución](img/PyMOL4.png)
 
-Es fácil añadir aminoácidos para su visualización, como en el caso del ejemplo se añadieron la Isoleucina (ile) y el triptófano (trp) 
+Es fácil añadir aminoácidos para su visualización, como en el caso del ejemplo se añadieron la Isoleucina (`ile`) y el triptófano (`trp`).
 
 ![Aminoacidos](img/PyMOL5.png)
 
-### elNémo
-elNémo es la Web de interfaz a la red Modelo elástico (ENM), una manera rápida y sencilla para el cálculo de los modos de baja frecuencia de una macromolécula. Gracias a la aproximación RTB este servidor puede realizar cálculos para los sistemas de todos los átomo
-
-### LISE
-LISE es un servidor web con un nuevo método para la predicción de sitios de unión en proteínas. Se diferencia de un número de servidores disponibles actualmente para tales predicciones en dos aspectos. En primer lugar, en lugar de basarse en el conocimiento de estructuras de proteínas similares, la identificación de cavidades superficiales o estimación de la energía de enlace, LISE calcula una puntuación contando motivos geométricos extraídos de sub-estructuras de las redes de interacción de conexión átomos de la proteína y el ligando. Estos motivos de la red tienen en cuenta  propiedades espaciales y fisicoquímicas de los átomos de la proteína de la superficie a interactuar con el ligando. En segundo lugar, LISE ha sido probado más a fondo, con una base de datos no redundante con más de 2000 proteinas.
+### NAMD
+NAMD es un código paralelo de dinámica molecular, orientado a objetos, diseñado para la simulación de grandes sistemas moleculares. Preparación y análisis de simulación se integra en el paquete de visualización VMD. 
 
 ### GROMACS
 GROMACS simula dinámica molecular y ecuaciones Newtonianas para sistemas de cientos de millones de partículas.
 Está diseñado principalmente para moléculas como proteínas, lípidos y ácidos nucléicos que tienen muchas interacciones de uniones. 
 GROMACS tiene un rendimiento extremadamente alto comparado con otros programas gracias a las muchas optimizaciones que se han agregado al código.
 
+### LISE
+LISE es un servidor web con un nuevo método para la predicción de sitios de unión en proteínas. Se diferencia de un número de servidores disponibles actualmente para tales predicciones en dos aspectos. En primer lugar, en lugar de basarse en el conocimiento de estructuras de proteínas similares, la identificación de cavidades superficiales o estimación de la energía de enlace, LISE calcula una puntuación contando motivos geométricos extraídos de sub-estructuras de las redes de interacción de conexión átomos de la proteína y el ligando. Estos motivos de la red tienen en cuenta  propiedades espaciales y fisicoquímicas de los átomos de la proteína de la superficie a interactuar con el ligando. En segundo lugar, LISE ha sido probado más a fondo, con una base de datos no redundante con más de 2000 proteinas.
+
+### elNémo
+elNémo es la Web de interfaz a la red Modelo elástico (ENM), una manera rápida y sencilla para el cálculo de los modos de baja frecuencia de una macromolécula. Gracias a la aproximación RTB este servidor puede realizar cálculos para los sistemas de todos los átomo.
+
 ## Recepción
-La bioinformática ha sido bien recibida en la comunidad científica dedicada al estudio de moléculas biológicamente relevantes. 
+La bioinformática ha sido bien recibida en la comunidad científica dedicada al estudio de moléculas biológicamente relevantes. Esta comunidad comprende diversas disciplinas, desde las ciencias de la computación hasta ramas de la física, química y biología.
 
-La comunidad de biólogos no siempre tiene conocimiento del uso de software especializado. PyMOL el un software consolidado en la comunidad de bioinformática, lo que lo hace conocido y usado ampliamente en las esferas de la investigación científica, por lo que se ha decidio usarlo como interfaz gráfica de este algoritmo a desarrollar.
+Los investigadores interesados no siempre tienen conocimiento del uso de software especializado. En este
 
-\newpage

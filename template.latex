@@ -1,8 +1,5 @@
-\documentclass[12]{tufte-book}
-\usepackage{times}
-\usepackage[letterpaper,bindingoffset=0in,%
-            left=2.5cm,right=2.5cm,top=3cm,bottom=3cm,%
-            footskip=.25in]{geometry}
+\documentclass[$if(fontsize)$$fontsize$,$endif$$if(lang)$$lang$,$endif$$if(papersize)$$papersize$,$endif$$for(classoption)$$classoption$$sep$,$endfor$]{report}
+\usepackage{palatino} %lmodern}
 $if(linestretch)$
 \usepackage{setspace}
 \setstretch{$linestretch$}
@@ -45,40 +42,35 @@ $endif$
 \usepackage{microtype}
 \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
 }{}
-
+\usepackage[letterpaper,twoside,bindingoffset=2cm,%
+            left=3.33cm,right=3.33cm,top=3.33cm,bottom=3.33cm,%
+            footskip=0.667cm]{geometry}
 $if(natbib)$
 \usepackage{natbib}
 \bibliographystyle{$if(biblio-style)$$biblio-style$$else$plainnat$endif$}
 $endif$
-
 $if(biblatex)$
 \usepackage{biblatex}
 $if(biblio-files)$
 \bibliography{$biblio-files$}
 $endif$
 $endif$
-
 $if(listings)$
 \usepackage{listings}
 $endif$
-
 $if(lhs)$
 \lstnewenvironment{code}{\lstset{language=Haskell,basicstyle=\small\ttfamily}}{}
 $endif$
-
 $if(highlighting-macros)$
 $highlighting-macros$
 $endif$
-
 $if(verbatim-in-note)$
 \usepackage{fancyvrb}
 \VerbatimFootnotes
 $endif$
-
 $if(tables)$
 \usepackage{longtable,booktabs}
 $endif$
-
 $if(graphics)$
 \usepackage{graphicx}
 \makeatletter
@@ -90,7 +82,6 @@ $if(graphics)$
 % using explicit options in \includegraphics[width, height, ...]{}
 \setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
 $endif$
-
 \ifxetex
   \usepackage[setpagesize=false, % page size defined by xetex
               unicode=false, % unicode breaks when used with xetex
@@ -98,6 +89,7 @@ $endif$
 \else
   \usepackage[unicode=true]{hyperref}
 \fi
+\makeatletter\@addtoreset{chapter}{part}\makeatother%
 \hypersetup{breaklinks=true,
             bookmarks=true,
             pdfauthor={$author-meta$},
@@ -108,26 +100,26 @@ $endif$
             linkcolor=$if(linkcolor)$$linkcolor$$else$magenta$endif$,
             pdfborder={0 0 0}}
 \urlstyle{same}  % don't use monospace font for urls
-
 $if(links-as-notes)$
 % Make links footnotes instead of hotlinks:
 \renewcommand{\href}[2]{#2\footnote{\url{#1}}}
 $endif$
-
 $if(strikeout)$
 \usepackage[normalem]{ulem}
 % avoid problems with \sout in headers with hyperref:
 \pdfstringdefDisableCommands{\renewcommand{\sout}{}}
 $endif$
-
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt plus 2pt minus 1pt}
 \setlength{\emergencystretch}{3em}  % prevent overfull lines
-
+$if(numbersections)$
+\setcounter{secnumdepth}{5}
+$else$
+\setcounter{secnumdepth}{0}
+$endif$
 $if(verbatim-in-note)$
 \VerbatimFootnotes % allows verbatim text in footnotes
 $endif$
-
 $if(lang)$
 \ifxetex
   \usepackage{polyglossia}
@@ -139,15 +131,20 @@ $else$
 \usepackage[spanish]{babel}
 $endif$
 
+$if(title)$
+\title{$title$$if(subtitle)$\\\vspace{0.5em}{\large $subtitle$}$endif$}
+$endif$
+$if(author)$
+\author{$for(author)$$author$$sep$ \and $endfor$}
+$endif$
+\date{$date$}
 $for(header-includes)$
 $header-includes$
 $endfor$
 
-\begin{document}
-
-\begin{titlepage}
+\begin{document}\begin{titlepage}
   \begin{center}
-  \includegraphics[width=0.15\textwidth]{img/escom}\par\vspace{1cm}
+  \includegraphics[width=0.5\textwidth]{img/escom}\par\vspace{1cm}
   {\scshape\LARGE Escuela Superior de Cómputo \par}
   {\scshape\Large Instituto Politécnico Nacional \par}
   \vspace{0.5cm}
@@ -171,16 +168,15 @@ $endfor$
 
   \end{center}
 
-  \vfill
-  \begin{abstract}
+    \begin{abstract}
   El presente trabajo propone una nueva aproximación al problema de acoplamiento molecular. Este consiste en determinar la manera en que dos biomoléculas se unen de acuerdo a su estructura. Se conseguirá utilizando un enfoque que contemplará el uso de algoritmos evolutivos y simulación de sistemas. Resolver este problema es uno de los intereses centrales de la bioinformática y es de suma importancia en el campo de la farmacología, ya que es esencial encontrar el acoplamiento entre moléculas. Estas herramientas resultan esenciales para reducir sensiblemente costos y tiempos en investigación y desarrollo.
   \end{abstract}
 \end{titlepage}
 
 $for(include-before)$
 $include-before$
-$endfor$
 
+$endfor$
 {
 \hypersetup{linkcolor=black}
 \setcounter{tocdepth}{$toc-depth$}
@@ -192,9 +188,6 @@ $endif$
 $if(lof)$
 \listoffigures
 $endif$
-
-\newpage
-
 $body$
 
 $if(natbib)$

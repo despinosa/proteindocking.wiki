@@ -3,10 +3,10 @@ La vida en sí puede visualizarse en el comportamiento y relaciones de las célu
 
 Vistas más a detalle, las interacciones se reducen a meras reacciones químicas que cambian el nivel de energía de la célula. Gracias a estos cambios, la célula mantiene su ciclo de vida y toma energía proveída por la luz o a partir nutrientes cercanos. También se comunica con otras células mediante otras interacciones entre sustancias. Todas los fenómenos biológicas son resultado de estas interacciones entre moléculas que conforman las células. La vida existe sólo cuando las interacciones suceden. [[@cohen04]]
 
-Esta es la razón por el particular interés en el estudio de ciertas moléculas orgánicas en particular. Las moléculas más relevantes y abundantes en la vida están compuestas por aminoácidos y son construidas por los genes en los seres vivos -- incluso el mismo ADN es una de ellas. Las proteínas son unas de las formas más grandes y recurrentes de estas peculiares moléculas.
+Esta es la razón por el particular interés en el estudio de ciertas moléculas orgánicas relevantes. Las moléculas más importantes y abundantes en la vida están compuestas por aminoácidos y son construidas por los genes en los seres vivos -- incluso el mismo ADN es una de ellas. Las proteínas son unas de las formas más grandes y recurrentes de estas peculiares moléculas.
 
 ## Proteínas
-Las proteínas son biomoléculas complejas formadas necesariamente por los elementos C, H, O, N, S y en algunos casos fósforo. Son de alto peso molecular, están compuestas por L-alfa-aminoácidos en enlace peptídico, arreglados en secuencia lineal que se arrolla después para constituir cuatro niveles estructurales. [[@laguna06]]
+Las proteínas son biomoléculas complejas formadas necesariamente por los elementos carbono, hidrógeno, oxígeno, nitrógeno, azufre y en algunos casos fósforo. Son de alto peso molecular, están compuestas por L-alfa-aminoácidos en enlace peptídico, arreglados en secuencia lineal que se arrolla después para constituir cuatro niveles estructurales. [[@laguna06]]
 
 Las proteínas se encuentran presentes en todas las estructuras de la célula y son las moléculas más activas en la vida celular. [[@laguna06]]
 

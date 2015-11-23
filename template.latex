@@ -144,7 +144,7 @@ $endfor$
 
 \begin{document}\begin{titlepage}
   \begin{center}
-  \includegraphics[width=0.5\textwidth]{img/escom}\par\vspace{1cm}
+  \includegraphics[width=0.33\textwidth]{img/escom}\par\vspace{1cm}
   {\scshape\LARGE Escuela Superior de Cómputo \par}
   {\scshape\Large Instituto Politécnico Nacional \par}
   \vspace{0.5cm}

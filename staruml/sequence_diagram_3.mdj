@@ -72,9 +72,9 @@
 													"showShadow": true,
 													"containerChangeable": false,
 													"containerExtending": false,
-													"left": 75.97900390625,
+													"left": 75,
 													"top": 10,
-													"width": 115.9052734375,
+													"width": 107,
 													"height": 13,
 													"autoResize": false,
 													"underline": false,
@@ -99,7 +99,7 @@
 													"containerExtending": false,
 													"left": 10,
 													"top": 10,
-													"width": 60.97900390625,
+													"width": 60,
 													"height": 13,
 													"autoResize": false,
 													"underline": false,
@@ -238,7 +238,7 @@
 													"height": 13,
 													"autoResize": false,
 													"underline": false,
-													"text": "GUI: PyMOL",
+													"text": "PyMOL",
 													"horizontalAlignment": 2,
 													"verticalAlignment": 5
 												},
@@ -432,11 +432,11 @@
 													"containerExtending": false,
 													"left": 485,
 													"top": 47,
-													"width": 69.2236328125,
+													"width": 107.5126953125,
 													"height": 13,
 													"autoResize": false,
 													"underline": false,
-													"text": "Complejo",
+													"text": "comp: Complex",
 													"horizontalAlignment": 2,
 													"verticalAlignment": 5
 												},
@@ -501,7 +501,7 @@
 											"containerExtending": false,
 											"left": 480,
 											"top": 40,
-											"width": 79.2236328125,
+											"width": 117.5126953125,
 											"height": 40,
 											"autoResize": false,
 											"stereotypeLabel": {
@@ -535,7 +535,7 @@
 											"showShadow": true,
 											"containerChangeable": false,
 											"containerExtending": false,
-											"left": 520,
+											"left": 539,
 											"top": 80,
 											"width": 1,
 											"height": 385,
@@ -553,7 +553,7 @@
 									"containerExtending": false,
 									"left": 480,
 									"top": 40,
-									"width": 79.2236328125,
+									"width": 117.5126953125,
 									"height": 425,
 									"autoResize": false,
 									"stereotypeDisplay": "label",
@@ -634,7 +634,7 @@
 													"height": 13,
 													"autoResize": false,
 													"underline": false,
-													"text": "usuario: Usuario",
+													"text": ": Usuario",
 													"horizontalAlignment": 2,
 													"verticalAlignment": 5
 												},
@@ -962,7 +962,7 @@
 											"showShadow": true,
 											"containerChangeable": false,
 											"containerExtending": false,
-											"left": 334,
+											"left": 344,
 											"top": 153,
 											"width": 171.259765625,
 											"height": 13,
@@ -996,7 +996,7 @@
 											"showShadow": true,
 											"containerChangeable": false,
 											"containerExtending": false,
-											"left": 419,
+											"left": 429,
 											"top": 138,
 											"width": 0,
 											"height": 13,
@@ -1029,7 +1029,7 @@
 											"showShadow": true,
 											"containerChangeable": false,
 											"containerExtending": false,
-											"left": 419,
+											"left": 429,
 											"top": 173,
 											"width": 0,
 											"height": 13,
@@ -1062,7 +1062,7 @@
 											"showShadow": true,
 											"containerChangeable": false,
 											"containerExtending": false,
-											"left": 513,
+											"left": 532,
 											"top": 169,
 											"width": 14,
 											"height": 152,
@@ -1085,7 +1085,7 @@
 										"$ref": "AAAAAAFQ2rBIdJkIdP4="
 									},
 									"lineStyle": 0,
-									"points": "326:169;513:169",
+									"points": "326:169;532:169",
 									"nameLabel": {
 										"$ref": "AAAAAAFQ2xcxlZowvyE="
 									},
@@ -1129,7 +1129,7 @@
 											"showShadow": true,
 											"containerChangeable": false,
 											"containerExtending": false,
-											"left": 545,
+											"left": 564,
 											"top": 192,
 											"width": 360.6103515625,
 											"height": 13,
@@ -1163,7 +1163,7 @@
 											"showShadow": true,
 											"containerChangeable": false,
 											"containerExtending": false,
-											"left": 580,
+											"left": 599,
 											"top": 187,
 											"width": 0,
 											"height": 13,
@@ -1196,7 +1196,7 @@
 											"showShadow": true,
 											"containerChangeable": false,
 											"containerExtending": false,
-											"left": 546,
+											"left": 565,
 											"top": 188,
 											"width": 0,
 											"height": 13,
@@ -1229,7 +1229,7 @@
 											"showShadow": true,
 											"containerChangeable": false,
 											"containerExtending": false,
-											"left": 520,
+											"left": 539,
 											"top": 204,
 											"width": 14,
 											"height": 29,
@@ -1252,7 +1252,7 @@
 										"$ref": "AAAAAAFQ2wwSxZk0V7k="
 									},
 									"lineStyle": 0,
-									"points": "526:184;556:184;556:204;533:204",
+									"points": "545:184;575:184;575:204;552:204",
 									"nameLabel": {
 										"$ref": "AAAAAAFQ2x7UXppWYXk="
 									},
@@ -1296,7 +1296,7 @@
 											"showShadow": true,
 											"containerChangeable": false,
 											"containerExtending": false,
-											"left": 336,
+											"left": 345,
 											"top": 208,
 											"width": 171.9833984375,
 											"height": 13,
@@ -1330,7 +1330,7 @@
 											"showShadow": true,
 											"containerChangeable": false,
 											"containerExtending": false,
-											"left": 422,
+											"left": 431,
 											"top": 227,
 											"width": 0,
 											"height": 13,
@@ -1363,7 +1363,7 @@
 											"showShadow": true,
 											"containerChangeable": false,
 											"containerExtending": false,
-											"left": 423,
+											"left": 432,
 											"top": 192,
 											"width": 0,
 											"height": 13,
@@ -1419,7 +1419,7 @@
 										"$ref": "AAAAAAFQ2wwSxZk0V7k="
 									},
 									"lineStyle": 0,
-									"points": "520:208;326:208",
+									"points": "539:208;326:208",
 									"nameLabel": {
 										"$ref": "AAAAAAFQ2yFlUZr2Ito="
 									},
@@ -1630,7 +1630,7 @@
 											"showShadow": true,
 											"containerChangeable": false,
 											"containerExtending": false,
-											"left": 346,
+											"left": 356,
 											"top": 268,
 											"width": 144.54248046875,
 											"height": 13,
@@ -1664,7 +1664,7 @@
 											"showShadow": true,
 											"containerChangeable": false,
 											"containerExtending": false,
-											"left": 418,
+											"left": 428,
 											"top": 283,
 											"width": 0,
 											"height": 13,
@@ -1697,7 +1697,7 @@
 											"showShadow": true,
 											"containerChangeable": false,
 											"containerExtending": false,
-											"left": 419,
+											"left": 429,
 											"top": 248,
 											"width": 0,
 											"height": 13,
@@ -1753,7 +1753,7 @@
 										"$ref": "AAAAAAFQ2wwSxZk0V7k="
 									},
 									"lineStyle": 0,
-									"points": "513:264;326:264",
+									"points": "532:264;326:264",
 									"nameLabel": {
 										"$ref": "AAAAAAFQ2yKEgpsn8CU="
 									},
@@ -2522,7 +2522,7 @@
 							"_parent": {
 								"$ref": "AAAAAAFQ2rAlfpjwa78="
 							},
-							"name": "GUI: PyMOL",
+							"name": "PyMOL",
 							"visibility": "public",
 							"represent": {
 								"$ref": "AAAAAAFQ2rBIcpkAu5w="
@@ -2535,7 +2535,7 @@
 							"_parent": {
 								"$ref": "AAAAAAFQ2rAlfpjwa78="
 							},
-							"name": "Complejo",
+							"name": "comp",
 							"visibility": "public",
 							"represent": {
 								"$ref": "AAAAAAFQ2wwSw5ks+bo="
@@ -2548,7 +2548,6 @@
 							"_parent": {
 								"$ref": "AAAAAAFQ2rAlfpjwa78="
 							},
-							"name": "usuario",
 							"visibility": "public",
 							"represent": {
 								"$ref": "AAAAAAFQ2xSjiZnmWyY="
@@ -2582,7 +2581,6 @@
 					"visibility": "public",
 					"isStatic": false,
 					"isLeaf": false,
-					"type": "",
 					"isReadOnly": false,
 					"isOrdered": false,
 					"isUnique": false,
@@ -2600,7 +2598,7 @@
 					"visibility": "public",
 					"isStatic": false,
 					"isLeaf": false,
-					"type": "",
+					"type": "Complex",
 					"isReadOnly": false,
 					"isOrdered": false,
 					"isUnique": false,
@@ -2724,11 +2722,11 @@
 											"containerExtending": false,
 											"left": 75.97900390625,
 											"top": 10,
-											"width": 115.9052734375,
+											"width": 76.87353515625,
 											"height": 13,
 											"autoResize": false,
 											"underline": false,
-											"text": "SequenceDiagram1",
+											"text": "Visualizacion",
 											"horizontalAlignment": 2,
 											"verticalAlignment": 5
 										},

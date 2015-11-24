@@ -1,5 +1,5 @@
 # Análisis
-Con base los requerimientos funcionales, se identifican tres diferentes casos de uso principales para el sistema. En la siguiente figura se muestran dichos casos de uso englobados en un diagrama general. Posteriormente se describe cada caso de uso más a detalle.
+Con base en los requerimientos funcionales, se identifican tres diferentes casos de uso principales para el sistema. En la siguiente figura se muestran dichos casos de uso englobados en un diagrama general. Posteriormente se describe cada caso de uso más a detalle.
 
 ![Casos de uso generales del proyecto.](img/DiagramasUML/UseCases/usecase_general.png)
 
@@ -97,8 +97,8 @@ A través de la interfaz gráfica implementada por el software PyMOL.
 GROMACS
   ~ La primer etapa del acoplamiento para el ligando es el análisis de sus modos normales. Se realizará por medio del software GROMACS. El archivo de estructura molecular correspondiente se carga en este programa y se realiza el análisis de modos normales a fin de identificar los puntos flexibles de la molécula.
 
-Epock
-  ~ La primer etapa del acoplamiento para la proteína es el análisis de cavidades en su superficie, donde se puede acoplar el ligando. Se realizará mediante el software Epock. El archivo de estructura molecular correspondiente se carga en este programa y se realiza el análisis a fin de identificar los posibles sitios de unión con el ligando.
+LISE
+  ~ La primer etapa del acoplamiento para la proteína es el análisis de cavidades en su superficie, donde se puede acoplar el ligando. Se realizará mediante el software LISE. El archivo de estructura molecular correspondiente se carga en este programa y se realiza el análisis a fin de identificar los posibles sitios de unión con el ligando.
 
 PyMOL
   ~ El acoplamiento se realiza desde la interfaz de usuario de PyMOL.

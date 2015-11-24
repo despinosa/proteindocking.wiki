@@ -102,6 +102,16 @@ references:
       - 10
   title: "Proteínas"
 
+- id: wwpdbesp
+  type: webpage
+  URL: http://www.wwpdb.org/documentation/file-format-content/format33/v3.3.html
+  accessed:
+    date-parts:
+    - - 2015
+      - 11
+      - 23
+  title: "Protein Data Bank Contents Guide"  
+
 - id: teodoro01
   type: article-journal
   author:

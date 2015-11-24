@@ -74,10 +74,9 @@ El proyecto se desarrolla como una extensión al software PyMOL. Por ello, la el
 Además, al ser una aplicación de usuario final, se tiene como objetivo de implantación hardware de escritorio común, sin componenetes especializados. Esto se tendrá en cuenta para cualquier optimización que se decida realizar.
 
 
-
 ## Reglas de negocio
 Archivos PDB
-  ~ Los archivos que se cargarán en el sistema únicamente pueden ser de tipo PDB, uno con la información de una proteína y otro con la información de un ligando. Archivos con más de una cadena de estructura serán descartados como inválidos.
+  ~ Los archivos que se cargarán en el sistema únicamente pueden ser de tipo PDB, uno con la información de una proteína y otro con la información de un ligando. Archivos con más de una cadena de estructura serán descartados como inválidos. Se validarán en base a la especificación indicada por el Worldwide Protein Data Bank [[@wwpdbesp]], donde se encuentra el formato y campos requeridos que tienen que tener dichos archivos PDB. Para las proteínas se necesitará tener los datos de HELIX y/o SHEET, que son los que especifican las estructuras secundarias de la proteína, para poder ejecutar nuestro algoritmo.
 
 Complejo acoplado
   ~ El usuario podrá guardar o no el archivo PDB de la molécula acoplada resultante.

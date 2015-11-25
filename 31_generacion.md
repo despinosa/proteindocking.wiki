@@ -76,5 +76,43 @@
 
 
 ### Diagrama de componentes
+
+1. Nombre del componente: PyMOL
+* Descripción: En el software libre PyMOL implementaremos los métodos necesarios para integrar nuestro sistema.
+* Puertos:
+	+ GUI: El componente estará integrado al software libre PyMOL.
+* Interfaces:
+	+ Load molecules: Se implementarán los métodos que crearán la instancia de complex, en el cual se cargarán las biomoléculas.
+	+ Run docking algorithm: Se implementarán los métodos que den la señal para empezar la ejecución del algoritmo.
+
+2. Nombre del componente: Complex
+* Descripción: Este componente dependerá de la interfaz analizador de moléculas, la cual creará la instancia de las biomoléculas a utilizar.
+* Interfaces:
+	+ Molecule analyzer: Implementará los métodos con los cuales se crearan las instancias de las biomoléculas.
+
+3. Nombre del componente: DockingAlgorithm
+* Descripción: En este componente crearemos la instancia de nuestro algoritmo evolutivo a utilizar.
+* Puertos:
+	+ Thread: Se implementará la clase Thread para realizar la paralelización del algoritmo.
+* Interfaces:
+	+ EA implementation: Se implementará los métodos para poder instanciar y utilizar el algoritmo evolutivo ALPS.
+
+4. Nombre del componente: Molecule
+* Descripción: Este componente implementará el analizador de cavidades y el analizador de flexibilidad, también aquí se cargará la información de las biomoléculas.
+* Puertos:
+	+ LISE: Se implementarán funciones que llamen al software libre LISE para analizar las cavidades de la proteína.
+	+ GROMACS: Se implementarán funciones que llamen al software libre GROMACS para analizar la flexibilidad del ligando.
+* Interfaces:
+	+ Analizador de cavidades: Se implementarán funciones para llamar al software analizador de cavidades LISE e integrar el resultado a la biomolécula correspondiente.
+	+ Analizador de flexibilidad: Se implementarán funciones para llamar al software analizador de flexibilidad GROMACS e integrar el resultado a la biomolécula correspondiente.
+
+5. Nombre del componente: LISE
+* Descripción: Software libre utilizado para predecir posibles cavidades de una proteína.
+6. Nombre del componente: GROMACS
+* Descripción: Software libre utilizado para calcular los modos normales de una molécula utilizando dinámica molecular.
+7. Nombre del componente: ALPS
+* Descripción: En este componente se crearán todos los atributos y métodos necesarios para ejecutar el algoritmo de acoplamiento molecular.
+* Puertos:
+	+ numpy: Utilizaremos un paquete de Python comúnmente usado en cómputo científico llamado numpy. El cual ofrece un gran número de funciones matemáticas y mayor soporte para arreglos multi-dimensionales.
 ![Diagrama de componentes del sistema.](img/DiagramasUML/ComponentDiagram/ComponentDiagram_v1.png) \ 
 

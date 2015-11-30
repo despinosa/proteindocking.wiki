@@ -131,6 +131,18 @@ references:
   page: 960-966
   language: en-US
 
+- id: bakerea
+  type: book
+  author:  
+  - family: Baker
+    given: J. E.
+  issued:
+    date-parts:
+    - - 1985
+  title: 'Genetic Algorithms and their Applications: Proceedings of the First International Conference on Genetic Algorithms'  
+  page: 101-111
+  language: en-US
+
 - id: leach01
   type: book
   author:
@@ -200,6 +212,28 @@ references:
   issue: 9
   page: 1919-1928
   language: en-US
+
+- id: hfcpaper
+  type: paper-conference
+  author:
+  - family: Hu
+    given: Jianjuan
+  - family: Goodman
+    given: Erik
+  - family: Seo
+    given: Kisung
+  - family: Fan
+    given: Zhun
+  - family: Rosenber
+    given: Rondal
+  issued:
+    date-parts:
+    - - 2005
+      - 7
+  title: 'The hierarchical fair competition (HFC) framework for sustainable evolutionary algorithms'
+  container-title: 
+  page: 10-14
+  language: en-US  
 
 - id: garzon09
   type: article-journal

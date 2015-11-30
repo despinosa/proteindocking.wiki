@@ -83,9 +83,11 @@ NAMD es un código paralelo de dinámica molecular, orientado a objetos, diseña
 GROMACS simula dinámica molecular y ecuaciones Newtonianas para sistemas de cientos de millones de partículas.
 Está diseñado principalmente para moléculas como proteínas, lípidos y ácidos nucléicos que tienen muchas interacciones de uniones. 
 GROMACS tiene un rendimiento extremadamente alto comparado con otros programas gracias a las muchas optimizaciones que se han agregado al código.
+http://www.gromacs.org/About_Gromacs
 
 ### LISE
 LISE es un servidor web con un nuevo método para la predicción de sitios de unión en proteínas. Se diferencia de un número de servidores disponibles actualmente para tales predicciones en dos aspectos. En primer lugar, en lugar de basarse en el conocimiento de estructuras de proteínas similares, la identificación de cavidades superficiales o estimación de la energía de enlace, LISE calcula una puntuación contando motivos geométricos extraídos de sub-estructuras de las redes de interacción de conexión átomos de la proteína y el ligando. Estos motivos de la red tienen en cuenta  propiedades espaciales y fisicoquímicas de los átomos de la proteína de la superficie a interactuar con el ligando. En segundo lugar, LISE ha sido probado más a fondo, con una base de datos no redundante con más de 2000 proteinas.
+http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3692107/
 
 ### elNémo
 elNémo es la Web de interfaz a la red Modelo elástico (ENM), una manera rápida y sencilla para el cálculo de los modos de baja frecuencia de una macromolécula. Gracias a la aproximación RTB este servidor puede realizar cálculos para los sistemas de todos los átomo.

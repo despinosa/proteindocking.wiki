@@ -93,5 +93,5 @@ elNémo es la Web de interfaz a la red Modelo elástico (ENM), una manera rápid
 ## Recepción
 La bioinformática ha sido bien recibida en la comunidad científica dedicada al estudio de moléculas biológicamente relevantes. Esta comunidad comprende diversas disciplinas, desde las ciencias de la computación hasta ramas de la física, química y biología.
 
-Los investigadores interesados no siempre tienen conocimiento del uso de software especializado. En este
+Los investigadores interesados no siempre tienen conocimiento del uso de software especializado. Para este público son particularmente útiles herramientas con interfaz de usuario intuitiva y usable.
 

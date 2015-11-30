@@ -16,15 +16,19 @@ En general se pueden observar dos clases de algoritmos evolutivos: los de indivi
 El uso de estas técnicas ha resultado en un avance significativo en sistemas de acoplamiento más rápidos en la obtención de resultados deseables.
 
 ### Recocido simulado
+<<<<<<< HEAD
 Es un método probabilístico utilizado para problemas de optimización global. Annealing es el proceso en el que la temperatura de una substancia fundida es reducida lentamente hasta que dicha substancia se cristaliza para convertirse en un solo cristal más grande. Una parte clave del proceso es la utilización de temperatura en la transición de líquido a sólido. El cristal perfecto que se obtiene al final corresponde al mínimo global de la energía libre. Annealing simulado es el proceso computacional que realiza lo mencionada para encontrar la óptima solución en problemas que tienen un número vasto de soluciones posibles. En este método el costo de la función es el de la energía libre y un parámetro de control corresponde a la temperatura. 
+=======
+Es un método probabilístico utilizado para problemas de optimización global. Recocido es el proceso en el que la temperatura de una substancia fundida es reducida lentamente hasta que dicha substancia se cristaliza para convertirse en un solo cristal más grande. Una parte clave del proceso es la utilización de temperatura en la transición de líquido a sólido. El cristal perfecto que se obtiene al final corresponde al mínimo global de la energía libre. Recocido simulado es el proceso computacional que realiza lo mencionado para encontrar la óptima solución en problemas que tienen un número vasto de soluciones posibles. En este método el costo de la función es el de la energía libre y un parámetro de control corresponde a la temperatura. 
+>>>>>>> origin/master
 
-En el problema del docking el algoritmo empieza desde un estado aleatorio con una temperatura inicial. En cada paso, el ligando explora el espacio a conformar y se agrega un desplazamiento aleatorio pequeño en cada ángulo que puede conformar y se evalúa la energía, compuesta por diferentes interacciones de fuerzas intermoleculares entre la proteína y el ligando.
+En el problema de acoplamiento, el algoritmo empieza desde un estado aleatorio con una temperatura inicial. En cada paso, el ligando explora el espacio a conformar y se agrega un desplazamiento aleatorio pequeño en cada ángulo que puede conformar y se evalúa la energía, compuesta por diferentes interacciones de fuerzas intermoleculares entre la proteína y el ligando.
 
-Para garantizar la solución mínima global, necesitaríamos un infinito de variaciones en la temperatura [[@leach01]]. Esto se debe a que este algoritmo, similar a otros algoritmos evolutivos de individuo, suele encontrar puntos óptimos locales del problema a optimizar. Entonces, varias ejecuciones de dicho método pueden darnos diferentes conformaciones de energía baja de un complejo. [[@leach01]]
+Para garantizar la solución mínima global, se necesitaría un infinito de variaciones en la temperatura [[@leach01]]. Esto se debe a que este algoritmo, similar a otros algoritmos evolutivos de individuo, suele encontrar puntos óptimos locales del problema a optimizar. Entonces, varias ejecuciones de dicho método pueden devolver diferentes conformaciones de energía baja de un complejo. [[@leach01]]
 
 
 ### Algoritmo genético
-Estos algoritmos utilizan ideas basadas en el lenguaje de los genéticos en la naturaleza y evolución biológica. En el caso del problema del docking los cromosomas se definen con el comportamiento que puede tener un ligando con una proteína, basados en su traslación, orientación y conformación del ligando con respecto a la proteína [[@morris98]]. El estado del ligando corresponde con su genotipo, sus coordenadas atómicas corresponden con el fenotipo. Los valores de adaptación son las interacciones totales de las energías del ligando con la proteína, y esto es evaluado utilizando una función de energía.
+Estos algoritmos utilizan ideas basadas en el lenguaje de los genéticos en la naturaleza y evolución biológica. En el caso del problema del acoplamiento los cromosomas se definen con el comportamiento que puede tener un ligando con una proteína, basados en su traslación, orientación y conformación del ligando con respecto a la proteína [[@morris98]]. El estado del ligando corresponde con su genotipo, sus coordenadas atómicas corresponden con el fenotipo. Los valores de adaptación son las interacciones totales de las energías del ligando con la proteína, y esto es evaluado utilizando una función de energía.
 
 Se realizan también funciones de evolución, como lo son el cruzamiento (crossover), la mutación y la selección, para poder dar a luz a la siguiente generación. Para mejorar la eficiencia de algunos algoritmos de este tipo se han empleado cruzamientos binarios y mutación binaria. También se han implementado áreas de búsqueda local para mejorar estos algoritmos.
 
@@ -53,7 +57,13 @@ El algoritmo ALPS puede evitar el problema de convergencia en óptimos locales, 
 En la figura \ref{alps_plot} podemos ver una gráfica del rendimiento del algoritmo ALPS en comparación con un algoritmo evolutivo canónico y uno aplicando el modelo HFC, en el cual los niveles de aptitud se ajustan cada cierto número de generaciones. Se realizaron 15 pruebas, en cada prueba se evaluó 2 millones de veces. En la gráfica podemos ver el promedio de las evaluaciones acorde al mejor individuo de la población de cada algoritmo.
 
 
+<<<<<<< HEAD
 ![Esquema de un sistema utilizando ALPS, con n capas y m individuos en cada población\label{alps_1}](img/alps.PNG)
+=======
+Dicho algoritmo puede evitar el problema de convergencia en óptimos locales, comúnmente observado en muchos algoritmos genéticos, y realizar una convergencia en un óptimo global, esto debido a que cada ciertos intervalos de tiempo, se proponen nuevas poblaciones en la primera capa de edad del algoritmo. La edad en el algoritmo se mide con qué tanto tiempo a estado la familia de material genotípico de un individuo en la población. Para calcular la edad de los descendientes que se generan en el proceso de mutación y cruzamiento, se toma la edad del pariente más viejo y se le suma 1. Con base en esto se van acomodando en las diferentes capas de edad los individuos.
+
+![Esquema de un sistema utilizando ALPS, con n capas y m individuos en cada población](img/alps.PNG)
+>>>>>>> origin/master
 
 ![Gráfica de comparación entre el algoritmo ALPS, algoritmo evolutivo estándar y HFC\label{alps_plot}](img/alps_plot.PNG)
 

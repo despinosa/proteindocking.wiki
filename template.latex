@@ -150,7 +150,11 @@ $endfor$
   \vspace{0.5cm}
   {\scshape\large TT 2015-A043 \par}
   \vspace{1cm}
+  $if(partial)$
+  {\huge\bfseries Sistema de acoplamiento molecular (preliminar) \par}
+  $else$
   {\huge\bfseries Sistema de acoplamiento molecular \par}
+  $endif$
   \vfill
   {\large\itshape Daniel Espinosa Galindo \par}
   {\large\itshape Jesús A. Fernández Flores \par}
@@ -167,6 +171,12 @@ $endfor$
   {\today\par}
 
   \end{center}
+  \newpage
+
+
+  \mbox{}
+  \thispagestyle{empty}
+  \newpage
 
     \begin{abstract}
   El presente trabajo propone una nueva aproximación al problema de acoplamiento molecular. Este consiste en determinar la manera en que dos biomoléculas se unen de acuerdo a su estructura. Se conseguirá utilizando un enfoque que contemplará el uso de algoritmos evolutivos y simulación de sistemas. Resolver este problema es uno de los intereses centrales de la bioinformática y es de suma importancia en el campo de la farmacología, ya que es esencial encontrar el acoplamiento entre moléculas. Estas herramientas resultan esenciales para reducir sensiblemente costos y tiempos en investigación y desarrollo.

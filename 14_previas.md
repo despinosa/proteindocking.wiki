@@ -16,11 +16,7 @@ En general se pueden observar dos clases de algoritmos evolutivos: los de indivi
 El uso de estas técnicas ha resultado en un avance significativo en sistemas de acoplamiento más rápidos en la obtención de resultados deseables.
 
 ### Recocido simulado
-<<<<<<< HEAD
-Es un método probabilístico utilizado para problemas de optimización global. Annealing es el proceso en el que la temperatura de una substancia fundida es reducida lentamente hasta que dicha substancia se cristaliza para convertirse en un solo cristal más grande. Una parte clave del proceso es la utilización de temperatura en la transición de líquido a sólido. El cristal perfecto que se obtiene al final corresponde al mínimo global de la energía libre. Annealing simulado es el proceso computacional que realiza lo mencionada para encontrar la óptima solución en problemas que tienen un número vasto de soluciones posibles. En este método el costo de la función es el de la energía libre y un parámetro de control corresponde a la temperatura. 
-=======
-Es un método probabilístico utilizado para problemas de optimización global. Recocido es el proceso en el que la temperatura de una substancia fundida es reducida lentamente hasta que dicha substancia se cristaliza para convertirse en un solo cristal más grande. Una parte clave del proceso es la utilización de temperatura en la transición de líquido a sólido. El cristal perfecto que se obtiene al final corresponde al mínimo global de la energía libre. Recocido simulado es el proceso computacional que realiza lo mencionado para encontrar la óptima solución en problemas que tienen un número vasto de soluciones posibles. En este método el costo de la función es el de la energía libre y un parámetro de control corresponde a la temperatura. 
->>>>>>> origin/master
+Es un método probabilístico utilizado para problemas de optimización global. Recocido es el proceso en el que la temperatura de una substancia fundida es reducida lentamente hasta que dicha substancia se cristaliza para convertirse en un solo cristal más grande. Una parte clave del proceso es la utilización de temperatura en la transición de líquido a sólido. El cristal perfecto que se obtiene al final corresponde al mínimo global de la energía libre. Recocido simulado es el proceso computacional que realiza lo mencionado para encontrar la óptima solución en problemas que tienen un número vasto de soluciones posibles. En este método el costo de la función es el de la energía libre y un parámetro de control corresponde a la temperatura.
 
 En el problema de acoplamiento, el algoritmo empieza desde un estado aleatorio con una temperatura inicial. En cada paso, el ligando explora el espacio a conformar y se agrega un desplazamiento aleatorio pequeño en cada ángulo que puede conformar y se evalúa la energía, compuesta por diferentes interacciones de fuerzas intermoleculares entre la proteína y el ligando.
 
@@ -51,24 +47,16 @@ Es un marco de trabajo utilizado en algoritmos genéticos, programación genéti
 #### Estructura de población en capas según edad (ALPS)
 Los algoritmos genéticos con estructura de población en capas según edad (ALPS) son una mejoría de algoritmos evolutivos sostenibles enfocada a la robustez. Es decir, propone un mecanismo de garantizar mejores resultados a costa de menor rapidez. Una aproximación para mejorar la robustez consiste en la ejecución con diferentes valores iniciales, ignorando los óptimos locales donde hayan quedado las corridas menos valiosas. ALPS, en su lugar, ejecuta varias instancias del algoritmo, fragmentando la población en rangos de edad, y sólo reinicia una de ellas. Una de las características  mas llamativas en este algoritmo es que se pueden correr varias instancias del algoritmo de búsqueda en paralelo, ya que se dividen las poblaciones en capas acorde a su edad, podemos considerar cada capa como una instancia diferente para poder ejecutarlo en paralelo[[@hornby09]]. Podemos ver el esquema en la figura \ref{alps_1}. Cada capa de población tiene una edad máxima y no puede contener material genético que sea más viejo que la edad máxima, otra característica que podemos resaltar es que el algoritmo de búsqueda en una capa en específico puede utilizar materia genético de su población y de poblaciones más jóvenes, pero solamente puede reemplazar individuos de su propia población.
 
-
 El algoritmo ALPS puede evitar el problema de convergencia en óptimos locales, comúnmente observado en muchos algoritmos genéticos, y realizar una convergencia en un óptimo global, esto debido a que se incrementa el número de mutaciones en la población total, ya que cada ciertos intervalos de tiempo, se proponen nuevas poblaciones en la primera capa de edad del algoritmo. La edad en el algoritmo se mide con qué tanto tiempo a estado la familia de material genotípico de un individuo en la población. Para calcular la edad de los descendientes que se generan en el proceso de mutación y cruzamiento, se toma la edad del pariente más viejo y se le suma 1. Con base en esto se van acomodando en las diferentes capas de edad los individuos. La diferencia crucial de este algoritmo con HFC es que ALPS utiliza la edad como atributo para competir y generar descendientes y HFC utiliza valores de aptitud, de esta manera en ALPS un individuo no se puede quedar en la población para siempre, a menos de que sea el óptimo global.
 
 En la figura \ref{alps_plot} podemos ver una gráfica del rendimiento del algoritmo ALPS en comparación con un algoritmo evolutivo canónico y uno aplicando el modelo HFC, en el cual los niveles de aptitud se ajustan cada cierto número de generaciones. Se realizaron 15 pruebas, en cada prueba se evaluó 2 millones de veces. En la gráfica podemos ver el promedio de las evaluaciones acorde al mejor individuo de la población de cada algoritmo.
 
-
-<<<<<<< HEAD
 ![Esquema de un sistema utilizando ALPS, con n capas y m individuos en cada población\label{alps_1}](img/alps.PNG)
-=======
-Dicho algoritmo puede evitar el problema de convergencia en óptimos locales, comúnmente observado en muchos algoritmos genéticos, y realizar una convergencia en un óptimo global, esto debido a que cada ciertos intervalos de tiempo, se proponen nuevas poblaciones en la primera capa de edad del algoritmo. La edad en el algoritmo se mide con qué tanto tiempo a estado la familia de material genotípico de un individuo en la población. Para calcular la edad de los descendientes que se generan en el proceso de mutación y cruzamiento, se toma la edad del pariente más viejo y se le suma 1. Con base en esto se van acomodando en las diferentes capas de edad los individuos.
-
-![Esquema de un sistema utilizando ALPS, con n capas y m individuos en cada población](img/alps.PNG)
->>>>>>> origin/master
 
 ![Gráfica de comparación entre el algoritmo ALPS, algoritmo evolutivo estándar y HFC\label{alps_plot}](img/alps_plot.PNG)
 
 ## Estado del arte
-### AutoDock y AutoDockX
+### AutoDock
 El sistema AutoDock es uno de los más usados en el campo de acoplamiento molecular, ya que predice como las moléculas pequeñas se unen a otra molécula que tenga estructura tridimensional conocida [[@morris98]]. Este sistema utiliza tres diferentes algoritmos de búsqueda: simulated annealing (SA), algoritmo genético (GA) y algoritmo genético Lamarckiano (LGA). La desventaja con estos algoritmos es que están sujetos al problema de optimización local y debido a la naturaleza estocástica  de los algoritmos, para obtener resultados razonables en el sistema hay que correrlo múltiples veces, esto aumenta significativamente el tiempo computacional necesario 
 para el acoplamiento.
 

@@ -1,7 +1,7 @@
 # Bioinformática
-La bioinformática es una rama interdisciplinaria que nació como respuesta a la necesidad de interpretar y almacenar la enorme cantidad de información obtenida por los biólogos. Se ha notado por su uso generalizado de la web. Actualmente se encuentran disponibles en el intenet tanto inmensas bases de datos de secuencias y estructuras de péptidos como aplicaciónes de distintos ámbitos, algunos de estos programas con años de trabajo y refinamiento. [[@cohen04]]
+La bioinformática es una rama interdisciplinaria que nació como respuesta a la necesidad de interpretar y almacenar la enorme cantidad de información obtenida por los biólogos. El enfoque principal que se ha tenido es sobre la forma, composición e interacciones entre biomoléculas. [[@cohen04]]
 
-El enfoque principal que se ha tenido es sobre la forma, composición e interacciones entre biomoléculas.
+La bioinformática se ha notado por su uso generalizado de la web. Actualmente se encuentran disponibles en el intenet tanto inmensas bases de datos de secuencias y estructuras de péptidos como aplicaciónes de distintos ámbitos, algunos de estos programas con años de trabajo y refinamiento. [[@cohen04]]
 
 ## Gestión de la información
 Un reto importante para la comunidad de la bioinformática ha sido la adquisición, mantenimiento y actualización de bases de datos de información biofísica esencial para el avance de la rama.
@@ -38,58 +38,7 @@ Almacena la información de la estructura molecular en archivos independientes d
 ### Secuencias de aminoácidos
 Las proteínas pertenecen al tipo de moléculas llamadas "polímeros" es decir, están compuestas de una sucesión de "ladrillos" menores. Mas específicamente son polímeros lineales es decir, se componen de una secuencia lineal de "ladrillos" que son, en el caso de las proteínas, los aminoácidos. Los aminoácidos son pequeñas moléculas que comparten algunas características y que pueden unirse entre sí para formar largas cadenas, las proteínas. Como existen veinte aminoácidos distintos, y una proteína puede tener fácilmente varios cientos de aminoácidos, resulta que la forma en que se ordenan los aminoácidos en una proteína es única para ella y determina las características de esta. A este ordenamiento de aminoácidos se le llama secuencia aminoacídica de una proteína. Las proteínas, pese a ser cadenas lineales, no se mantienen como un hilo estirado; sino que se pliegan sobre si mismas para adquirir una estructura tridimencional que condiciona su estructura y función (estructura secundaria y terciaria) la forma de plegarse de cada proteína; también depende de la secuencia aminoacídica que tenga, llamandose también a esta secuencia "estructura primaria" de la proteína. Aunque hasta ahora actualmente no se ha logrado, debiera ser posible predecir la estructura tridimencional de una proteína conociendo su estructura primaria (salvo en algunos casios especiales). La secuencia de aminoácidos de una proteína viene determinada por la secuencia de nucleótidos del ADN del gen que la codifica.
 
-#### FASTA
-En el mundo de la bioinformática las secuencias de aminoácidos pueden ser representadas para su manejo con un formato llamado FASTA. 
 
-El formato FASTA es un formato de fichero informático basado en texto, utilizado para representar secuencias bien de ácidos nucleicos, bien de péptido, y en el que los pares de bases o los aminoácidos se representan usando códigos de una única letra. El formato también permite incluir nombres de secuencias y comentarios que preceden a las secuencias en sí.
-
-La simplicidad del formato FASTA hace fácil el manipular y analizar secuencias usando herramientas de procesado de textos y lenguajes de guion como Python y PERL.
-
-Una secuencia bajo formato FASTA comienza con una descripción en una única línea (línea de cabecera), seguida por líneas de datos de secuencia. La línea de descripción se distingue de los datos de secuencia por un símbolo `>` (mayor que) en la primera columna. La palabra siguiente a este símbolo es el identificador de la secuencia, y el resto de la línea es la descripción (ambos son opcionales). No debería existir espacio entre el `>` y la primera letra del identificador. Se recomienda que todas las líneas de texto sean menores de 80 caracteres. La secuencia termina si aparece otra línea comenzando con el símbolo `>`; esto indica el comienzo de otra secuencia.
-
-## Aplicaciones
-Existen varias aplicaciones que modelan la dinámica molecular y ofrecen varias opciones para trabajar sobre el modelo de una proteína.
-
-### PyMOL
-PyMOL es un visor molecular de código abierto y auspiciado por usuarios creado por Warren Lyford Delano y comercializado por Delano Scientific LLC, una compañía dedicada a la creación de herramientas accesibles universalmente para las comunidades científicas y educacionales. PyMOL es apropiado para producir imágenes 3D de alta calidad de moléculas pequeñas y de macromoléculas biológicas, como las proteínas.
-
-PyMOL es una de las pocas herramientas de visualización de fuente abierta disponibles para biología estructural. La parte Py de su nombre alude al hecho de que extiende a, y es extensible mediante el lenguaje de programación Python, debido a lo cual puede ser extendido para realizar análisis complejos de estructuras moleculares utilizando bibliotecas disponibles para Python como NumPy o pylab. PyMOL es un software ampliamente usado y difundido en el ámbito científico y es facilmente escalable.
-
-#### Pruebas
-La utilidad de PyMOL es muy amplia. Su principal aplicación es la visualización de una biomolécula en 3D.
-
-![Visualización simple de una proteina](img/PyMOL1.png)
-
-Se puede resaltar por colores el inicio y fin de una cadena.
-
-![Inicio y fin de una cadena](img/PyMOL2.png)
-
-O ver cada cadena de un diferente color.
-
-![Resaltar por color las cadenas](img/PyMOL3.png)
-
-También existe una opción para tomar una imagen de una molécula de alta resolución.
-
-![Molécula en alta resolución](img/PyMOL4.png)
-
-Es fácil añadir aminoácidos para su visualización, como en el caso del ejemplo se añadieron la Isoleucina (`ile`) y el triptófano (`trp`).
-
-![Aminoacidos](img/PyMOL5.png)
-
-### NAMD
-NAMD es un código paralelo de dinámica molecular, orientado a objetos, diseñado para la simulación de grandes sistemas moleculares. Preparación y análisis de simulación se integra en el paquete de visualización VMD. 
-
-### GROMACS
-GROMACS simula dinámica molecular y ecuaciones Newtonianas para sistemas de cientos de millones de partículas.
-Está diseñado principalmente para moléculas como proteínas, lípidos y ácidos nucléicos que tienen muchas interacciones de uniones. 
-GROMACS tiene un rendimiento extremadamente alto comparado con otros programas gracias a las muchas optimizaciones que se han agregado al código.[[@gromacs01]]
-
-
-### LISE
-LISE es un servidor web con un nuevo método para la predicción de sitios de unión en proteínas. Se diferencia de un número de servidores disponibles actualmente para tales predicciones en dos aspectos. En primer lugar, en lugar de basarse en el conocimiento de estructuras de proteínas similares, la identificación de cavidades superficiales o estimación de la energía de enlace, LISE calcula una puntuación contando motivos geométricos extraídos de sub-estructuras de las redes de interacción de conexión átomos de la proteína y el ligando. Estos motivos de la red tienen en cuenta  propiedades espaciales y fisicoquímicas de los átomos de la proteína de la superficie a interactuar con el ligando. En segundo lugar, LISE ha sido probado más a fondo, con una base de datos no redundante con más de 2000 proteinas.[[@lise01]]
-
-### elNémo
-elNémo es la Web de interfaz a la red Modelo elástico (ENM), una manera rápida y sencilla para el cálculo de los modos de baja frecuencia de una macromolécula. Gracias a la aproximación RTB este servidor puede realizar cálculos para los sistemas de todos los átomo.
 
 ## Recepción
 La bioinformática ha sido bien recibida en la comunidad científica dedicada al estudio de moléculas biológicamente relevantes. Esta comunidad comprende diversas disciplinas, desde las ciencias de la computación hasta ramas de la física, química y biología.

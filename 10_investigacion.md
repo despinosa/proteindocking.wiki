@@ -1,1 +1,1 @@
-\part{Investigación documental}
+\part{Investigación}

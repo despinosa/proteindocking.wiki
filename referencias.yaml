@@ -331,15 +331,22 @@ references:
       - 18
   title: "CAPRI"
 
-- id: lise01
-  type: webpage
-  URL: http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3692107/
-  accessed:
+- id: xie12
+  type: article-journal
+  author:
+  - family: Xie
+    given: Zhong-Ru
+  - family: Hwang
+    given: Min-Jing
+  issued:
     date-parts:
-    - - 2015
-      - 11
-      - 18
-  title: "LISE"
+    - - 2012
+      - 04
+  title: 'Ligand Binding Site Prediction Using Ligand Interacting and Binding Site-Enriched Protein Triangles'
+  container-title: Bioinformatics
+  volume: 28
+  page: 1579-1585
+  language: en-US
 
 - id: gromacs01
   type: webpage

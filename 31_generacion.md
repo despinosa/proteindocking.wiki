@@ -17,10 +17,25 @@
 
 
 ### Diagramas de actividades
+
+* Descripción:
+1. El usuario tiene que cargar, mediante la interfaz gráfica integrada a PyMOL un archivo PDB del ligando y de la proteína a acoplar.
+2. La interfaz mandará a llamar al PDBParser, el cual validará los archivos PDB y cargará la información del ligando y la proteína necesaria para realizar el acoplamiento.
+3. En caso de que alguno de los archivos PDB sea inválido, la interfaz gráfica avisará al usuario.
+4. Si son válidos los archivos, la interfaz habilitará el botón de realizar acoplamiento, el cual será presionado por el usuario.
+5. Al empezar el acoplamiento se creará una instancia del algoritmo de acoplamiento, en este caso ALPS.
+6. Durante el proceso se mandarán señales asíncronas a la interfaz gráfica de manera que se pueda visualizar el progreso del algoritmo.
+7. Una vez terminado el proceso la interfaz gráfica mostrará los resultados utilizando el visor molecular de PyMOL.
+8. La interfaz le dará la opción al usuario de guardar o no la configuración del complejo acoplado.
+
 ![Diagrama de actividades general del sistema.](img/DiagramasUML/ActivityDiagram/ActivityDiagram_general.png) \ 
 
-#### Carga de moléculas
+<!-- #### Carga de moléculas
 
+1. El usuario carga el archivo PDB de la proteína, después la interfaz manda una señal para crear la instancia de un complejo.
+2. El complejo crea la instancia de una proteína, valida el archivo PDB cargado y si es válido guarda la información necesaria de la proteína en su instancia.
+3. Si el archivo no es válido manda un mensaje al usuario.
+4. Si el archivo es válido
 ![Diagrama de actividades para el caso de uso de carga de moléculas.](img/DiagramasUML/ActivityDiagram/ActivityDiagram_1.png) \ 
 
 #### Acoplamiento
@@ -29,7 +44,7 @@
 
 #### Visualización
 
-![Diagrama de actividades para el caso de uso de visualización.](img/DiagramasUML/ActivityDiagram/ActivityDiagram_3.png) \ 
+![Diagrama de actividades para el caso de uso de visualización.](img/DiagramasUML/ActivityDiagram/ActivityDiagram_3.png) \  -->
 
 ### Diagramas de secuencias
 #### Carga de moléculas

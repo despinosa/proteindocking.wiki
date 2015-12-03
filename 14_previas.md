@@ -11,7 +11,7 @@ La simulación por computadora consiste en programar las interacciones y caracte
 ## Algoritmos evolutivos
 Los algoritmos evolutivos sirven de apoyo en la búsqueda de un valor mínimo de una heurística en un espacio inmenso o infinito. Están usualmente inspirados en procesos biológicos.
 
-En general se pueden observar dos clases de algoritmos evolutivos: los de individuo, que se centran en optimizar una solución única, y los de población, que trabajan con un conjunto de solucionesy operan sobre ellas hasta encontrar el óptimo deseado.
+En general se pueden observar dos clases de algoritmos evolutivos: los de individuo, que se centran en optimizar una solución única, y los de población, que trabajan con un conjunto de soluciones y operan sobre ellas hasta encontrar el óptimo deseado.
 
 El uso de estas técnicas ha resultado en un avance significativo en sistemas de acoplamiento más rápidos en la obtención de resultados deseables.
 
@@ -24,7 +24,7 @@ Para garantizar la solución mínima global, se necesitaría un infinito de vari
 
 
 ### Algoritmo genético
-Estos algoritmos utilizan ideas basadas en el lenguaje de los genéticos en la naturaleza y evolución biológica. En el caso del problema del acoplamiento los cromosomas se definen con el comportamiento que puede tener un ligando con una proteína, basados en su traslación, orientación y conformación del ligando con respecto a la proteína [[@morris98]]. El estado del ligando corresponde con su genotipo, sus coordenadas atómicas corresponden con el fenotipo. Los valores de adaptación son las interacciones totales de las energías del ligando con la proteína, y esto es evaluado utilizando una función de energía.
+Estos algoritmos utilizan ideas basadas en el lenguaje de los genéticos en la naturaleza y evolución biológica. En el caso del problema del acoplamiento los cromosomas se definen con el comportamiento que puede tener un ligando con una proteína, basados en sus angulos de traslación, rotación, orientación y conformación del ligando con respecto a la proteína [[@morris98]]. El estado del ligando corresponde con su genotipo, sus coordenadas atómicas corresponden con el fenotipo. Los valores de adaptación son las interacciones totales de las energías del ligando con la proteína, y esto es evaluado utilizando una función de energía.
 
 Se realizan también funciones de evolución, como lo son el cruzamiento (crossover), la mutación y la selección, para poder dar a luz a la siguiente generación. Para mejorar la eficiencia de algunos algoritmos de este tipo se han empleado cruzamientos binarios y mutación binaria. También se han implementado áreas de búsqueda local para mejorar estos algoritmos.
 

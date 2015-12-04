@@ -1,4 +1,4 @@
-# Aproximaciones previas
+# Estado del arte
 Los primeros sistemas realizados para el docking utilizaban la transformada rápida de Fourier para lograr un acercamiento eficiente a los posibles espacios acoplables [[@bajaj11]]. Por otro lado, otros han empleado el conocimiento bioquímico del proceso de acoplamiento para predecirlo; estos incluyen sistemas que implementaban algoritmos que utilizan la forma de las moléculas e información fisicoquímica [[@geppert10]].
 
 El acoplamiento de biomoleculas actualmente se suele atacar como un problema de optimización. Se tienen dos estructuras, proteína y ligando, de las que busca la conformación más estable. Esto implica que su energía libre sea mínima. Así, se tiene una heurística intuitiva para la búsqueda de la configuración más estable.
@@ -55,7 +55,7 @@ En la figura \ref{alps_plot} podemos ver una gráfica del rendimiento del algori
 
 ![Gráfica de comparación entre el algoritmo ALPS, algoritmo evolutivo estándar y HFC\label{alps_plot}](img/alps_plot.PNG)
 
-## Estado del arte
+## Trabajo previo
 ### AutoDock
 El sistema AutoDock es uno de los más usados en el campo de acoplamiento molecular, ya que predice como las moléculas pequeñas se unen a otra molécula que tenga estructura tridimensional conocida [[@morris98]]. Este sistema utiliza tres diferentes algoritmos de búsqueda: simulated annealing (SA), algoritmo genético (GA) y algoritmo genético Lamarckiano (LGA). La desventaja con estos algoritmos es que están sujetos al problema de optimización local y debido a la naturaleza estocástica  de los algoritmos, para obtener resultados razonables en el sistema hay que correrlo múltiples veces, esto aumenta significativamente el tiempo computacional necesario 
 para el acoplamiento.

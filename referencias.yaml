@@ -348,15 +348,29 @@ references:
   page: 1579-1585
   language: en-US
 
-- id: gromacs01
-  type: webpage
-  URL: http://www.gromacs.org/About_Gromacs
-  accessed:
+- id: szilard15
+  type: paper-conference
+  author:
+  - family: Szilárd
+    given: Páll
+  - family: Abraham
+    given: Mark James
+  - family: Kutzner
+    given: Carsten
+  - family: Hess
+    given: Berk
+  - family: Lindahl
+    given: Erik
+  issued:
     date-parts:
     - - 2015
-      - 11
-      - 18
-  title: "GROMACS"
+      - 04
+  title: 'Tackling Exascale Software Challenges in Molecular Dynamics Simulations with GROMACS'
+  container: Solving Software Challenges for Exascale
+  event: International Conference on Exascale Applications and Software
+  event-place: Stockholm, Sweden
+  page: 3-27
+  language: en-US
 
 
 

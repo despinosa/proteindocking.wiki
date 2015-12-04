@@ -29,12 +29,23 @@ Es fácil añadir aminoácidos para su visualización, como en el caso del ejemp
 
 ![Aminoacidos](img/PyMOL5.png)
 
+
+
 ## GROMACS
 GROMACS simula dinámica molecular y ecuaciones Newtonianas para sistemas de cientos de millones de partículas. Está diseñado principalmente para moléculas como proteínas, lípidos y ácidos nucléicos que tienen muchas interacciones de uniones. 
 
-GROMACS tiene un rendimiento extremadamente alto comparado con otros programas gracias a las muchas optimizaciones que se han agregado al código, incluyendo la aceleración por hardware mediante OpenCL. [[@gromacs01]]
+GROMACS tiene un rendimiento extremadamente alto comparado con otros programas gracias a las muchas optimizaciones que se han agregado al código, incluyendo la aceleración por hardware mediante OpenCL. [[@szilard15]]
 
 Este sistema se empleará para las simulaciones de dinámica molecular que se requieran en el desarrollo del proyecto. Para empezar, se realizará un análisis de modos normales para el ligando; esto determinara la flexibilidad del mismo a considerar en la propuesta de solución. También será útil, una vez obtenida una propuesta de solución, para conocer la energía libre del complejo acoplado.
+
+### Flujo de trabajo
+Como se ha mencionado previamente, el formato estándar para estructuras moleculares en tres dimensiones es PDB. GROMACS maneja diversos tipos de información en formatos tanto propios como comunes. El primer paso entonces en el flujo de trabajo es extraer la topología de la molécula de un archivo PDB mediante la herramienta `pdb2gmx`.
+
+Posteriormente se pasa a una etapa de preprocesado con `grompp`, donde se obtiene la representación interna de GROMACS a partir de la descripción de estructura y topología, además de una serie criterios como los límites geométricos, el esquema de corte y el tipo de campos de fuerza a manejar. Todas estas características se eligen caso a caso, ya que cada opción tiene sus ventajas y desventajas.
+
+Partiendo de esta representación, es posible realizar diversas simulaciones de dinámica molecular. Para el presente trabajo es de paricular interés la simulación de minimización de energía.
+
+
 
 ## LISE
 LISE es un servidor web y aplicación de escritorio con un nuevo método para la predicción de sitios de unión en proteínas. Se diferencia de un número de servidores disponibles actualmente para tales predicciones en dos aspectos. En primer lugar, en lugar de basarse en el conocimiento de estructuras de proteínas similares, la identificación de cavidades superficiales o estimación de la energía de enlace, LISE calcula una puntuación contando motivos geométricos extraídos de subestructuras de las redes de interacción de conexión átomos de la proteína y el ligando. Estos motivos de la red tienen en cuenta  propiedades espaciales y fisicoquímicas de los átomos de la proteína de la superficie a interactuar con el ligando. En segundo lugar, LISE ha sido probado más a fondo, con una base de datos no redundante con más de 2000 proteinas. [[@xie12]]

@@ -42,7 +42,7 @@ $endif$
 \usepackage{microtype}
 \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
 }{}
-\usepackage[letterpaper,twoside,bindingoffset=2cm,%
+\usepackage[letterpaper,twoside,bindingoffset=1.5cm,%
             left=3.33cm,right=3.33cm,top=3.33cm,bottom=3.33cm,%
             footskip=0.667cm]{geometry}
 $if(natbib)$
@@ -155,20 +155,17 @@ $endfor$
   {\large\itshape Daniel Espinosa Galindo \par}
   {\large\itshape Jesús A. Fernández Flores \par}
   {\large\itshape Inés A. Almanza Román \par}
-
   \vfill
-
   dirigido por\par
   {Dr.~Jorge L. \textsc{Rosas Trigueros} \par}
   {Dra.~Rosaura \textsc{Palma Orozco} \par}
-
   \vfill
-
   {\today\par}
-
   \end{center}
 
-    \begin{abstract}
+  \newpage\null\thispagestyle{empty}\newpage
+
+  \begin{abstract}
   El presente trabajo propone una nueva aproximación al problema de acoplamiento molecular. Este consiste en determinar la manera en que dos biomoléculas se unen de acuerdo a su estructura. Se conseguirá utilizando un enfoque que contemplará el uso de algoritmos evolutivos y simulación de sistemas. Resolver este problema es uno de los intereses centrales de la bioinformática y es de suma importancia en el campo de la farmacología, ya que es esencial encontrar el acoplamiento entre moléculas. Estas herramientas resultan esenciales para reducir sensiblemente costos y tiempos en investigación y desarrollo.
   \end{abstract}
 \end{titlepage}

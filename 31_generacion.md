@@ -17,10 +17,10 @@
   ~ Representación interna de una molécula. Corresponde a la estructura descrita en el archivo PDB `pdb_file`. Se compone de estructuras secundarias `SecStructure` organizadas en una colección por definir.
 
 `Protein`
-  ~ Molécula de tipo proteína. Es una especialización de `Molecule` que corresponde a la macromolécula a donde se acoplará el ligando. Añade una lista de sus cavidades en `cavities` y la capacidad de buscarlas usando LISE en `analyze_cavities`.
+  ~ Molécula de tipo proteína. Es una especialización de `Molecule` que corresponde a la macromolécula a donde se acoplará el ligando. Añade una lista de sus cavidades en `cavities`.
 
 `Ligand`
-  ~ Molécula de tipo ligando. Es una especialización de `Molecule` que corresponde al ligando que se va a acoplar a la proteína. Añade una estructura alternativa `alternate_structure` y la capacidad de analizar sus modos normales usando GROMACS en `analyze_flexibility`.
+  ~ Molécula de tipo ligando. Es una especialización de `Molecule` que corresponde al ligando que se va a acoplar a la proteína. Añade una estructura alternativa `alternate_structure`, donde se guardaran las coordenadas del modo normal que se va a analizar.
 
 `SecondaryStructure`
   ~ Estructura secundaria de las que se compone una molécula. Puede ser de los tipo `type`: 'Helix', 'Sheet' o 'Joint'. Tiene una lista de los residuos que la componen en `residue_chain` y unas coordenadas del punto donde termina `ending_point`. Además tiene una relación con las estructuras anterior en la cadena de la molécula en `prev_structure`.
@@ -147,21 +147,12 @@ Descripción(Escenario):
     + EA implementation: Se implementará los métodos para poder instanciar y utilizar el algoritmo evolutivo ALPS.
 
 4. Nombre del componente: Molecule
-  * Descripción: Este componente implementará el analizador de cavidades y el analizador de flexibilidad, también aquí se cargará la información de las biomoléculas.
-  * Puertos:
-    + LISE: Se implementarán funciones que llamen al software libre LISE para analizar las cavidades de la proteína.
-    + GROMACS: Se implementarán funciones que llamen al software libre GROMACS para analizar la flexibilidad del ligando.
+  * Descripción: Este componente implementará el analizador de cavidades y el analizador de flexibilidad, también aquí se cargará la información de las biomoléculas.  
   * Interfaces:
-    + Analizador de cavidades: Se implementarán funciones para llamar al software analizador de cavidades LISE e integrar el resultado a la biomolécula correspondiente.
-    + Analizador de flexibilidad: Se implementarán funciones para llamar al software analizador de flexibilidad GROMACS e integrar el resultado a la biomolécula correspondiente.
+    + Analizador de cavidades: Se implementarán funciones para cargar el archivo con las coordenadas de las posibles cavidades de la proteína.
+    + Analizador de flexibilidad: Se implementarán funciones para cargar el archivo con las coordenadas de los frames del modo normal.
 
-5. Nombre del componente: LISE
-  * Descripción: Software libre utilizado para predecir posibles cavidades de una proteína.
-
-6. Nombre del componente: GROMACS
-  * Descripción: Software libre utilizado para calcular los modos normales de una molécula utilizando dinámica molecular.
-
-7. Nombre del componente: ALPS
+5. Nombre del componente: ALPS
   * Descripción: En este componente se crearán todos los atributos y métodos necesarios para ejecutar el algoritmo de acoplamiento molecular.
   * Puertos:
     + numpy: Utilizaremos un paquete de Python comúnmente usado en cómputo científico llamado numpy. El cual ofrece un gran número de funciones matemáticas y mayor soporte para arreglos multi-dimensionales.

@@ -1,5 +1,5 @@
 # Herramientas auxiliares
-Existen importantes proyectos con años de presencia en el campo de la bioinformática que resultan útiles para el desarrollo de este trabajo. Con base en la investigación documental previa, se seleccionaron siguientes sistemas para integrarse en el proyecto como módulos externos. Cada uno de ellos fue probado a fin de asegurar el
+Existen importantes proyectos con años de presencia en el campo de la bioinformática que resultan útiles para el desarrollo de este trabajo. Con base en la investigación documental previa, se seleccionaron siguientes sistemas para integrarse en el proyecto como módulos externos. Cada uno de ellos fue probado a fin de asegurar el correcto funcionamiento y comprensión de los mismos. 
 
 ## PyMOL
 PyMOL es un visor molecular de código abierto y auspiciado por usuarios creado por Warren Lyford Delano y comercializado por Delano Scientific LLC, una compañía dedicada a la creación de herramientas accesibles universalmente para las comunidades científicas y educacionales. PyMOL es apropiado para producir imágenes 3D de alta calidad de moléculas pequeñas y de macromoléculas biológicas, como las proteínas.

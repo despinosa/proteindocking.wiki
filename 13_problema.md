@@ -7,7 +7,7 @@ Entonces se necesita por un lado una función de valoración que pueda distingui
 
 Se han identificado tres clasificaciones de los complejos proteína-ligando de acuerdo a su acomodación conformacional. Esto viene de mano con la flexibilidad de las moléculas. En el primer caso (A en la figura) la proteína se deforma para dar espacio al ligando; esto es típico en interacciones sirviendo de regulación. En el segundo caso (B) el cambio de conformación se da en el ligando; esto es característico de transformaciones enzimaticas. El tercer caso (C) ocurre una acomodación mutua entre las moléculas; esto ocurre en interacciones para el transporte del ligando. [[@klotz74]]
 
-![Clasificación de los complejos según su acomodación conformacional. El cuadrado pequeño representa al ligando, mientras que el círculo a la proteína.](img/clasificacion.png)
+
 
 El presente trabajo se enfoca a darle solución al acoplamiento en el  caso e que ni la proteína ni el ligando son flexibles. Este caso se da, por ejemplo, cuando se acoplan neurotransmisores o proteínas de transporte vitales.
 

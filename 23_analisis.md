@@ -36,7 +36,13 @@ El usuario decide realizar el acoplamiento de dos moléculas.
 
 7. El sistema indica si el archivo PDB del ligando es válido.
 
-8. Se habilita el botón de realizar acoplamiento.
+8. El usuario da click en el botón de cargar el archivo que describe los huecos de la proteína.
+
+9. El usuario escoge la ruta donde se encuentra el archivo PDB que describe los huecos de la proteína.
+
+10. El sistema indica si el archivo PDB de los huecos de la proteína es válido.
+
+11. Se habilita el botón de realizar acoplamiento.
 
 ### Excepciones
 1. Los archivos PDB cargados en el sistema no son válidos.
@@ -97,8 +103,6 @@ A través de la interfaz gráfica implementada por el software PyMOL.
 GROMACS
   ~ La primer etapa del acoplamiento para el ligando es el análisis de sus modos normales. Se realizará por medio del software GROMACS. El archivo de estructura molecular correspondiente se carga en este programa y se realiza el análisis de modos normales a fin de identificar los puntos flexibles de la molécula.
 
-LISE
-  ~ La primer etapa del acoplamiento para la proteína es el análisis de cavidades en su superficie, donde se puede acoplar el ligando. Se realizará mediante el software LISE. El archivo de estructura molecular correspondiente se carga en este programa y se realiza el análisis a fin de identificar los posibles sitios de unión con el ligando.
 
 PyMOL
   ~ El acoplamiento se realiza desde la interfaz de usuario de PyMOL.
@@ -166,7 +170,7 @@ Estímulo           Mediante un botón que se encuentra en la interfaz gráfica 
 
 Respuesta          Validación de los archivos PDB
 
-Comentarios        Inicialmente se podrán cargar dos archivos PDB, el de la enzima y el de ligando a acoplar.
+Comentarios        Inicialmente se podrán cargar 3 archivos PDB, el del ligando, la proteína y el que describe los huecos de la proteína.
 ------------------ ------------------------------------------------------------
 
 

@@ -28,7 +28,7 @@
   ~ ALPS es una clase abstracta. ALPS es el algoritmo genético que se dedicará a explorar el espacio de soluciones en busca de la mejor. `pop_size` es el tamaño de la población, `tourn_size` es el tamaño del torneo, `mutate_cycles` es el número de ciclos de mutación, `preservar` son los individuos que se preservan en el elitismo (cuando aplica), `reprod_cycles` son los ciclos de reproducción, `n_parents` es en número de padres requerido para el método de cruza, `max_generations` es el límite de generaciones,`generation` es el número de generación actual,  `limits` son los límites superior e inferior para los individuos, `layers` son las capas del algoritmo.
   `stop_condition` describe la condición de paro para el algoritmo, `crossover` define la cruza para dar a luz a un nuevo individuo, `elitismo` es el método de selección del elitismo, `fitness` es el método que califica al individuo, `start_layers` inicializa las capas, `join_layers` envía la señal de join actual a los hilos.
 
-_`APLStest`_
+`APLStest`
   ~ Es una clase que implementa ALPS para una función de prueba. `limits` son los límites inferioir y superior del cromosoma. `setup` método que se espera que se invoque en el constructos. Las funciones objetivo que se implementaron son `levi`, `easom` y `rastrigin`.
 
 `ALPSLayer`
@@ -41,6 +41,28 @@ _`APLStest`_
   ~ Es una interfaz a la aplicación gromacs. `protein_file` es el archivo de la proteína, `forcefield` es el campo de fuerza, `ligand_name` el identificador del ligando, `protein_ligand_box_file` es el archivo del par acoplado, `em_file` es un archivo de configuración, `files_route` la raiz del directorio de trabajo, `docked_files_route` la raiz de los archivos de acoplamiento, `docked_pair` el par acoplado, `protein_topology` archivo de topología que describe a la proteína, `cmd_hydrogens` comando que agrega los hidrógenos a una estructura PDB, `cmd_fitness` comando que devuelve el fitness. `nspaces` función que agrega n espacios a una cadea, `add_molecule` agrega una molécula al sistema, `generate_protein_topology` genera la topología de la proteína, `add_hydrogens` agrega hidrógenos a una estructura, `calculate_fitness` devuelve la energía libre del sistema.
 
 ![Diagrama de clases del sistema.](img/DiagramasUML2/Clases.png) \ 
+
+### Diagramas de actividades
+#### Diagrama de actividades de la carga de los archivos.
+
+1. El usuario selecciona los archivos PDB de la proteína, del ligando y de las cavidades de la proteína.
+2. El usuario presiona el botón "Realizar acoplamiento".
+3. La interfaz de PyMol crea un objeto ALPSmain.
+4. ALPSDocking carga los archivos y los valida.
+5. Si los archivos no son válidos, envía a la interfaz un mensaje de error indicando el archivo que no es válido.
+6. Si los archivos son válidos se crea el hilo para iniciar la ejecución del algoritmo.
+
+![Diagrama de clases del sistema.](img/DiagramasUML2/ActivityDiagram1.png) \ 
+
+#### Diagrama de actividades del algoritmo genético.
+1. ALPSLayer inicializa una población inicial.
+2. ALPSLayer realiza el elitismo.
+3. ALPSLAyer hace la reproducción.
+4. Chromosome muta a los individuos.
+5. gmx calcula el fitness del individuo.
+
+
+![Diagrama de clases del sistema.](img/DiagramasUML2/ActivityDiagram2.png) \
 
 
 ### Diagrama de componentes
@@ -79,7 +101,44 @@ _`APLStest`_
 
 ###Diagrama de secuencia
 
-Descrición de diagrama de secuencia. 
+1. ALPSDocking crea un ALPS.
+2. ALPSDockign crea ALPSLayers.
+3. ALPSDocking crea un DockingPRoblem.
+4. ALPSDocking crea un PDBparser.
+5. ALPSDocking envía un mensaje a GMX para iniciarlo.
+6. GMX envía una señal a ALPSDoking.
+7. ALPSDocking crea un folder.
+8. ALPSDocking inicia un hilo.
+9. ALPSDocking inicia un hilo para una capa.
+10. ALPSLayer revisa la condición de paro.
+11. ALPSLAyer hace un iterate.
+12. ALPSLayer hace un ciclo para las cruzas.
+13. ALPSLayer crea la cruza para Chromosome.
+14. Chromosome ejecuta fitness.
+15. Chromosome envía fitness a ALPSDocking.
+16. ALPSDocking pide a DockedPair que se decodifique el cromosoma.
+17. DockedPair decodifica el cromosoma.
+18. DockedPair transforma el ligando.
+19. ALPSDocking pide calcular la energía libre.
+20. DockedPair ejecuta free_energy.
+21. DockedPair crea un PDBOut. 
+22. PDBOut prepara la estructura.
+23. PDBOut guarda la estructura.
+24. DockedPair pide a GMX que calcule la energía libre.
+25. GMX envía la energía a DockedPair.
+26. DockedPair envía la energía a ALPSDocking.
+27. ALPSDocking envía el score a chromosome.
+28. Chromosome envía la cruza a ALPSLayer.
+29. ALPSLayer ejecuta el elitismo.
+30. ALPSLayer inicia un ciclo para cada ciclo de mutación.
+31. ALPSLayer inicia la mutación.
+32. Chromosome hace la mutación.
+32.1. Se recalcula el score de la misma manera que arriba.
+33. Chromosome envía el individuo mutado a ALPSLayer.
+34. ALPSLayer ejecuta la función de redistribución.
+35. ALPSDocking hace join a las capas de ALPSLayer.
+36. ALPSLayer envía a ALPSDocking el mejor individuo.
+
 
 ![Diagrama de secuencia del sistema.](img/DiagramasUML2/SequenceDiagram1.png) \ 
 

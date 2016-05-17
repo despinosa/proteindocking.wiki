@@ -9,35 +9,36 @@
 
 ## Modelos de diseño
 ### Diagrama de clases
-`Molecule`
-  ~ Representación interna de una molécula. Corresponde a la estructura descrita en el archivo PDB `pdb_file`. Se compone de estructuras secundarias `SecStructure` organizadas en una colección por definir.
+`Biopython`
+  ~ Biopython es un módulo que usamos para acceder a métodos ya desarrollados por expertos usados en el tratamiento y procesamiento de informacíón especializada obtenida en los archivos PDB. Se usa la clase `Structure` que está compuesta por la clase `models` que se compone de `chains` que se compone de `residues` que a su vez está formada de `atoms`. Se usa la clase PDBparser que produce un objeto `Structure`, que puede ser usado para acceder a la información atómica del archivo PDB de manera conveniente.
 
-`Protein`
-  ~ Molécula de tipo proteína. Es una especialización de `Molecule` que corresponde a la macromolécula a donde se acoplará el ligando. Añade una lista de sus cavidades en `cavities`.
+`DockingProblem`
+  ~ Clase abstracta. Define el problema de acoplamiento y, tras la ejecución del algoritmo de predicción, su solución. Cuando recibe la señal correspondiente, carga el ligando con `load_ligand`, carga la proteína con `load_protein` y carga las cavidades con `load_cavities`. `encode` Codifica el problema en un arreglo de longitud 6, se construye una _ruleta_ de selección para determinar la cavidad a probar en una solución propuesta. También se definen los límites superior e inferior de cada posición del arreglo. La función `fitness` ae encarga de calificar el complejo acoplado en función de cuánta energía libre resultante. `stimate_progress` devuelve el ratio del avance de la solución al problema de acoplamiento. `solve` inicia la solución del problema.
 
-`Ligand`
-  ~ Molécula de tipo ligando. Es una especialización de `Molecule` que corresponde al ligando que se va a acoplar a la proteína. Añade una estructura alternativa `alternate_structure`, donde se guardaran las coordenadas del modo normal que se va a analizar.
+`DockedPair`
+  ~ `structure` es la estructura del complejo ligado, `ligand` es la cadena del ligando, `protein` contiene la cadena de la proteina y `cavities` la cadena de las cavidades de la proteína. `decode` es la decodificación de arreglo de 6 números en un complejo acoplado y `free_energy` devuelve la energía libre del complejo acoplado.
 
-`SecondaryStructure`
-  ~ Estructura secundaria de las que se compone una molécula. Puede ser de los tipo `type`: 'Helix', 'Sheet' o 'Joint'. Tiene una lista de los residuos que la componen en `residue_chain` y unas coordenadas del punto donde termina `ending_point`. Además tiene una relación con las estructuras anterior en la cadena de la molécula en `prev_structure`.
-
-`PDBParser`
-  ~ Analizador de archivos PDB. Sirve para obtener el objeto `Molecule` descrito en el archivo de estructura PDB `pdb_file`; será `Protein` o `Ligand` de acuerdo al valor en `type`. Lanza una excepción `ValueError` si falla la verificación de la regla de negocio _Archivos PDB_.
-
-`Complex`
-  ~ Complejo proteína-ligando característico del acoplamiento a predecir. Define el problema de acoplamiento y, tras la ejecución del algoritmo de predicción, su solución. Cuando recibe la señal correspondiente, carga una molécula con `load_molecule`, empleando un analizador `PDBParser`. Realiza el análisis previo a la predicción en `analyze_molecules`, i.e. el análisis de cavidades para la proteína y de modos normales para el ligando. Tras la ejecución del algoritmo de acoplamiento, contiene el archivo PDB del complejo acoplado en `pdb_file`.
-
-_`DockingAlgorithm`_
-  ~ Algoritmo abstracto de predicción de acoplamiento. Define las características esperadas del método de predicción de acoplamiento, consiguiendo una abstracción de la implementación del algoritmo de optimización. Contiene la definición de la codificación `encoding` a utilizar en el algoritmo de optimización y la función objetivo `scoring`. Es una especialización de `Thread`, de modo que el algoritmo de optimización se ejecute como hilo. Estima el progreso de la optimización en `estimate_progress`. Recibe las señales para iniciar el acoplamiento y mostrar el progreso y envía la señal de acoplamiento terminado.
-
-`ALPS`
-  ~ Implementación del algoritmo de predicción usando un algoritmo genético con población separada en capas de edad. Se compone de una serie de capas de edad `layers`, donde se ejecutan las rutinas del algoritmo genético. Genera las capas de edad en `generate_layers` y las redistribuye en `distribute_layers`.
-
-`ALPSLayer`
-  ~ Capa de edad de ALPS. Se compone de una colección `population` de cromosomas con un rango de edad limitado por `max_age`. Crea una nueva generación del algoritmo genético con `new_generation` para después seleccionar los más aptos con `perform_selection`. Se relaciona con la siguiente capa de edad `next_layer` para distribuir los individuos que excedan la edad límite en con `distribute_population`.
+`ALPSDocking`
+  ~ Implementación de la clase APLS para el problema de acoplamiento `estimate_progres` estima el ratio del avance de la solución. `solve` inicia el proceso de solución.
 
 `Chromosome`
-  ~ Cromosoma del algoritmo genético. Es una especialización de `numpy.array`, añadiendo una puntuación de la solución `score`, así como el método de obtenerla en `scoring`. Puede mutar con `mutate` durante la ejecución del algoritmo genético y su edad `age` requerida para el algoritmo ALPS.
+  ~ Chromosome son los individuos solución, es la abstracción en un arreglo de las propuestas de solución al problema. `birth` define en cuándo se creó el individuo. `score` es la calificación otorgada al individuo. `fitness` define la función con la asigna al score y `mutate` define como muta el individuo.
+
+`ALPS`
+  ~ ALPS es una clase abstracta. ALPS es el algoritmo genético que se dedicará a explorar el espacio de soluciones en busca de la mejor. `pop_size` es el tamaño de la población, `tourn_size` es el tamaño del torneo, `mutate_cycles` es el número de ciclos de mutación, `preservar` son los individuos que se preservan en el elitismo (cuando aplica), `reprod_cycles` son los ciclos de reproducción, `n_parents` es en número de padres requerido para el método de cruza, `max_generations` es el límite de generaciones,`generation` es el número de generación actual,  `limits` son los límites superior e inferior para los individuos, `layers` son las capas del algoritmo.
+  `stop_condition` describe la condición de paro para el algoritmo, `crossover` define la cruza para dar a luz a un nuevo individuo, `elitismo` es el método de selección del elitismo, `fitness` es el método que califica al individuo, `start_layers` inicializa las capas, `join_layers` envía la señal de join actual a los hilos.
+
+_`APLStest`_
+  ~ Es una clase que implementa ALPS para una función de prueba. `limits` son los límites inferioir y superior del cromosoma. `setup` método que se espera que se invoque en el constructos. Las funciones objetivo que se implementaron son `levi`, `easom` y `rastrigin`.
+
+`ALPSLayer`
+  ~ Es una capa de ALPS. `name` en el nombre del hilo sobre el que se ejecuta la capa. `max_age` él límite superior de edad que puede tener un individuo en esa capa, `prev_layer` es la capa anteriro, `next_layer` es la capa siguiente, `´population` es la población de la capa. `rand_pop` genera población aleatoriamente y sólo se ocupa para la capa 0, `redistribute` redistribuye la población en las capas según su edad, `iterate` corre una iteración del algoritmo genético, `reproduce` hace que reproduzca la población, `mutate` hace que la población mute, `run` inicia la ejecución del hilo de la capa.
+
+`Thread`
+  ~ Función de librería, es la implementación de un hilo en python.
+
+`gmx`
+  ~ Es una interfaz a la aplicación gromacs. `protein_file` es el archivo de la proteína, `forcefield` es el campo de fuerza, `ligand_name` el identificador del ligando, `protein_ligand_box_file` es el archivo del par acoplado, `em_file` es un archivo de configuración, `files_route` la raiz del directorio de trabajo, `docked_files_route` la raiz de los archivos de acoplamiento, `docked_pair` el par acoplado, `protein_topology` archivo de topología que describe a la proteína, `cmd_hydrogens` comando que agrega los hidrógenos a una estructura PDB, `cmd_fitness` comando que devuelve el fitness. `nspaces` función que agrega n espacios a una cadea, `add_molecule` agrega una molécula al sistema, `generate_protein_topology` genera la topología de la proteína, `add_hydrogens` agrega hidrógenos a una estructura, `calculate_fitness` devuelve la energía libre del sistema.
 
 ![Diagrama de clases del sistema.](img/DiagramasUML2/Clases.png) \ 
 
@@ -75,4 +76,10 @@ _`DockingAlgorithm`_
     + numpy: Utilizaremos un paquete de Python comúnmente usado en cómputo científico llamado numpy. El cual ofrece un gran número de funciones matemáticas y mayor soporte para arreglos multi-dimensionales.
 
 ![Diagrama de componentes del sistema.](img/DiagramasUML2/ComponentDiagram1.png) \ 
+
+###Diagrama de secuencia
+
+Descrición de diagrama de secuencia. 
+
+![Diagrama de secuencia del sistema.](img/DiagramasUML2/SequenceDiagram1.png) \ 
 

@@ -59,6 +59,7 @@ Este software se ejecutará como una etapa previa al acoplamiento para determina
 Biopython es un conjunto de herramientas para bioinformática escritas en python por un grupo internacional de desarrolladores.
 
 Es un esfuerzo de colaboración para desarrollar librerías para el lunguaje python que se enfoca en las necesidades actuales y futuras de la bioinformática. Contiene clases que representan secuencias biológicas y secuencias de anotaciones. Es capaz de leer y escribir varios formatos. 
+[[@cock09]]
 
 ### Pruebas
 En su versión de aplicación web, LISE recibe la molécula a analizar ya sea como un archivo de estructura en formato `.pdb` o mediante una búsqueda del identificador en el PDB. Los resultados los devuelve en dos versiones: en tres cavidades como conjuntos de puntos y como una serie de 10 puntos representativos de las cavidades. Tras realizar el análisis, se muestran ambas representaciones en 3D en un applet JMol. Se ofrece también la opción de descargar el archivo `.pdb` con los resultados añadidos como pseudoátomos.

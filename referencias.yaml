@@ -374,6 +374,39 @@ references:
 
 
 
+- id: cock09
+  type: paper
+  - family: Cock
+    given: PA
+  - family: Antao
+    given: T
+  - family: Chang
+    given: JT
+  - family: Bradman
+    given: BA
+  - family: Cox
+    given: CJ
+  - family: Dalke
+    given: A
+  - family: Friedberg
+    given: I
+  - family: Hamelryck
+    given: T
+  - family: Kauff
+    given: F
+  -family: Wilczynski
+    given:B
+  -family: Hoon
+    given: MJL
+
+
+  issued:
+    date-parts:
+    - - 2009
+  title: 'Biopython: freely available Python tools for computational molecular biology and bioinformatics.'
+  language: en-US
+
+
 
 
 ...

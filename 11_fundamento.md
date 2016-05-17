@@ -20,11 +20,11 @@ También funcionan prominentemente como acarreadores de diferentes tipos de sust
 
 Su función biológica es normalmente dependiente de la o las conformaciones que la molécula puede tomar. Estos estados nativos son encontrados en condiciones que se encuentran en células vivientes, por ejemplo en disolventes acuosos. [[@tramontano06]]
 
-Las proteínas muestran un desplegamiento característico y usualmente reversible estando a altas temperaturas, pH ácido o básico, y con algunos disolventes no-acuosos. Para obtener información detallada acerca de la estructura de las proteínas se utilizan comúnmente métodos como cristalografía de rayos X y la resonancia magnética nuclear (NMR por sus siglas en inglés). Desafortunadamente estos métodos son un tanto lentos y muy costosos; es mayor la cantidad de secuencias de proteínas que se descubren a las que se pueden ir analizando mediante dichos experimentos. [[@tramontano06]]
+Las proteínas muestran un desplegamiento característico y usualmente reversible estando a altas temperaturas, pH ácido o básico, y con algunos disolventes no-acuosos. Para obtener información detallada acerca de la estructura de las proteínas se utilizan comúnmente métodos como cristalografía de rayos X y la resonancia magnética nuclear (NMR por sus siglas en inglés). Desafortunadamente estos métodos son un tanto lentos y muy costosos; es mayor la cantidad de secuencias de proteínas que se descubren a las que se pueden ir ]]
 
 
 
-### Estructura
+### Estructuraanalizando mediante dichos experimentos. [[@tramontano06
 La estructura primaria de las proteínas consiste en su composición atómica y los vínculos químicos que los unen. Usualmente esto es equivalente a la secuencia de aminoácidos que la conforman, ya que casi todas son cadenas lineales de aminoácidos vinculados mediante enlaces peptídicos. [[@tramontano06]]
 
 Se ha observado que ocurren subestructuras locales muy regulares en la cadena péptidica central. Los dos tipos principales de esta estructura secundaria son las hélices alfa y las hebras beta (_$\alpha$-helix_ y _$\beta$-strands_) [[@pauling51]]. Están definidas por ciertos patrones entre los puentes de hidrógeno, que generan una importante fuerza intermolecular [[@tramontano06]].

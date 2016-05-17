@@ -52,7 +52,7 @@
 5. Si los archivos no son válidos, envía a la interfaz un mensaje de error indicando el archivo que no es válido.
 6. Si los archivos son válidos se crea el hilo para iniciar la ejecución del algoritmo.
 
-![Diagrama de clases del sistema.](img/DiagramasUML2/ActivityDiagram1.png) \ 
+![Diagrama de actividades de la carga de archivos.](img/DiagramasUML2/ActivityDiagram1.png) \ 
 
 #### Diagrama de actividades del algoritmo genético.
 1. ALPSLayer inicializa una población inicial.
@@ -61,8 +61,18 @@
 4. Chromosome muta a los individuos.
 5. gmx calcula el fitness del individuo.
 
+![Diagrama de actividades del algoritmo genético.](img/DiagramasUML2/ActivityDiagram2.png) \
 
-![Diagrama de clases del sistema.](img/DiagramasUML2/ActivityDiagram2.png) \
+#### Diagrama de actividades general.
+1. Una vez hecha la carga de los archivos PDB, ALPSDocking inicializa el hilo de la capa.
+2. Se inicializa la capa.
+3. se revisa la condición de paro, y mientras esta no se cumpla:
+4. Se ejecuta el algoritmo genético en ALPSLayer.
+5. ALPSLayer redistribuye la población.
+6. ALPSDocking hace el join de las capas.
+
+![Diagrama de actividades general.](img/DiagramasUML2/ActivityDiagram3.png) \
+
 
 
 ### Diagrama de componentes

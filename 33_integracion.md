@@ -10,37 +10,44 @@
 ## Modelos de diseño
 
 ### Diagrama de componentes
-1. Nombre del componente: PyMOL
-  - Descripción: En el software libre PyMOL implementaremos los métodos necesarios para integrar nuestro sistema.
+1. Nombre del componente: DockingProblem
+  - Descripción: Son las clases DockingProblem, DockedPair y gmx. Son la mayoría de clases que se encargan de la parte bioinformática de la solución propuesta.
   - Puertos:
-    * GUI: El componente estará integrado al software libre PyMOL.
+    * Entrada de usuario: Los archivos que fueron elegidos por el usuario serán.
+    * Preprocesamiento de dinámica molecular: A partir de la información obtenida del procesamiento se obtendrá información adicional de dinámica molecular.
+    * Entrada de dinámica molecular.
   - Interfaces:
-    * Load molecules: Se implementarán los métodos que crearán la instancia de complex, en el cual se cargarán las biomoléculas.
-    * Run docking algorithm: Se implementarán los métodos que den la señal para empezar la ejecución del algoritmo.
+    * Parseo de archivos de entrada: Se obtendrá la información más relevante de los archivos de entrada mediante un procesamiento usando PDBParser.
+    * Agregar hidrógenos: Mediante el programa externo gromacs se van a agregar hidrógenos que fueron pasados por alto en el archivo PDB.
+    * Generación de topología: El programa gromacs generará la topología necesaria para la solución.
+    * Preprocesamiento de dinámica molecular.
+    * Análisis de dinámica molecular.
+    * ALPSDocking: Interfaz entre DockingProblem y ALPS
 
-2. Nombre del componente: Complex
-  * Descripción: Este componente dependerá de la interfaz analizador de moléculas, la cual creará la instancia de las biomoléculas a utilizar.
-  * Interfaces:
-    + Molecule analyzer: Implementará los métodos con los cuales se crearan las instancias de las biomoléculas.
+2. Nombre del componente: ALPS
+  - Descripción: Son las clases ALPS, chromosome y ALPSLayer. Son la parte de la solución que implementan el algoritmo ALPS.
+  - Interfaces:
+    * Se conecta mediante ALPSDocking al componenete DockingProblem.
 
-3. Nombre del componente: DockingAlgorithm
-  * Descripción: En este componente crearemos la instancia de nuestro algoritmo evolutivo a utilizar.
-  * Puertos:
-    + Thread: Se implementará la clase Thread para realizar la paralelización del algoritmo.
-  * Interfaces:
-    + EA implementation: Se implementará los métodos para poder instanciar y utilizar el algoritmo evolutivo ALPS.
+3. Nombre del componente: PDBParser
+  - Descripción: Función de la librería biopython que extrae información relevante de los archivos PDB de entrada.
+  -Interfaces:
+    * Parseo de archivos de entrada: Se obtendrá la información más relevante de los archivos de entrada mediante un procesamiento usando PDBParser.
 
-4. Nombre del componente: Molecule
-  * Descripción: Este componente implementará el analizador de cavidades y el analizador de flexibilidad, también aquí se cargará la información de las biomoléculas.  
-  * Interfaces:
-    + Analizador de cavidades: Se implementarán funciones para cargar el archivo con las coordenadas de las posibles cavidades de la proteína.
-    + Analizador de flexibilidad: Se implementarán funciones para cargar el archivo con las coordenadas de los frames del modo normal.
+4. Nombre del componente: Gromacs
+  - Descripción: Programa externo usado para funciones de bioinformática.
+  - Interfaces: 
+    * Agregar hidrógenos: Mediante el programa externo gromacs se van a agregar hidrógenos que fueron pasados por alto en el archivo PDB.
+    * Generación de topología: El programa gromacs generará la topología necesaria para la solución.
+    * Preprocesamiento de dinámica molecular.
+    * Análisis de dinámica molecular.
 
-5. Nombre del componente: ALPS
-  * Descripción: En este componente se crearán todos los atributos y métodos necesarios para ejecutar el algoritmo de acoplamiento molecular.
-  * Puertos:
-    + numpy: Utilizaremos un paquete de Python comúnmente usado en cómputo científico llamado numpy. El cual ofrece un gran número de funciones matemáticas y mayor soporte para arreglos multi-dimensionales.
+5. Nombre del componente: ALPSDocking
+  - Descripción: Es el componente que une a DockingProblem con ALPS
 
-![Diagrama de componentes del sistema.](img/DiagramasUML2/ComponentDiagram1.png) \ 
+6. Nombre del componente: PyMOL
+  - Descripción: Es visor molecular de código abierto, desarrollado en pyton 
+
+![Diagrama de componentes del sistema.](img/DiagramasUML3/ComponentDiagram1.png) \ 
 
 

@@ -153,6 +153,27 @@
 35. ALPSDocking hace join a las capas de ALPSLayer.
 36. ALPSLayer envía a ALPSDocking el mejor individuo.
 
-
 ![Diagrama de secuencia del sistema.](img/DiagramasUML2/SequenceDiagram1.png) \ 
 
+## Pruebas
+
+### Rastrigin
+La función Rastrigin es una función descrita por el matemático del mismo nombre que es usada comunmente para probar algoritmos de optimización debido a que tiene varios mínimos locales. Es altamente multimodal pero los mínimos están distribuidos regularmente.
+El problema es de minimización dado por la función:
+$$f(x_1 \cdots x_n) = 10n + \sum_{i=1}^n (x_i^2 -10cos(2\pi x_i))$$
+$$-5.12 \leq x_i \leq 5.12$$
+$$\text{mínimo en }f(0, \cdots, 0) = 0$$ 
+
+http://www.cs.unm.edu/~neal.holts/dga/benchmarkFunction/rastrigin.html
+
+![Gráfica de la función Rastrigin.](img/rastrigin.png) \
+http://www.sfu.ca/~ssurjano/rastr.html
+
+### Easom
+La función Easom es otra función usada para probar algoritmos de optimización. Tiene varios mínimos locales, es unimodal, y el mínimo globar tiene un área relativamente pequeña comparada al espacio de búsqueda.
+El problema de minimización está dado por:
+$$f(x) = -cos(x_1)cos(x_2) exp(-(x_1 - pi)^2 - (x_2 - pi)^2) $$
+$$\text{mínimo en} f(pi, pi) = -1 $$
+
+![Gráfica de la función Easom.](img/easom.png) \
+http://www.sfu.ca/~ssurjano/easom.html

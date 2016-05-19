@@ -134,4 +134,4 @@
 ![Diagrama de secuencia del sistema.](img/DiagramasUML2/SequenceDiagram1.png) \ 
 
 
-
+## Pruebas

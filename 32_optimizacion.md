@@ -156,7 +156,6 @@
 ![Diagrama de secuencia del sistema.](img/DiagramasUML2/SequenceDiagram1.png) 
 
 ## Pruebas
-
 ### Rastrigin
 La función Rastrigin es una función descrita por el matemático del mismo nombre que es usada comunmente para probar algoritmos de optimización debido a que tiene varios mínimos locales. Es altamente multimodal pero los mínimos están distribuidos regularmente.[[@rastrigin15]]
 El problema es de minimización dado por la función:

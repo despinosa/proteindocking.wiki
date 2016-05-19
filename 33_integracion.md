@@ -84,7 +84,10 @@
   - Descripción: Es el componente que une a DockingProblem con ALPS
 
 6. Nombre del componente: PyMOL
-  - Descripción: Es visor molecular de código abierto, desarrollado en pyton 
+  - Descripción: Es visor molecular de código abierto, desarrollado en pyton usada, en este caso, como interfaz gráfica para el usuario.
+
+7. Nombre del componente: GUI
+  - Descripción: Integrada por las clases GUI y ALPSMain, es el componente encargado de conectar el sistema con la interfaz gráfica para el usuario.
 
 ![Diagrama de componentes del sistema.](img/DiagramasUML3/ComponentDiagram1.png) \ 
 

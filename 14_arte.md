@@ -31,7 +31,7 @@ Se realizan también funciones de evolución, como lo son el cruzamiento (crosso
 Un problema muy común en los algoritmos genéticos es que al ejecutarse, después de varias generaciones los valores de de aptitud de sus poblaciones se quedan estancados en algún punto, normalmente no llegando la solución óptima global, a esto se le llama problema de convergencia prematura.[[@bakerea]]
 
 #### Selección
-En esta etapa se seleccionan los individuos que serán padres de la siguiente generación. Hay varios métodos para realizarlo.
+En esta etapa se seleccionan los individuos que serán padres de la siguiente generación. Hay varios métodos para realizarlo.[[algoritmosG1]]
 
 ##### Selección por torneo
 Esta selección se efectúa mediante una comparación entre un pequeño subconjunto de individuos elegidos al azar de la población. Con este método de selección se previene, en cierto grado, la convergencia prematura y es rápido debido a que no se evalúa la población en su totalidad, pero la principal desventaja es que se debe establecer el parámetro correspondiente al tamaño del subconjunto.
@@ -40,28 +40,30 @@ Esta selección se efectúa mediante una comparación entre un pequeño subconju
 En esta selección los mejores individuos tienen mayor probabilidad de ser elegidos, pero al mismo tiempo no descarta a los peores individuos ser elegidos, por lo que permite que haya una diversidad. El mayor problema de este método es que si hay un grupo de individuos o uno solo con una aptitud mucho mayor que la del resto se provoca una pérdida de diversidad que puede llevar a una convergencia prematura.
 
 #### Reproducción o Cruza
-Una vez seleccionados los padres se procede a hacer la cruza de estos, esto consiste en el intercambio de material genético entre 2 cromosomas, esperando que el descendiente mejore la aptitud de sus padres. 
+Una vez seleccionados los padres se procede a hacer la cruza de estos, esto consiste en el intercambio de material genético entre 2 cromosomas, esperando que el descendiente mejore la aptitud de sus padres. [[algoritmosG1]]
 
 ##### Cruza en un punto
-Los 2 cromosomas se cortan en un punto y se copia la información genética de uno de los padres desde el inicio hasta el punto de cruce y el resto se copia del otro progenitor. 
-![Cruza en un punto](img/cruza1.PNG) \
+Los 2 cromosomas se cortan en un punto y se copia la información genética de uno de los padres desde el inicio hasta el punto de cruce y el resto se copia del otro progenitor.
+
+![Cruza en un punto](img/cruza1.PNG)
 
 ##### Cruza en 2 puntos
 En este caso los padres se cortan en dos puntos. Se copiará al descendiente los genes de un cromosoma progenitor desde el principio hasta el primer punto de cruce, los genes del otro padre desde el primer punto de cruce hasta el segundo y del segundo punto de cruce hasta el final se copiará del primer progenitor.
-![Cruza en dos puntos](img/cruza2.PNG) \
+
+![Cruza en dos puntos](img/cruza2.PNG)
 
 ##### Cruza uniforme
 Cada gen descendiente se obtiene de cualquiera de los padres de forma aleatoria. Una opción es generar un número aleatorio. Si este número supera cierto umbral se elegirá un padre determinado y si no lo supera se elige a otro. Otra opción es seleccionar una máscara. En caso de que el bit correspondiente a la máscara esté en uno, se copia el gen de un progenitor y en caso de que esté en cero se copia el gen de otro progenitor.
-![Cruza en un punto](img/cruzauni.PNG) \
+
+![Cruza Uniforme](img/cruzauni.PNG)
 
 
 #### Mutación
-Tras el cruce, tiene lugar la mutación, esto previene a las soluciones de la población verse limitadas a un óptimo local. Consiste en modificar genes de manera aleatoria atendiendo a una probabilidad de mutación establecida anteriormente. Se debe tener cuidado cuando se elige la probabilidad de mutación ya que si es demasiado alta se puede caer en el uso del algoritmo como una mera búsqueda aleatoria.
+Tras el cruce, tiene lugar la mutación, esto previene a las soluciones de la población verse limitadas a un óptimo local. Consiste en modificar genes de manera aleatoria atendiendo a una probabilidad de mutación establecida anteriormente. Se debe tener cuidado cuando se elige la probabilidad de mutación ya que si es demasiado alta se puede caer en el uso del algoritmo como una mera búsqueda aleatoria.[[algoritmosG1]]
 
 #### Elitismo
 Elitismo se aplica para asegurar que los mejores individuos se copien integramente a la siguiente generación, evitando así que se pierdan.
 El elitismo se puede aplicar haciendo una selección de n mejores individuos y estos se pasen integramente a la siguiente población o establecer que se copien si en la siguiente generación no se encuentra algún individuo.
-http://www.it.uc3m.es/jvillena/irc/practicas/06-07/05.pdf
 
 
 

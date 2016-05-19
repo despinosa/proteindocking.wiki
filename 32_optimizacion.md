@@ -40,7 +40,7 @@
 `gmx`
   ~ Es una interfaz a la aplicación gromacs. `protein_file` es el archivo de la proteína, `forcefield` es el campo de fuerza, `ligand_name` el identificador del ligando, `protein_ligand_box_file` es el archivo del par acoplado, `em_file` es un archivo de configuración, `files_route` la raiz del directorio de trabajo, `docked_files_route` la raiz de los archivos de acoplamiento, `docked_pair` el par acoplado, `protein_topology` archivo de topología que describe a la proteína, `cmd_hydrogens` comando que agrega los hidrógenos a una estructura PDB, `cmd_fitness` comando que devuelve el fitness. `nspaces` función que agrega n espacios a una cadea, `add_molecule` agrega una molécula al sistema, `generate_protein_topology` genera la topología de la proteína, `add_hydrogens` agrega hidrógenos a una estructura, `calculate_fitness` devuelve la energía libre del sistema.
 
-![Diagrama de clases del sistema.](img/DiagramasUML2/Clases.png) \ 
+![Diagrama de clases del sistema.](img/DiagramasUML2/Clases.png)
 
 ### Diagramas de actividades
 #### Diagrama de actividades de la carga de los archivos.
@@ -52,7 +52,7 @@
 5. Si los archivos no son válidos, envía a la interfaz un mensaje de error indicando el archivo que no es válido.
 6. Si los archivos son válidos se crea el hilo para iniciar la ejecución del algoritmo.
 
-![Diagrama de actividades de la carga de archivos.](img/DiagramasUML2/ActivityDiagram1.png) \ 
+![Diagrama de actividades de la carga de archivos.](img/DiagramasUML2/ActivityDiagram1.png)
 
 #### Diagrama de actividades del algoritmo genético.
 1. ALPSLayer inicializa una población inicial.
@@ -61,7 +61,7 @@
 4. Chromosome muta a los individuos.
 5. gmx calcula el fitness del individuo.
 
-![Diagrama de actividades del algoritmo genético.](img/DiagramasUML2/ActivityDiagram2.png) \
+![Diagrama de actividades del algoritmo genético.](img/DiagramasUML2/ActivityDiagram2.png)
 
 #### Diagrama de actividades general.
 1. Una vez hecha la carga de los archivos PDB, ALPSDocking inicializa el hilo de la capa.
@@ -71,7 +71,7 @@
 5. ALPSLayer redistribuye la población.
 6. ALPSDocking hace el join de las capas.
 
-![Diagrama de actividades general.](img/DiagramasUML2/ActivityDiagram3.png) \
+![Diagrama de actividades general.](img/DiagramasUML2/ActivityDiagram3.png)
 
 
 
@@ -111,7 +111,7 @@
 5. Nombre del componente: ALPSDocking
   - Descripción: Es el componente que une a DockingProblem con ALPS
 
-![Diagrama de componentes del sistema.](img/DiagramasUML2/ComponentDiagram1.png) \ 
+![Diagrama de componentes del sistema.](img/DiagramasUML2/ComponentDiagram1.png) 
 
 ###Diagrama de secuencia
 
@@ -153,12 +153,12 @@
 35. ALPSDocking hace join a las capas de ALPSLayer.
 36. ALPSLayer envía a ALPSDocking el mejor individuo.
 
-![Diagrama de secuencia del sistema.](img/DiagramasUML2/SequenceDiagram1.png) \ 
+![Diagrama de secuencia del sistema.](img/DiagramasUML2/SequenceDiagram1.png) 
 
 ## Pruebas
 
 ### Rastrigin
-La función Rastrigin es una función descrita por el matemático del mismo nombre que es usada comunmente para probar algoritmos de optimización debido a que tiene varios mínimos locales. Es altamente multimodal pero los mínimos están distribuidos regularmente.
+La función Rastrigin es una función descrita por el matemático del mismo nombre que es usada comunmente para probar algoritmos de optimización debido a que tiene varios mínimos locales. Es altamente multimodal pero los mínimos están distribuidos regularmente.[[@rastr1]]
 El problema es de minimización dado por la función:
 $$f(x_1 \cdots x_n) = 10n + \sum_{i=1}^n (x_i^2 -10cos(2\pi x_i))$$
 $$-5.12 \leq x_i \leq 5.12$$
@@ -166,14 +166,14 @@ $$\text{mínimo en }f(0, \cdots, 0) = 0$$
 
 http://www.cs.unm.edu/~neal.holts/dga/benchmarkFunction/rastrigin.html
 
-![Gráfica de la función Rastrigin.](img/rastrigin.png) \
-http://www.sfu.ca/~ssurjano/rastr.html
+![Gráfica de la función Rastrigin.](img/rastrigin.png)
+
 
 ### Easom
 La función Easom es otra función usada para probar algoritmos de optimización. Tiene varios mínimos locales, es unimodal, y el mínimo globar tiene un área relativamente pequeña comparada al espacio de búsqueda.
+[[@easom1]]
 El problema de minimización está dado por:
 $$f(x) = -cos(x_1)cos(x_2) exp(-(x_1 - pi)^2 - (x_2 - pi)^2) $$
 $$\text{mínimo en} f(pi, pi) = -1 $$
 
-![Gráfica de la función Easom.](img/easom.png) \
-http://www.sfu.ca/~ssurjano/easom.html
+![Gráfica de la función Easom.](img/easom.png)

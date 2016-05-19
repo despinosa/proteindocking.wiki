@@ -158,7 +158,7 @@
 ## Pruebas
 
 ### Rastrigin
-La función Rastrigin es una función descrita por el matemático del mismo nombre que es usada comunmente para probar algoritmos de optimización debido a que tiene varios mínimos locales. Es altamente multimodal pero los mínimos están distribuidos regularmente.[[@rastr1]]
+La función Rastrigin es una función descrita por el matemático del mismo nombre que es usada comunmente para probar algoritmos de optimización debido a que tiene varios mínimos locales. Es altamente multimodal pero los mínimos están distribuidos regularmente.[[@rastrigin15]]
 El problema es de minimización dado por la función:
 $$f(x_1 \cdots x_n) = 10n + \sum_{i=1}^n (x_i^2 -10cos(2\pi x_i))$$
 $$-5.12 \leq x_i \leq 5.12$$
@@ -171,7 +171,7 @@ http://www.cs.unm.edu/~neal.holts/dga/benchmarkFunction/rastrigin.html
 
 ### Easom
 La función Easom es otra función usada para probar algoritmos de optimización. Tiene varios mínimos locales, es unimodal, y el mínimo globar tiene un área relativamente pequeña comparada al espacio de búsqueda.
-[[@easom1]]
+[[@easom15]]
 El problema de minimización está dado por:
 $$f(x) = -cos(x_1)cos(x_2) exp(-(x_1 - pi)^2 - (x_2 - pi)^2) $$
 $$\text{mínimo en} f(pi, pi) = -1 $$

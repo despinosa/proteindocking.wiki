@@ -406,7 +406,7 @@ references:
   title: 'Biopython: freely available Python tools for computational molecular biology and bioinformatics.'
   language: en-US
 
-- id: easom1
+- id: easom15
   type: webpage
   URL: http://www.sfu.ca/~ssurjano/easom.html
   accessed:
@@ -416,7 +416,7 @@ references:
       - 20
   title: "easom"
 
-- id: rastr1
+- id: rastrigin15
   type: webpage
   URL: http://www.sfu.ca/~ssurjano/rastr.html
   accessed:
@@ -426,7 +426,7 @@ references:
       - 20
   title: "Rastrigin"
 
-- id: algoritmosG1
+- id: Arranz07
   type: paper
   author:
   - family: Arranz de la Penia

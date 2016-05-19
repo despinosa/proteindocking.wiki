@@ -164,7 +164,6 @@ $$f(x_1 \cdots x_n) = 10n + \sum_{i=1}^n (x_i^2 -10cos(2\pi x_i))$$
 $$-5.12 \leq x_i \leq 5.12$$
 $$\text{mínimo en }f(0, \cdots, 0) = 0$$ 
 
-http://www.cs.unm.edu/~neal.holts/dga/benchmarkFunction/rastrigin.html
 
 ![Gráfica de la función Rastrigin.](img/rastrigin.png)
 
@@ -174,6 +173,6 @@ La función Easom es otra función usada para probar algoritmos de optimización
 [[@easom15]]
 El problema de minimización está dado por:
 $$f(x) = -cos(x_1)cos(x_2) exp(-(x_1 - pi)^2 - (x_2 - pi)^2) $$
-$$\text{mínimo en} f(pi, pi) = -1 $$
+$$\text{mínimo en} f(pi, pi) = -1$$
 
 ![Gráfica de la función Easom.](img/easom.png)

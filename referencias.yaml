@@ -375,7 +375,7 @@ references:
 
 
 - id: cock09
-  type: paper
+  type: article-journal
   - family: Cock
     given: PA
   - family: Antao
@@ -398,8 +398,6 @@ references:
     given:B
   -family: Hoon
     given: MJL
-
-
   issued:
     date-parts:
     - - 2009
@@ -427,7 +425,7 @@ references:
   title: "Rastrigin"
 
 - id: Arranz07
-  type: paper
+  type: article-journal
   author:
   - family: Arranz de la Penia
     given: Jorge

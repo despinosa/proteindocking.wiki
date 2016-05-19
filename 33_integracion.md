@@ -8,6 +8,44 @@
 
 
 ## Modelos de diseño
+### Diagrama de clases
+`Biopython`
+  ~ Biopython es un módulo que usamos para acceder a métodos ya desarrollados por expertos usados en el tratamiento y procesamiento de informacíón especializada obtenida en los archivos PDB. Se usa la clase `Structure` que está compuesta por la clase `models` que se compone de `chains` que se compone de `residues` que a su vez está formada de `atoms`. Se usa la clase PDBparser que produce un objeto `Structure`, que puede ser usado para acceder a la información atómica del archivo PDB de manera conveniente.
+
+`DockingProblem`
+  ~ Clase abstracta. Define el problema de acoplamiento y, tras la ejecución del algoritmo de predicción, su solución. Cuando recibe la señal correspondiente, carga el ligando con `load_ligand`, carga la proteína con `load_protein` y carga las cavidades con `load_cavities`. `encode` Codifica el problema en un arreglo de longitud 6, se construye una _ruleta_ de selección para determinar la cavidad a probar en una solución propuesta. También se definen los límites superior e inferior de cada posición del arreglo. La función `fitness` ae encarga de calificar el complejo acoplado en función de cuánta energía libre resultante. `stimate_progress` devuelve el ratio del avance de la solución al problema de acoplamiento. `solve` inicia la solución del problema.
+
+`DockedPair`
+  ~ `structure` es la estructura del complejo ligado, `ligand` es la cadena del ligando, `protein` contiene la cadena de la proteina y `cavities` la cadena de las cavidades de la proteína. `decode` es la decodificación de arreglo de 6 números en un complejo acoplado y `free_energy` devuelve la energía libre del complejo acoplado.
+
+`ALPSDocking`
+  ~ Implementación de la clase APLS para el problema de acoplamiento `estimate_progres` estima el ratio del avance de la solución. `solve` inicia el proceso de solución.
+
+`Chromosome`
+  ~ Chromosome son los individuos solución, es la abstracción en un arreglo de las propuestas de solución al problema. `birth` define en cuándo se creó el individuo. `score` es la calificación otorgada al individuo. `fitness` define la función con la asigna al score y `mutate` define como muta el individuo.
+
+`ALPS`
+  ~ ALPS es una clase abstracta. ALPS es el algoritmo genético que se dedicará a explorar el espacio de soluciones en busca de la mejor. `pop_size` es el tamaño de la población, `tourn_size` es el tamaño del torneo, `mutate_cycles` es el número de ciclos de mutación, `preservar` son los individuos que se preservan en el elitismo (cuando aplica), `reprod_cycles` son los ciclos de reproducción, `n_parents` es en número de padres requerido para el método de cruza, `max_generations` es el límite de generaciones,`generation` es el número de generación actual,  `limits` son los límites superior e inferior para los individuos, `layers` son las capas del algoritmo.
+  `stop_condition` describe la condición de paro para el algoritmo, `crossover` define la cruza para dar a luz a un nuevo individuo, `elitismo` es el método de selección del elitismo, `fitness` es el método que califica al individuo, `start_layers` inicializa las capas, `join_layers` envía la señal de join actual a los hilos.
+
+`APLStest`
+  ~ Es una clase que implementa ALPS para una función de prueba. `limits` son los límites inferioir y superior del cromosoma. `setup` método que se espera que se invoque en el constructos. Las funciones objetivo que se implementaron son `levi`, `easom` y `rastrigin`.
+
+`ALPSLayer`
+  ~ Es una capa de ALPS. `name` en el nombre del hilo sobre el que se ejecuta la capa. `max_age` él límite superior de edad que puede tener un individuo en esa capa, `prev_layer` es la capa anteriro, `next_layer` es la capa siguiente, `´population` es la población de la capa. `rand_pop` genera población aleatoriamente y sólo se ocupa para la capa 0, `redistribute` redistribuye la población en las capas según su edad, `iterate` corre una iteración del algoritmo genético, `reproduce` hace que reproduzca la población, `mutate` hace que la población mute, `run` inicia la ejecución del hilo de la capa.
+
+`Thread`
+  ~ Función de librería, es la implementación de un hilo en python.
+
+`gmx`
+  ~ Es una interfaz a la aplicación gromacs. `protein_file` es el archivo de la proteína, `forcefield` es el campo de fuerza, `ligand_name` el identificador del ligando, `protein_ligand_box_file` es el archivo del par acoplado, `em_file` es un archivo de configuración, `files_route` la raiz del directorio de trabajo, `docked_files_route` la raiz de los archivos de acoplamiento, `docked_pair` el par acoplado, `protein_topology` archivo de topología que describe a la proteína, `cmd_hydrogens` comando que agrega los hidrógenos a una estructura PDB, `cmd_fitness` comando que devuelve el fitness. `nspaces` función que agrega n espacios a una cadea, `add_molecule` agrega una molécula al sistema, `generate_protein_topology` genera la topología de la proteína, `add_hydrogens` agrega hidrógenos a una estructura, `calculate_fitness` devuelve la energía libre del sistema.
+
+`GUI`
+  ~ Es la clase que instanciará el software PyMOL, la cual se encargará de mandar señales a algunos módulos del sistema para que se ejecuten. Contiene varios widgets como Labels, Texts, Buttons y Progress bar característicos de Tkinter, hereda de la clase Toplevel, y se le pasa un parámetro master.root, el cual será la ventana principal de PyMOL, contiene un método para sincronizar el módulo de acoplamiento con la barra de progreso del sistema, ya que se correran en diferentes hilos, de esta manera mostramos cuánto a avanzado el proceso de acoplamiento. 
+`ALPSMain`
+  ~ Es la clase que se correrá en un hilo por separado, al recibir la señal de la interfaz gráfica de usuario, únicamente se encargará de instanciar a la clase ALPSDocking y correr el método correspondiente para iniciar el acoplamiento, recibirá la ruta absoluta de los archivos necesarios para acoplar, la ruta donde se escribirá el archivo de salida y el campo de fuerza que se utilizará. También recibirá la cola para sincronizar el proceso de acoplamiento con la barra de progreso de la interfaz gráfica.
+
+![Diagrama de clases del sistema.](img/DiagramasUML/ClassDiagram/clases_tercerait.png) \ 
 
 ### Diagrama de componentes
 1. Nombre del componente: DockingProblem
@@ -49,5 +87,48 @@
   - Descripción: Es visor molecular de código abierto, desarrollado en pyton 
 
 ![Diagrama de componentes del sistema.](img/DiagramasUML3/ComponentDiagram1.png) \ 
+
+###Diagrama de secuencia
+
+1. ALPSDocking crea un ALPS.
+2. ALPSDockign crea ALPSLayers.
+3. ALPSDocking crea un DockingPRoblem.
+4. ALPSDocking crea un PDBparser.
+5. ALPSDocking envía un mensaje a GMX para iniciarlo.
+6. GMX envía una señal a ALPSDoking.
+7. ALPSDocking crea un folder.
+8. ALPSDocking inicia un hilo.
+9. ALPSDocking inicia un hilo para una capa.
+10. ALPSLayer revisa la condición de paro.
+11. ALPSLAyer hace un iterate.
+12. ALPSLayer hace un ciclo para las cruzas.
+13. ALPSLayer crea la cruza para Chromosome.
+14. Chromosome ejecuta fitness.
+15. Chromosome envía fitness a ALPSDocking.
+16. ALPSDocking pide a DockedPair que se decodifique el cromosoma.
+17. DockedPair decodifica el cromosoma.
+18. DockedPair transforma el ligando.
+19. ALPSDocking pide calcular la energía libre.
+20. DockedPair ejecuta free_energy.
+21. DockedPair crea un PDBOut. 
+22. PDBOut prepara la estructura.
+23. PDBOut guarda la estructura.
+24. DockedPair pide a GMX que calcule la energía libre.
+25. GMX envía la energía a DockedPair.
+26. DockedPair envía la energía a ALPSDocking.
+27. ALPSDocking envía el score a chromosome.
+28. Chromosome envía la cruza a ALPSLayer.
+29. ALPSLayer ejecuta el elitismo.
+30. ALPSLayer inicia un ciclo para cada ciclo de mutación.
+31. ALPSLayer inicia la mutación.
+32. Chromosome hace la mutación.
+32.1. Se recalcula el score de la misma manera que arriba.
+33. Chromosome envía el individuo mutado a ALPSLayer.
+34. ALPSLayer ejecuta la función de redistribución.
+35. ALPSDocking hace join a las capas de ALPSLayer.
+36. ALPSLayer envía a ALPSDocking el mejor individuo.
+
+![Diagrama de secuencia del sistema.](img/DiagramasUML2/SequenceDiagram1.png) \ 
+
 
 

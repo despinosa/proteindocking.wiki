@@ -26,9 +26,45 @@ Para garantizar la solución mínima global, se necesitaría un infinito de vari
 ### Algoritmo genético
 Estos algoritmos utilizan ideas basadas en el lenguaje de los genéticos en la naturaleza y evolución biológica. En el caso del problema del acoplamiento los cromosomas se definen con el comportamiento que puede tener un ligando con una proteína, basados en sus angulos de traslación, rotación, orientación y conformación del ligando con respecto a la proteína [[@morris98]]. El estado del ligando corresponde con su genotipo, sus coordenadas atómicas corresponden con el fenotipo. Los valores de adaptación son las interacciones totales de las energías del ligando con la proteína, y esto es evaluado utilizando una función de energía.
 
-Se realizan también funciones de evolución, como lo son el cruzamiento (crossover), la mutación y la selección, para poder dar a luz a la siguiente generación. Para mejorar la eficiencia de algunos algoritmos de este tipo se han empleado cruzamientos binarios y mutación binaria. También se han implementado áreas de búsqueda local para mejorar estos algoritmos.
+Se realizan también funciones de evolución, como lo son el cruzamiento (crossover), la mutación, el elitismo y la selección, para poder dar a luz a la siguiente generación. Para mejorar la eficiencia de algunos algoritmos de este tipo se han empleado cruzamientos binarios y mutación binaria. También se han implementado áreas de búsqueda local para mejorar estos algoritmos.
 
 Un problema muy común en los algoritmos genéticos es que al ejecutarse, después de varias generaciones los valores de de aptitud de sus poblaciones se quedan estancados en algún punto, normalmente no llegando la solución óptima global, a esto se le llama problema de convergencia prematura.[[@bakerea]]
+
+#### Selección
+En esta etapa se seleccionan los individuos que serán padres de la siguiente generación. Hay varios métodos para realizarlo.
+
+##### Selección por torneo
+Esta selección se efectúa mediante una comparación entre un pequeño subconjunto de individuos elegidos al azar de la población. Con este método de selección se previene, en cierto grado, la convergencia prematura y es rápido debido a que no se evalúa la población en su totalidad, pero la principal desventaja es que se debe establecer el parámetro correspondiente al tamaño del subconjunto.
+
+##### Selección de ruleta
+En esta selección los mejores individuos tienen mayor probabilidad de ser elegidos, pero al mismo tiempo no descarta a los peores individuos ser elegidos, por lo que permite que haya una diversidad. El mayor problema de este método es que si hay un grupo de individuos o uno solo con una aptitud mucho mayor que la del resto se provoca una pérdida de diversidad que puede llevar a una convergencia prematura.
+
+#### Reproducción o Cruza
+Una vez seleccionados los padres se procede a hacer la cruza de estos, esto consiste en el intercambio de material genético entre 2 cromosomas, esperando que el descendiente mejore la aptitud de sus padres. 
+
+##### Cruza en un punto
+Los 2 cromosomas se cortan en un punto y se copia la información genética de uno de los padres desde el inicio hasta el punto de cruce y el resto se copia del otro progenitor. 
+![Cruza en un punto](img/cruza1.PNG)
+
+##### Cruza en 2 puntos
+En este caso los padres se cortan en dos puntos. Se copiará al descendiente los genes de un cromosoma progenitor desde el principio hasta el primer punto de cruce, los genes del otro padre desde el primer punto de cruce hasta el segundo y del segundo punto de cruce hasta el final se copiará del primer progenitor.
+![Cruza en dos puntos](img/cruza2.PNG)
+
+##### Cruza uniforme
+Cada gen descendiente se obtiene de cualquiera de los padres de forma aleatoria. Una opción es generar un número aleatorio. Si este número supera cierto umbral se elegirá un padre determinado y si no lo supera se elige a otro. Otra opción es seleccionar una máscara. En caso de que el bit correspondiente a la máscara esté en uno, se copia el gen de un progenitor y en caso de que esté en cero se copia el gen de otro progenitor.
+![Cruza en un punto](img/cruzauni.PNG)
+
+
+#### Mutación
+Tras el cruce, tiene lugar la mutación, esto previene a las soluciones de la población verse limitadas a un óptimo local. Consiste en modificar genes de manera aleatoria atendiendo a una probabilidad de mutación establecida anteriormente. Se debe tener cuidado cuando se elige la probabilidad de mutación ya que si es demasiado alta se puede caer en el uso del algoritmo como una mera búsqueda aleatoria.
+
+#### Elitismo
+Elitismo se aplica para asegurar que los mejores individuos se copien integramente a la siguiente generación, evitando así que se pierdan.
+El elitismo se puede aplicar haciendo una selección de n mejores individuos y estos se pasen integramente a la siguiente población o establecer que se copien si en la siguiente generación no se encuentra algún individuo.
+http://www.it.uc3m.es/jvillena/irc/practicas/06-07/05.pdf
+
+
+
 
 #### Genotipo y fenotipo
 El genotipo se refiere a la información genética que posee un organismo en particular, en forma de ADN [[@bajaj11]]. Normalmente el genoma de una especie incluye numerosas variaciones o polimorfismos en muchos de sus genes. El genotipado se usa para determinar qué variaciones específicas existen en el individuo. El genotipo, junto con factores ambientales que actúan sobre el ADN, determina las características del organismo, es decir, su fenotipo. De otro modo, el genotipo puede definirse como el conjunto de genes de un organismo y el fenotipo como el conjunto de rasgos de un organismo.

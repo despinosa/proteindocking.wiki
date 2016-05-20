@@ -135,3 +135,12 @@
 
 
 ## Pruebas
+### 3ptb
+
+#### Tripsina
+La tripsina es una enzima peptidasa que rompe enlaces peptídicos de las proteínas mediante hidrólisis para formar péptidos de menor tamaño y aminoácidos. Se produce en el páncreas y se secreta en el duodeno, donde es esencial para la digestión. La activación de la tripsina puede dar lugar a una serie de acontencimientos que causan pancreatíca auto-digestión, lo que resulta en pancreatitis.
+#### Benzamidine
+La Benzamidine es un inhibidor reversible de la tripsina, y también es usado como ligando en la cristalografía de proteínas para evitar la degradación de la proteína de interés.
+
+
+### 5byy

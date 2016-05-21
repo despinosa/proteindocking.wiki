@@ -3,7 +3,18 @@ Se ha descrito el proceso de investigación y de desarrollo software seguido par
 
 ## Problema de acoplamiento (módulo `docking`)
 ### Codificación del cromosoma
+El problema de acoplamiento molecular se codifica en un arreglo de longitud 6.
 
+Se construye una _ruleta_ de selección para determinar la cavidad a probar en una solución propuesta. También se definenlos límites superior e inferior de cada posición del arreglo.
+
+`arr[0]`
+  ~ Valor del tiro de la _ruleta_ de cavidades.
+
+`arr[1:2]`
+  ~ Ángulos de rotación del ligando.
+
+`arr[3:5]`
+  ~ Desfase del ligando en coordenadas esféricas respecto del centro de la cavidad.
 
 ### Función objetivo
 

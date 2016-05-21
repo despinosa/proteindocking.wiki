@@ -55,7 +55,7 @@ La eficacia de LISE fue comparada como parte de su presentación con varios otro
 Este software se ejecutará como una etapa previa al acoplamiento para determinar los puntos más probables de unión en la macromolécula.
 
 
-##Biopython
+## Biopython
 Biopython es un conjunto de herramientas para bioinformática escritas en python por un grupo internacional de desarrolladores.
 
 Es un esfuerzo de colaboración para desarrollar librerías para el lunguaje python que se enfoca en las necesidades actuales y futuras de la bioinformática. Contiene clases que representan secuencias biológicas y secuencias de anotaciones. Es capaz de leer y escribir varios formatos. 

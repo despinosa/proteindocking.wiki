@@ -1,5 +1,7 @@
 # Delimitación del proyecto
-En la actualidad los software de docking requieren que el usuario ingrese las moléculas a acoplar y espere su turno para que su petición sea atendida por un CPU remoto; esta petición puede tardar horas e incluso días en ser respondida. La propuesta actual es desarrollar un algoritmo genético que se use como un módulo del software especializado PyMOL. El algoritmo a desarrollar será un algoritmo de tipo genético con un paradigma llamado Age-Layered Population Structure (ALPS), éste previene que la población converja en un óptimo local (el pricipal problema de los algoritmos genéticos). El usuario ingresará tres archivos en formato .PDB: El del ligando, el de la proteína y el que describe las cavidades de la proteína, que puede ser obtenido mediante el programa LISE, con la libertad de cambiar los parámetros que se requieran para el problema específico. Una vez hecho esto, mediante el algoritmo genético, se evaluarán diversas opciones en que las moléculas podrían acoplarse siendo califcada cada opción con una función de _scoring_ y el algoritmo devolverá la opción óptima que haya encontrado.
+En la actualidad los software de docking requieren que el usuario ingrese las moléculas a acoplar y espere su turno para que su petición sea atendida por un CPU remoto; esta petición puede tardar horas e incluso días en ser respondida. La propuesta actual es desarrollar un algoritmo genético que se use como un módulo del software especializado PyMOL. El algoritmo a desarrollar será un algoritmo de tipo genético con un paradigma llamado Age-Layered Population Structure (ALPS), éste previene que la población converja en un óptimo local (el pricipal problema de los algoritmos genéticos). El usuario ingresará tres archivos en formato `*.pdb`: el del ligando, el de la proteína y el que describe las cavidades de la proteína. Este último puede ser obtenido mediante el programa LISE, con la libertad de cambiar los parámetros que se requieran para el problema específico. Además se requiere el archivo descriptor de la topología del ligando en formato `*.itp`.
+
+Una vez hecho esto, el algoritmo genético evaluará, con la ayuda de la herramienta externa GROMACS, diversas opciones en que las moléculas podrían acoplarse siendo califcada cada opción con una función de _scoring_ y el algoritmo devolverá la opción óptima que haya encontrado.
 
 ## Requerimientos del sistema
 ### Requerimientos funcionales
@@ -31,7 +33,7 @@ Eficiencia
   ~ El algoritmo deberá correr en un tiempo computacional aceptable. Debido a la naturaleza NP del problema, una solución trivial sería $O(n!)$. Se sabe, por otro lado, que los algoritmos genéticos tienen un tiempo computacional polinomial. El proceso de acoplamiento, iniciando desde el análisis de los archivos PDB de estructura  molecular y hasta la devolución de la mejor predicción, cumplirá la restricción de tiempo $O(n^a)$.
 
 Robustez
-  ~ El algoritmo, a pesar de incluir un estocástico, deberá arrojar resultados similares para un mismo caso de prueba. <!---->
+  ~ El algoritmo, a pesar de incluir un estocástico, deberá arrojar resultados similares para un mismo caso de prueba.
 
 Integración con PyMOL
   ~ La interacción con el usuario se hará, dentro de lo que permitan las restricciones técnicas, en la aplicación PyMOL.

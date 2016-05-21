@@ -91,48 +91,82 @@
 
 ![Diagrama de componentes del sistema.](img/DiagramasUML3/ComponentDiagram1.png) \ 
 
+### Diagramas de actividades
+#### Diagrama de actividades de la carga de los archivos.
+
+1. El usuario selecciona los archivos PDB de la proteína, del ligando y de las cavidades de la proteína.
+2. El usuario presiona el botón "Realizar acoplamiento".
+3. La interfaz de PyMol crea un objeto ALPSmain.
+4. ALPSDocking carga los archivos y los valida.
+5. Si los archivos no son válidos, envía a la interfaz un mensaje de error indicando el archivo que no es válido.
+6. Si los archivos son válidos se crea el hilo para iniciar la ejecución del algoritmo.
+
+![Diagrama de actividades de la carga de archivos.](img/DiagramasUML2/ActivityDiagram1.png)
+
+#### Diagrama de actividades del algoritmo genético.
+1. ALPSLayer inicializa una población inicial.
+2. ALPSLayer realiza el elitismo.
+3. ALPSLAyer hace la reproducción.
+4. Chromosome muta a los individuos.
+5. gmx calcula el fitness del individuo.
+
+![Diagrama de actividades del algoritmo genético.](img/DiagramasUML2/ActivityDiagram2.png)
+
+#### Diagrama de actividades general.
+1. Una vez hecha la carga de los archivos PDB, ALPSDocking inicializa el hilo de la capa.
+2. Se inicializa la capa.
+3. se revisa la condición de paro, y mientras esta no se cumpla:
+4. Se ejecuta el algoritmo genético en ALPSLayer.
+5. ALPSLayer redistribuye la población.
+6. ALPSDocking hace el join de las capas.
+
+![Diagrama de actividades general.](img/DiagramasUML2/ActivityDiagram3.png)
+
 ###Diagrama de secuencia
 
-1. ALPSDocking crea un ALPS.
-2. ALPSDockign crea ALPSLayers.
-3. ALPSDocking crea un DockingPRoblem.
-4. ALPSDocking crea un PDBparser.
-5. ALPSDocking envía un mensaje a GMX para iniciarlo.
-6. GMX envía una señal a ALPSDoking.
-7. ALPSDocking crea un folder.
-8. ALPSDocking inicia un hilo.
-9. ALPSDocking inicia un hilo para una capa.
-10. ALPSLayer revisa la condición de paro.
-11. ALPSLAyer hace un iterate.
-12. ALPSLayer hace un ciclo para las cruzas.
-13. ALPSLayer crea la cruza para Chromosome.
-14. Chromosome ejecuta fitness.
-15. Chromosome envía fitness a ALPSDocking.
-16. ALPSDocking pide a DockedPair que se decodifique el cromosoma.
-17. DockedPair decodifica el cromosoma.
-18. DockedPair transforma el ligando.
-19. ALPSDocking pide calcular la energía libre.
-20. DockedPair ejecuta free_energy.
-21. DockedPair crea un PDBOut. 
-22. PDBOut prepara la estructura.
-23. PDBOut guarda la estructura.
-24. DockedPair pide a GMX que calcule la energía libre.
-25. GMX envía la energía a DockedPair.
-26. DockedPair envía la energía a ALPSDocking.
-27. ALPSDocking envía el score a chromosome.
-28. Chromosome envía la cruza a ALPSLayer.
-29. ALPSLayer ejecuta el elitismo.
-30. ALPSLayer inicia un ciclo para cada ciclo de mutación.
-31. ALPSLayer inicia la mutación.
-32. Chromosome hace la mutación.
-32.1. Se recalcula el score de la misma manera que arriba.
-33. Chromosome envía el individuo mutado a ALPSLayer.
-34. ALPSLayer ejecuta la función de redistribución.
-35. ALPSDocking hace join a las capas de ALPSLayer.
-36. ALPSLayer envía a ALPSDocking el mejor individuo.
+1. La interfaz gráfica de usuario manda a crea una instancia de ALPSDocking
+2. ALPSDocking crea un ALPS.
+3. ALPSDockign crea ALPSLayers.
+4. ALPSDocking crea un DockingPRoblem.
+5. ALPSDocking crea un PDBparser.
+6. ALPSDocking envía un mensaje a GMX para iniciarlo.
+7. GMX envía una señal a ALPSDoking.
+8. ALPSDocking crea un folder.
+9. ALPSDocking inicia un hilo.
+10. ALPSDocking inicia un hilo para una capa.
+11. ALPSLayer revisa la condición de paro.
+12. ALPSDocking asíncronamente hace el calculo del progreso.
+13. ALPSDocking envía un estimado del progreso a la interfaz gráfica de usuario.
+14. La interfaz gráfica de usuario actualiza el valor a mostrar al usuario.
+15. ALPSLayer hace un iterate.
+16. ALPSLayer hace un ciclo para las cruzas.
+17. ALPSLayer crea la cruza para Chromosome.
+18. Chromosome ejecuta fitness.
+19. Chromosome envía fitness a ALPSDocking.
+20. ALPSDocking pide a DockedPair que se decodifique el cromosoma.
+21. DockedPair decodifica el cromosoma.
+22. DockedPair transforma el ligando.
+23. ALPSDocking pide calcular la energía libre.
+24. DockedPair ejecuta free_energy.
+25. DockedPair crea un PDBOut. 
+26. PDBOut prepara la estructura.
+27. PDBOut guarda la estructura.
+28. DockedPair pide a GMX que calcule la energía libre.
+29. GMX envía la energía a DockedPair.
+30. DockedPair envía la energía a ALPSDocking.
+31. ALPSDocking envía el score a chromosome.
+32. Chromosome envía la cruza a ALPSLayer.
+33. ALPSLayer ejecuta el elitismo.
+34. ALPSLayer inicia un ciclo para cada ciclo de mutación.
+35. ALPSLayer inicia la mutación.
+36. Chromosome hace la mutación.
+36.1. Se recalcula el score de la misma manera que arriba.
+37. Chromosome envía el individuo mutado a ALPSLayer.
+38. ALPSLayer ejecuta la función de redistribución.
+39. ALPSDocking hace join a las capas de ALPSLayer.
+40. ALPSLayer envía a ALPSDocking el mejor individuo.
 
-![Diagrama de secuencia del sistema.](img/DiagramasUML2/SequenceDiagram1.png) \ 
-
+![Diagrama de secuencia del sistema.](img/DiagramasUML/SequenceDiagram_iteraciontres.png) \ 
 
 ## Pruebas
 ### 3ptb

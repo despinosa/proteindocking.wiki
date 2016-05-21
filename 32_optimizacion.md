@@ -156,10 +156,13 @@
 ![Diagrama de secuencia del sistema.](img/DiagramasUML2/SequenceDiagram1.png) 
 
 ## Pruebas
-El algoritmo ALPS se usó para encontrar la solución óptima para un par de funciones usadas popularmente para probar algoritmos de optimización. En ambos casos se usó un factor de esquema de envejecimiento de 3, las pobalciones eran de 35 individuos, con una taza de mutación de 0.1 y 7 capas.
+El algoritmo ALPS se usó para encontrar la solución óptima para un par de funciones usadas popularmente para probar algoritmos de optimización: Rastrigin y Easom. Se eligieron estas funciones porque tienen un comportamiento parecido a la naturaleza del problema que se está atacando.
+En ambos casos se usó un factor de esquema de envejecimiento de 3, las poblaciones eran de 35 individuos, con una taza de mutación de 0.1 y 7 capas.
+
 
 ### Rastrigin
 La función Rastrigin es una función descrita por el matemático del mismo nombre que es usada comunmente para probar algoritmos de optimización debido a que tiene varios mínimos locales. Es altamente multimodal pero los mínimos están distribuidos regularmente.[[@rastrigin15]]
+Se eligió probar con ella porque es un problema que pasa por barreras de potencial alto antes de llegar a un mínimo.
 El problema es de minimización dado por la función:
 
 $$f(x_1 \cdots x_n) = 10n + \sum_{i=1}^n (x_i^2 -10cos(2\pi x_i))$$
@@ -168,17 +171,22 @@ $$\text{mínimo en }f(0, \cdots, 0) = 0$$
 
 ![Gráfica de la función Rastrigin.](img/rastrigin.png)
 
-En la siguiente gráfica se aprecian los mejores individuos de cada iteración. Se aprecia claramente cómo las soluciones van convergiendo rapidamente hacia el óptimo global. 
+En la siguiente gráfica se aprecian los mejores individuos de cada iteración. Se aprecia claramente cómo las soluciones van convergiendo rapidamente hacia el óptimo global y al final de la ejecución el mejor individuo tiene una aptitud de 0.79.
 
 ![Gráfica de los mejores individuos por iteración en Rastrigin.](img/pruebas/rastrigin.jpg)
 
 ### Easom
-La función Easom es otra función usada para probar algoritmos de optimización. Tiene varios mínimos locales, es unimodal, y el mínimo global tiene un área relativamente pequeña comparada al espacio de búsqueda.
-[[@easom15]]
+La función Easom es otra función usada para probar algoritmos de optimización. Es unimodal, y el mínimo global tiene un área relativamente pequeña comparada al espacio de búsqueda.[[@easom15]]
+Se eligió probar con la función Easom porque es casi constante, y sólo muy cerca de la solución global comienza a converger.
+
 El problema de minimización está dado por:
 $$f(x) = -cos(x_1)cos(x_2) exp(-(x_1 - pi)^2 - (x_2 - pi)^2) $$
 $$\text{mínimo en} f(pi, pi) = -1$$
 
 ![Gráfica de la función Easom.](img/easom.png)
 
-![Gráfica de la función Easom.](img/pruebas/easom.png)
+En la siguiente gráfica se muestran los mejores individuos obtenidos por capa y al final el mejor individuo tiene una aptitud de -0.98. También en este caso es claro cómo las soluciones van convergiendo hacia el óptim global a pesar de que el espacio de búsqueda es amplio.
+
+![Gráfica de la función Easom.](img/pruebas/easom.jpg)
+
+Con estas pequeñas pruebas se observa que el algoritmo ALPS que se implementó es, en realidad, una gran herramienta de exploración de soluciones óptimas en espacios de búsqueda muy grandes, pues con las relativamente pocas soluciones que se exploraron se llegó a un buen óptimo, y si se incrementa el número de soluciones que se evalúan seguramente se encontraría la mejor solución global.

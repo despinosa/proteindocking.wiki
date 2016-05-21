@@ -13,3 +13,10 @@ staruml/proteindocking_clasesv1.mdj
 reporte.pdf
 reporte.pdf
 template.latex
+*.aux
+tex2pdf.10288/input.log
+*.out
+tex2pdf.10288/input.tex
+*.toc
+tex2pdf.13308/input.log
+*.tex

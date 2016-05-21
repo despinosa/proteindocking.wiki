@@ -74,7 +74,6 @@ A lo largo de la primera fase del desarrollo del proyecto (Trabajo Terminal I), 
 En diciembre de 2015 se defiende una entrega parcial del proyecto, de acuerdo a lo previsto en el cronograma y a reserva de cambios. La entrega final del proyecto se presenta en mayo de 2016.
 
 
-
 ## Documentación
 ### Documentación técnica
 Se entrega este reporte técnico comprendiendo todos las fases del proceso de software del proyecto, así como la investigación previa.

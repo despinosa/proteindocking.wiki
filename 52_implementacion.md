@@ -29,3 +29,12 @@ Se construye una _ruleta_ de selección para determinar la cavidad a probar en u
 
 
 ## Detalles técnicos
+
+El sistema se distribuirá como un archivo .zip, el cual contendrá los archivos de código fuente y los archivos necesarios para el correcto funcionamiento del mismo. Dicho archivo se instalará como un plugin, haciendo uso de la herramienta auxiliar PyMOL. Los archivos necesarios son los siguientes:
+
+1. Archivo em.mdp: Archivo de configuración que utilizará la herramienta auxiliar GROMACS, necesario para el cálculo de la energía libre.
+2. Carpeta gromos54a7_atb_pd: Carpeta que contiene los archivos necesarios para hacer uso del campo de fuerza gromos54a7 que se necesita para calcular la energía al hacer uso de ligandos que se obtuvieron del sitio: https://atb.uq.edu.au/
+3. Archivo elements.dat: Archivo necesario para hacer uso del campo de fuerza gromos54a7_atb_pd.
+4. Archivo residuetypes.dat: Archivo necesario para hacer uso del campo de fuerza gromos54a7_atb_pd.
+5. Archivo specbond.dat: Archivo necesario para hacer uso del campo de fuerza gromos54a7_atb_pd.
+6. Archivo xlateat.dat: Archivo necesario para hacer uso del campo de fuerza gromos54a7_atb_pd.

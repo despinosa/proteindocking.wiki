@@ -159,6 +159,7 @@
 ### Rastrigin
 La función Rastrigin es una función descrita por el matemático del mismo nombre que es usada comunmente para probar algoritmos de optimización debido a que tiene varios mínimos locales. Es altamente multimodal pero los mínimos están distribuidos regularmente.[[@rastrigin15]]
 El problema es de minimización dado por la función:
+
 $$f(x_1 \cdots x_n) = 10n + \sum_{i=1}^n (x_i^2 -10cos(2\pi x_i))$$
 $$-5.12 \leq x_i \leq 5.12$$
 $$\text{mínimo en }f(0, \cdots, 0) = 0$$ 

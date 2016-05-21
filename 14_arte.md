@@ -26,12 +26,17 @@ Para garantizar la solución mínima global, se necesitaría un infinito de vari
 ### Algoritmo genético
 Estos algoritmos utilizan ideas basadas en el lenguaje de los genéticos en la naturaleza y evolución biológica. En el caso del problema del acoplamiento los cromosomas se definen con el comportamiento que puede tener un ligando con una proteína, basados en sus angulos de traslación, rotación, orientación y conformación del ligando con respecto a la proteína [[@morris98]]. El estado del ligando corresponde con su genotipo, sus coordenadas atómicas corresponden con el fenotipo. Los valores de adaptación son las interacciones totales de las energías del ligando con la proteína, y esto es evaluado utilizando una función de energía.
 
+El genotipo se refiere a la información genética que posee un organismo en particular, en forma de ADN [[@bajaj11]]. Normalmente el genoma de una especie incluye numerosas variaciones o polimorfismos en muchos de sus genes. El genotipado se usa para determinar qué variaciones específicas existen en el individuo. El genotipo, junto con factores ambientales que actúan sobre el ADN, determina las características del organismo, es decir, su fenotipo. De otro modo, el genotipo puede definirse como el conjunto de genes de un organismo y el fenotipo como el conjunto de rasgos de un organismo.
+
+El espacio genotípico está definido por los operadores genéticos vistos (mutación y cruzamiento). El espacio fenotípico está definido directamente por el problema.
+
 Se realizan también funciones de evolución, como lo son el cruzamiento (crossover), la mutación, el elitismo y la selección, para poder dar a luz a la siguiente generación. Para mejorar la eficiencia de algunos algoritmos de este tipo se han empleado cruzamientos binarios y mutación binaria. También se han implementado áreas de búsqueda local para mejorar estos algoritmos.
 
-Un problema muy común en los algoritmos genéticos es que al ejecutarse, después de varias generaciones los valores de de aptitud de sus poblaciones se quedan estancados en algún punto, normalmente no llegando la solución óptima global, a esto se le llama problema de convergencia prematura.[[@bakerea]]
+Un problema muy común en los algoritmos genéticos es que al ejecutarse, después de varias generaciones los valores de de aptitud de sus poblaciones se quedan estancados en algún punto, normalmente no llegando la solución óptima global, a esto se le llama problema de convergencia prematura. [[@bakerea]]
 
 #### Selección
-En esta etapa se seleccionan los individuos que serán padres de la siguiente generación. Hay varios métodos para realizarlo.[[@Arranz07]]
+La primer etapa del algoritmo
+En esta etapa se seleccionan los individuos que serán padres de la siguiente generación. Hay varios métodos para realizarlo. [[@Arranz07]]
 
 ##### Selección por torneo
 Esta selección se efectúa mediante una comparación entre un pequeño subconjunto de individuos elegidos al azar de la población. Con este método de selección se previene, en cierto grado, la convergencia prematura y es rápido debido a que no se evalúa la población en su totalidad, pero la principal desventaja es que se debe establecer el parámetro correspondiente al tamaño del subconjunto.
@@ -57,7 +62,6 @@ Cada gen descendiente se obtiene de cualquiera de los padres de forma aleatoria.
 
 ![Cruza Uniforme](img/cruzauni.PNG)
 
-
 #### Mutación
 Tras el cruce, tiene lugar la mutación, esto previene a las soluciones de la población verse limitadas a un óptimo local. Consiste en modificar genes de manera aleatoria atendiendo a una probabilidad de mutación establecida anteriormente. Se debe tener cuidado cuando se elige la probabilidad de mutación ya que si es demasiado alta se puede caer en el uso del algoritmo como una mera búsqueda aleatoria.[[@Arranz07]]
 
@@ -65,29 +69,21 @@ Tras el cruce, tiene lugar la mutación, esto previene a las soluciones de la po
 Elitismo se aplica para asegurar que los mejores individuos se copien integramente a la siguiente generación, evitando así que se pierdan.
 El elitismo se puede aplicar haciendo una selección de n mejores individuos y estos se pasen integramente a la siguiente población o establecer que se copien si en la siguiente generación no se encuentra algún individuo.
 
+### Algoritmos genéticos Lamarckianos
+Se llama así en honor a Jean-Baptiste de Lamarck y define que las características fenotípicas que se adquieren en la vida de un individuo pueden ser hereditarias. En términos de la implementación esto se traduce en la introducción un método de búsqueda local. En la vida de un individuo en la población puede haber movimientos que pueden ser transmitidos a sus descendientes, esta búsqueda local altera la codificación fenotípica del individuo.
 
-
-
-#### Genotipo y fenotipo
-El genotipo se refiere a la información genética que posee un organismo en particular, en forma de ADN [[@bajaj11]]. Normalmente el genoma de una especie incluye numerosas variaciones o polimorfismos en muchos de sus genes. El genotipado se usa para determinar qué variaciones específicas existen en el individuo. El genotipo, junto con factores ambientales que actúan sobre el ADN, determina las características del organismo, es decir, su fenotipo. De otro modo, el genotipo puede definirse como el conjunto de genes de un organismo y el fenotipo como el conjunto de rasgos de un organismo.
-
-El espacio genotípico está definido por los operadores genéticos vistos (mutación y cruzamiento). El espacio fenotípico está definido directamente por el problema; en el caso del presente trabajo, por la función de energía que se busca minimizar.
-
-#### Algoritmos genéticos Lamarckianos
-Se llama así en honor a Jean-Baptiste de Lamarck y define que las características fenotípicas que se adquieren en la vida de un individuo pueden ser hereditarias. Esto quiere decir que se implementa un método de búsqueda local. En la vida de un individuo en la población puede haber movimientos que pueden ser transmitidos a sus descendientes, esta búsqueda local altera la codificación fenotípica del individuo.
-
-#### Marco de trabajo de competición jerárquica justa (HFC)
+### Marco de trabajo de competición jerárquica justa (HFC)
 Es un marco de trabajo utilizado en algoritmos genéticos, programación genética y otras formas de cómputo evolutivo, fue inspirado en principios de competición justa tomando en cuenta la organización jerárquica de la competición con diferentes niveles en sistemas biológicos y sociales, este modelo está compuesto por tres diferentes componentes interdependientes:
 1. La organización jerárquica de individuos en relación a valores de aptitud establecidos, esto quiere decir que se establecen niveles de jerarquía acordes al valor de aptitud (fitness), en cada nivel de aptitudes puede haber una o más sub-poblaciones y estos niveles pueden forzar la migración entre individuos de las poblaciones dependiendo de su nivel de aptitud.
 2. Fuente de material genético. En el nivel de aptitud menor se generará aleatoriamente nuevo material genético aleatoriamente.
 3. Política de migración entre poblaciones. Este modelo requiere un flujo continuo del material genético entre los diferentes niveles de aptitud en la población, para eso hay que establecer métodos para poder migrar individuos a niveles superiores acorde a su nivel de aptitud.
 
-#### Estructura de población en capas según edad (ALPS)
+### Estructura de población en capas según edad (ALPS)
 Los algoritmos genéticos con estructura de población en capas según edad (ALPS) son una mejoría de algoritmos evolutivos sostenibles enfocada a la robustez. Es decir, propone un mecanismo de garantizar mejores resultados a costa de menor rapidez. Una aproximación para mejorar la robustez consiste en la ejecución con diferentes valores iniciales, ignorando los óptimos locales donde hayan quedado las corridas menos valiosas. ALPS, en su lugar, ejecuta varias instancias del algoritmo, fragmentando la población en rangos de edad, y sólo reinicia una de ellas. Una de las características  mas llamativas en este algoritmo es que se pueden correr varias instancias del algoritmo de búsqueda en paralelo, ya que se dividen las poblaciones en capas acorde a su edad, podemos considerar cada capa como una instancia diferente para poder ejecutarlo en paralelo[[@hornby09]]. Podemos ver el esquema en la figura \ref{alps_1}. Cada capa de población tiene una edad máxima y no puede contener material genético que sea más viejo que la edad máxima, otra característica que podemos resaltar es que el algoritmo de búsqueda en una capa en específico puede utilizar materia genético de su población y de poblaciones más jóvenes, pero solamente puede reemplazar individuos de su propia población.
 
 El algoritmo ALPS puede evitar el problema de convergencia en óptimos locales, comúnmente observado en muchos algoritmos genéticos, y realizar una convergencia en un óptimo global, esto debido a que se incrementa el número de mutaciones en la población total, ya que cada ciertos intervalos de tiempo, se proponen nuevas poblaciones en la primera capa de edad del algoritmo. La edad en el algoritmo se mide con qué tanto tiempo a estado la familia de material genotípico de un individuo en la población. Para calcular la edad de los descendientes que se generan en el proceso de mutación y cruzamiento, se toma la edad del pariente más viejo y se le suma 1. Con base en esto se van acomodando en las diferentes capas de edad los individuos. La diferencia crucial de este algoritmo con HFC es que ALPS utiliza la edad como atributo para competir y generar descendientes y HFC utiliza valores de aptitud, de esta manera en ALPS un individuo no se puede quedar en la población para siempre, a menos de que sea el óptimo global.
 
-En la figura \ref{alps_plot} podemos ver una gráfica del rendimiento del algoritmo ALPS en comparación con un algoritmo evolutivo canónico y uno aplicando el modelo HFC, en el cual los niveles de aptitud se ajustan cada cierto número de generaciones. Se realizaron 15 pruebas, en cada prueba se evaluó 2 millones de veces. En la gráfica podemos ver el promedio de las evaluaciones acorde al mejor individuo de la población de cada algoritmo.
+En la figura \ref{alps_plot} se aprecia una gráfica del rendimiento del algoritmo ALPS en comparación con un algoritmo evolutivo canónico y uno aplicando el modelo HFC, en el cual los niveles de aptitud se ajustan cada cierto número de generaciones. Se realizaron 15 pruebas, en cada prueba se evaluó 2 millones de veces. En la gráfica se muestra el promedio de las evaluaciones acorde al mejor individuo de la población de cada algoritmo.
 
 ![Esquema de un sistema utilizando ALPS, con n capas y m individuos en cada población\label{alps_1}](img/alps.PNG)
 

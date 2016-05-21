@@ -28,7 +28,7 @@
   ~ ALPS es una clase abstracta. ALPS es el algoritmo genético que se dedicará a explorar el espacio de soluciones en busca de la mejor. `pop_size` es el tamaño de la población, `tourn_size` es el tamaño del torneo, `mutate_cycles` es el número de ciclos de mutación, `preservar` son los individuos que se preservan en el elitismo (cuando aplica), `reprod_cycles` son los ciclos de reproducción, `n_parents` es en número de padres requerido para el método de cruza, `max_generations` es el límite de generaciones,`generation` es el número de generación actual,  `limits` son los límites superior e inferior para los individuos, `layers` son las capas del algoritmo.
   `stop_condition` describe la condición de paro para el algoritmo, `crossover` define la cruza para dar a luz a un nuevo individuo, `elitismo` es el método de selección del elitismo, `fitness` es el método que califica al individuo, `start_layers` inicializa las capas, `join_layers` envía la señal de join actual a los hilos.
 
-`APLStest`
+`ALPStest`
   ~ Es una clase que implementa ALPS para una función de prueba. `limits` son los límites inferioir y superior del cromosoma. `setup` método que se espera que se invoque en el constructos. Las funciones objetivo que se implementaron son `levi`, `easom` y `rastrigin`.
 
 `ALPSLayer`
@@ -93,7 +93,6 @@
 
 ### Diagramas de actividades
 #### Diagrama de actividades de la carga de los archivos.
-
 1. El usuario selecciona los archivos PDB de la proteína, del ligando y de las cavidades de la proteína.
 2. El usuario presiona el botón "Realizar acoplamiento".
 3. La interfaz de PyMol crea un objeto ALPSmain.
@@ -166,15 +165,15 @@
 39. ALPSDocking hace join a las capas de ALPSLayer.
 40. ALPSLayer envía a ALPSDocking el mejor individuo.
 
-![Diagrama de secuencia del sistema.](img/DiagramasUML/SequenceDiagram_iteraciontres.png) \ 
+<!-- ![Diagrama de secuencia del sistema.](img/DiagramasUML/SequenceDiagram_iteraciontres.png) \  -->
 
 ## Pruebas
 ### 3ptb
 
 #### Tripsina
 La tripsina es una enzima peptidasa que rompe enlaces peptídicos de las proteínas mediante hidrólisis para formar péptidos de menor tamaño y aminoácidos. Se produce en el páncreas y se secreta en el duodeno, donde es esencial para la digestión. La activación de la tripsina puede dar lugar a una serie de acontencimientos que causan pancreatíca auto-digestión, lo que resulta en pancreatitis.
-#### Benzamidine
-La Benzamidine es un inhibidor reversible de la tripsina, y también es usado como ligando en la cristalografía de proteínas para evitar la degradación de la proteína de interés.
+#### Benzamidina
+La Benzamidina es un inhibidor reversible de la tripsina, y también es usado como ligando en la cristalografía de proteínas para evitar la degradación de la proteína de interés.
 
 
 ### 5byy

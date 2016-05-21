@@ -372,32 +372,31 @@ references:
   page: 3-27
   language: en-US
 
-
-
 - id: cock09
   type: article-journal
+  author:
   - family: Cock
-    given: PA
+    given: P.A.
   - family: Antao
-    given: T
+    given: T.
   - family: Chang
-    given: JT
+    given: J.T.
   - family: Bradman
-    given: BA
+    given: B.A.
   - family: Cox
-    given: CJ
+    given: C.J.
   - family: Dalke
-    given: A
+    given: A.
   - family: Friedberg
-    given: I
+    given: I.
   - family: Hamelryck
-    given: T
+    given: T.
   - family: Kauff
-    given: F
-  -family: Wilczynski
-    given:B
-  -family: Hoon
-    given: MJL
+    given: F.
+  - family: Wilczynski
+    given: B.
+  - family: Hoon
+    given: M.J.L.
   issued:
     date-parts:
     - - 2009
@@ -422,7 +421,7 @@ references:
     - - 2015
       - 01
       - 20
-  title: "Rastrigin"
+  title: 'Rastrigin'
 
 - id: Arranz07
   type: article-journal

@@ -20,16 +20,16 @@ También funcionan prominentemente como acarreadores de diferentes tipos de sust
 
 Su función biológica es normalmente dependiente de la o las conformaciones que la molécula puede tomar. Estos estados nativos son encontrados en condiciones que se encuentran en células vivientes, por ejemplo en disolventes acuosos. [[@tramontano06]]
 
-Las proteínas muestran un desplegamiento característico y usualmente reversible estando a altas temperaturas, pH ácido o básico, y con algunos disolventes no-acuosos. Para obtener información detallada acerca de la estructura de las proteínas se utilizan comúnmente métodos como cristalografía de rayos X y la resonancia magnética nuclear (NMR por sus siglas en inglés). Desafortunadamente estos métodos son un tanto lentos y muy costosos; es mayor la cantidad de secuencias de proteínas que se descubren a las que se pueden ir ]]
+Las proteínas muestran un desplegamiento característico y usualmente reversible estando a altas temperaturas, pH ácido o básico, y con algunos disolventes no-acuosos. Para obtener información detallada acerca de la estructura de las proteínas se utilizan comúnmente métodos como cristalografía de rayos X y la resonancia magnética nuclear (NMR por sus siglas en inglés). Desafortunadamente estos métodos son un tanto lentos y muy costosos; es mayor la cantidad de secuencias de proteínas que se descubren a las que se pueden ir analizando mediante dichos experimentos. [[@tramontano06]]
 
 
 
-### Estructuraanalizando mediante dichos experimentos. [[@tramontano06
+### Estructura
 La estructura primaria de las proteínas consiste en su composición atómica y los vínculos químicos que los unen. Usualmente esto es equivalente a la secuencia de aminoácidos que la conforman, ya que casi todas son cadenas lineales de aminoácidos vinculados mediante enlaces peptídicos. [[@tramontano06]]
 
 Se ha observado que ocurren subestructuras locales muy regulares en la cadena péptidica central. Los dos tipos principales de esta estructura secundaria son las hélices alfa y las hebras beta (_$\alpha$-helix_ y _$\beta$-strands_) [[@pauling51]]. Están definidas por ciertos patrones entre los puentes de hidrógeno, que generan una importante fuerza intermolecular [[@tramontano06]].
 
-![$\alpha$-helix (izquierda), $\beta$-strand (derecha)](img/primary.png)
+![$\alpha$-helix (izquierda), $\beta$-strand (derecha)](img/primary.png) [[@tramontano06]]
 
 La estructura terciaria de una proteína se refiere a un plegamiento que muestran ciertos conjuntos de hélices alfa y hebras beta. Este plegamiento se da por interacciones hidrofóbicas, el ocultamiento de residuos no polares ante el agua. La estructura sólo es estable cuando partes del dominio de la proteína están bloqueados en su lugar por interacciones específicas entre estructuras terciarias. [[@tramontano06]]
 
@@ -44,7 +44,7 @@ Todos los aminoácidos componentes de las proteínas son L-alfa-aminoácidos. Es
 
 La unión de varios aminoácidos da lugar a cadenas llamadas péptidos o polipéptidos, que se denominan proteínas cuando la cadena polipeptídica supera una cierta longitud (entre 50 y 100 residuos aminoácidos, dependiendo de los autores) o la masa molecular total supera las 5000 uma y, especialmente, cuando tienen una estructura tridimensional estable definida.
 
-![Estructura básica de un aminoácido.](img/aminoacido.jpg)
+![Estructura básica de un aminoácido.](img/aminoacido.jpg) [[@tramontano06]]
 
 
 

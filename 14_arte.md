@@ -45,7 +45,7 @@ Esta selección se efectúa mediante una comparación entre un pequeño subconju
 En esta selección los mejores individuos tienen mayor probabilidad de ser elegidos, pero al mismo tiempo no descarta a los peores individuos ser elegidos, por lo que permite que haya una diversidad. El mayor problema de este método es que si hay un grupo de individuos o uno solo con una aptitud mucho mayor que la del resto se provoca una pérdida de diversidad que puede llevar a una convergencia prematura.
 
 #### Reproducción o Cruza
-Una vez seleccionados los padres se procede a hacer la cruza de estos, esto consiste en el intercambio de material genético entre 2 cromosomas, esperando que el descendiente mejore la aptitud de sus padres. [[@Arranz07]]
+Una vez seleccionados los padres se procede a hacer la cruza de estos, esto consiste en el intercambio de material genético entre 2 cromosomas, esperando que el descendiente mejore la aptitud de sus padres. [[@arranz07]]
 
 ##### Cruza en un punto
 Los 2 cromosomas se cortan en un punto y se copia la información genética de uno de los padres desde el inicio hasta el punto de cruce y el resto se copia del otro progenitor.
@@ -63,7 +63,7 @@ Cada gen descendiente se obtiene de cualquiera de los padres de forma aleatoria.
 ![Cruza Uniforme](img/cruzauni.PNG)
 
 #### Mutación
-Tras el cruce, tiene lugar la mutación, esto previene a las soluciones de la población verse limitadas a un óptimo local. Consiste en modificar genes de manera aleatoria atendiendo a una probabilidad de mutación establecida anteriormente. Se debe tener cuidado cuando se elige la probabilidad de mutación ya que si es demasiado alta se puede caer en el uso del algoritmo como una mera búsqueda aleatoria.[[@Arranz07]]
+Tras el cruce, tiene lugar la mutación, esto previene a las soluciones de la población verse limitadas a un óptimo local. Consiste en modificar genes de manera aleatoria atendiendo a una probabilidad de mutación establecida anteriormente. Se debe tener cuidado cuando se elige la probabilidad de mutación ya que si es demasiado alta se puede caer en el uso del algoritmo como una mera búsqueda aleatoria.[[@arranz07]]
 
 #### Elitismo
 Elitismo se aplica para asegurar que los mejores individuos se copien integramente a la siguiente generación, evitando así que se pierdan.

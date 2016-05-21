@@ -306,6 +306,19 @@ references:
   publisher: NASA Ames Research Center
   publisher-place: Moffett Field, CA USA
 
+- id: goldberg91
+  type: article-journal
+  author:
+    - family: Goldberg
+      given: David E.
+    - family: Deb
+      given: Kalyanmoy
+  issued:
+    date-parts:
+    - - 1991
+  title: 'A Comparative Analysis of Selection Schemes Used in Genetic Algorithms'
+  language: en-US
+
 - id: klotz74
   type: article-journal
   author:

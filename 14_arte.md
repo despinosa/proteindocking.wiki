@@ -35,14 +35,23 @@ Se realizan también funciones de evolución, como lo son el cruzamiento (crosso
 Un problema muy común en los algoritmos genéticos es que al ejecutarse, después de varias generaciones los valores de de aptitud de sus poblaciones se quedan estancados en algún punto, normalmente no llegando la solución óptima global, a esto se le llama problema de convergencia prematura. [[@bakerea]]
 
 #### Selección
-La primer etapa del algoritmo
-En esta etapa se seleccionan los individuos que serán padres de la siguiente generación. Hay varios métodos para realizarlo. [[@Arranz07]]
+Es la primer etapa del algoritmo, en la cual se seleccionan los individuos que serán padres de la siguiente generación. Hay diversos métodos para realizarla, cada una con ciertas ventajas y desventajas. [[@arranz07]]
+
+Para definir la pertinencia de uno u otro método se tienen diferentes parámetros a considerar. Discutiblemente, el aspecto más importante y difícil de equilibrar en un algoritmo evolutivo es conciliar el interés de llevar la población a converger a una buena solución con la necesidad de mantener la diversidad en ella. Para los algoritmos genéticos se tiene una métrica llamada tiempo de _takeover_ que se refiere al número de generaciones que, dada una población fija, le toma al algoritmo en hacer que la población consista en su totalidad de clones del individuo más apto. Cabe mencionar que esta métrica es una aproximación calculada para un caso ideal. [[@goldbarg91]]
+
+Otro aspecto importante a considerar es la complejidad en tiempo del método de seleccion que, en conjunto con el tamaño de la poblacion, determina el tiempo de ejecución del algoritmo y puede ser decisivo en la viabilidad de su uso. [[@goldbarg91]]
+
+De la literatura se conoce un análisis formal comparativo de los principales métodos de selección. A continuación se detallan los dos empleados en el presente trabajo.
 
 ##### Selección por torneo
-Esta selección se efectúa mediante una comparación entre un pequeño subconjunto de individuos elegidos al azar de la población. Con este método de selección se previene, en cierto grado, la convergencia prematura y es rápido debido a que no se evalúa la población en su totalidad, pero la principal desventaja es que se debe establecer el parámetro correspondiente al tamaño del subconjunto.
+Esta selección se efectúa mediante una comparación entre un pequeño subconjunto de individuos elegidos al azar de la población. Con este método de selección se previene, en cierto grado, la convergencia prematura y es rápido debido a que no se evalúa la población en su totalidad, pero la principal desventaja es que se debe establecer el parámetro correspondiente al tamaño del subconjunto a evaluar.
+
+Para este método de selección el tiempo de _takeover_ para un torneo de tamaño $s$ sobre una población de tamaño $n$ es $\frac{1}{\ln s} (\ln n + \ln \ln n)$. En cuanto a la complejidad en tiempo es $O(n)$. [[@goldberg91]]
 
 ##### Selección de ruleta
-En esta selección los mejores individuos tienen mayor probabilidad de ser elegidos, pero al mismo tiempo no descarta a los peores individuos ser elegidos, por lo que permite que haya una diversidad. El mayor problema de este método es que si hay un grupo de individuos o uno solo con una aptitud mucho mayor que la del resto se provoca una pérdida de diversidad que puede llevar a una convergencia prematura.
+En esta selección los mejores individuos tienen mayor probabilidad de ser elegidos, pero al mismo tiempo no descarta a los peores individuos ser elegidos, por lo que permite que haya diversidad. El mayor problema de este método es que si hay un grupo de individuos o uno solo con una aptitud mucho mayor que la del resto, se provoca un sesgo en la probabilidad de la selección, que se traduce en una pérdida de diversidad, que a su vez puede llevar a una convergencia prematura.
+
+El tiempo de _takeover_ en este caso varía según la forma de la función objetivo, pero es del orden $O(n\ln n)$. La complejidad en tiempo de la implementación con búsqueda binaria es $O(n \log n)$. [[@goldberg91]]
 
 #### Reproducción o Cruza
 Una vez seleccionados los padres se procede a hacer la cruza de estos, esto consiste en el intercambio de material genético entre 2 cromosomas, esperando que el descendiente mejore la aptitud de sus padres. [[@arranz07]]
@@ -63,14 +72,32 @@ Cada gen descendiente se obtiene de cualquiera de los padres de forma aleatoria.
 ![Cruza Uniforme](img/cruzauni.PNG)
 
 #### Mutación
-Tras el cruce, tiene lugar la mutación, esto previene a las soluciones de la población verse limitadas a un óptimo local. Consiste en modificar genes de manera aleatoria atendiendo a una probabilidad de mutación establecida anteriormente. Se debe tener cuidado cuando se elige la probabilidad de mutación ya que si es demasiado alta se puede caer en el uso del algoritmo como una mera búsqueda aleatoria.[[@arranz07]]
+Tras el cruce, tiene lugar la mutación, esto previene a las soluciones de la población verse limitadas a un óptimo local. Consiste en modificar genes de manera aleatoria atendiendo a una probabilidad de mutación establecida anteriormente. Es necesaria para mantener la búsqueda de diversidad incluso cuando la población ya haya convergido a un óptimo. Sin embardo debe tenerse cuidado al eligir la probabilidad de mutación ya que si es demasiado alta se puede caer en el uso del algoritmo como una mera búsqueda aleatoria. [[@arranz07]]
 
-#### Elitismo
-Elitismo se aplica para asegurar que los mejores individuos se copien integramente a la siguiente generación, evitando así que se pierdan.
-El elitismo se puede aplicar haciendo una selección de n mejores individuos y estos se pasen integramente a la siguiente población o establecer que se copien si en la siguiente generación no se encuentra algún individuo.
+#### Reemplazo
+En esta etapa se construye una nueva población a partir de una combinación de la población de donde provienen los padres y la que recién se generó. Suele aplicarse alguna forma de elitismo para asegurar que los mejores individuos se copien integramente a la siguiente generación. Existen dos principales esquemas de elitismo, variando en la fuente de donde se toman los individuos.
+
+Se siguen las siguientes convenciones.
+
+$\lambda$
+  ~ Número de individuos generados en la cruza y mutación.
+
+$\mu$
+  ~ Número de individuos en la población original.
+
+A continuación se detallan dichos esquemas además de uno propuesto por el equipo de trabajo.
+
+##### $\lambda + \mu$
+Selecciona los mejores $\mu$ individuos de la unión de la población original con la recién creada en tiempo $O((\lambda+\mu) \log(\lambda+\mu))$. Esta estrategia es inherentemente elitista, ya que se garantiza que el mejor individuo se conserve, a costa de permitir la posibilidad que la nueva población sea igual a la original.
+
+##### $\lambda, \mu$
+Selecciona los mejores $\mu$ individuos de la población recién creada en tiempo $O(\lambda \log \lambda)$. Con esta estrategia es posible perder al mejor individuo si es que sólo existía en la población original, con la ventaja de asegurar un cambio en la población.
+
+##### $\lambda + p \mu$
+Selecciona una fracción $p \mu$ (con $0 < p < 1$) de los mejores individuos de la población original y el resto $(1-p) \mu$ de los mejores individuos de la población recién creada en tiempo $O(\lambda \log \lambda + \mu \log \mu)$. Esta estrategia propuesta conjunta las ventajas de las anteriores.
 
 ### Algoritmos genéticos Lamarckianos
-Se llama así en honor a Jean-Baptiste de Lamarck y define que las características fenotípicas que se adquieren en la vida de un individuo pueden ser hereditarias. En términos de la implementación esto se traduce en la introducción un método de búsqueda local. En la vida de un individuo en la población puede haber movimientos que pueden ser transmitidos a sus descendientes, esta búsqueda local altera la codificación fenotípica del individuo.
+Se llama así en honor a Jean-Baptiste de Lamarck y define que las características fenotípicas que se adquieren en la vida de un individuo pueden ser hereditarias. En términos de la implementación esto se traduce en introducir un método adicional de búsqueda local. En la vida de un individuo en la población puede haber movimientos que pueden ser transmitidos a sus descendientes; esta búsqueda local altera la codificación fenotípica del individuo.
 
 ### Marco de trabajo de competición jerárquica justa (HFC)
 Es un marco de trabajo utilizado en algoritmos genéticos, programación genética y otras formas de cómputo evolutivo, fue inspirado en principios de competición justa tomando en cuenta la organización jerárquica de la competición con diferentes niveles en sistemas biológicos y sociales, este modelo está compuesto por tres diferentes componentes interdependientes:

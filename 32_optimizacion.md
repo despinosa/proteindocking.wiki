@@ -187,7 +187,7 @@ $$f(x_1 \cdots x_n) = 10n + \sum_{i=1}^n (x_i^2 -10cos(2\pi x_i))$$
 $$-5.12 \leq x_i \leq 5.12$$
 $$\text{mínimo en }f(0, \cdots, 0) = 0$$ 
 
-![Gráfica de la función de Rastrigin para dos variables](img/rastrigin.png) [[@rastrigin15]]\
+![Gráfica de la función de Rastrigin para dos variables](img/rastrigin.png) [[@rastrigin15]] \
 
 En la imagen \ref{rastrigin_prueba} se aprecian los mejores individuos de cada iteración. Se aprecia claramente cómo las soluciones van convergiendo rapidamente hacia el óptimo global y al final de la ejecución el mejor individuo tiene una aptitud de 0.79.
 

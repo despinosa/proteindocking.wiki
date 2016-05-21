@@ -59,17 +59,17 @@ Una vez seleccionados los padres se procede a hacer la cruza de estos, esto cons
 ##### Cruza en un punto
 Los 2 cromosomas se cortan en un punto y se copia la información genética de uno de los padres desde el inicio hasta el punto de cruce y el resto se copia del otro progenitor.
 
-![Cruza en un punto](img/cruza1.PNG)
+![Cruza en un punto](img/cruza1.PNG) [[@arranz07]] \
 
 ##### Cruza en 2 puntos
 En este caso los padres se cortan en dos puntos. Se copiará al descendiente los genes de un cromosoma progenitor desde el principio hasta el primer punto de cruce, los genes del otro padre desde el primer punto de cruce hasta el segundo y del segundo punto de cruce hasta el final se copiará del primer progenitor.
 
-![Cruza en dos puntos](img/cruza2.PNG)
+![Cruza en dos puntos](img/cruza2.PNG) [[@arranz07]] \
 
 ##### Cruza uniforme
 Cada gen descendiente se obtiene de cualquiera de los padres de forma aleatoria. Una opción es generar un número aleatorio. Si este número supera cierto umbral se elegirá un padre determinado y si no lo supera se elige a otro. Otra opción es seleccionar una máscara. En caso de que el bit correspondiente a la máscara esté en uno, se copia el gen de un progenitor y en caso de que esté en cero se copia el gen de otro progenitor.
 
-![Cruza Uniforme](img/cruzauni.PNG)
+![Cruza Uniforme](img/cruzauni.PNG) [[@arranz07]] \
 
 #### Mutación
 Tras el cruce, tiene lugar la mutación, esto previene a las soluciones de la población verse limitadas a un óptimo local. Consiste en modificar genes de manera aleatoria atendiendo a una probabilidad de mutación establecida anteriormente. Es necesaria para mantener la búsqueda de diversidad incluso cuando la población ya haya convergido a un óptimo. Sin embardo debe tenerse cuidado al eligir la probabilidad de mutación ya que si es demasiado alta se puede caer en el uso del algoritmo como una mera búsqueda aleatoria. [[@arranz07]]

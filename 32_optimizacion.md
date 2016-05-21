@@ -40,7 +40,7 @@
 `gmx`
   ~ Es una interfaz a la aplicación gromacs. `protein_file` es el archivo de la proteína, `forcefield` es el campo de fuerza, `ligand_name` el identificador del ligando, `protein_ligand_box_file` es el archivo del par acoplado, `em_file` es un archivo de configuración, `files_route` la raiz del directorio de trabajo, `docked_files_route` la raiz de los archivos de acoplamiento, `docked_pair` el par acoplado, `protein_topology` archivo de topología que describe a la proteína, `cmd_hydrogens` comando que agrega los hidrógenos a una estructura PDB, `cmd_fitness` comando que devuelve el fitness. `nspaces` función que agrega n espacios a una cadea, `add_molecule` agrega una molécula al sistema, `generate_protein_topology` genera la topología de la proteína, `add_hydrogens` agrega hidrógenos a una estructura, `calculate_fitness` devuelve la energía libre del sistema.
 
-![Diagrama de clases del sistema.](img/DiagramasUML2/Clases.png)
+![Diagrama de clases del sistema.](img/DiagramasUML2/Clases.png) \
 
 ### Diagramas de actividades
 #### Diagrama de actividades de la carga de los archivos.
@@ -52,7 +52,7 @@
 5. Si los archivos no son válidos, envía a la interfaz un mensaje de error indicando el archivo que no es válido.
 6. Si los archivos son válidos se crea el hilo para iniciar la ejecución del algoritmo.
 
-![Diagrama de actividades de la carga de archivos.](img/DiagramasUML2/ActivityDiagram1.png)
+![Diagrama de actividades de la carga de archivos.](img/DiagramasUML2/ActivityDiagram1.png) \
 
 #### Diagrama de actividades del algoritmo genético.
 1. ALPSLayer inicializa una población inicial.
@@ -61,7 +61,7 @@
 4. Chromosome muta a los individuos.
 5. gmx calcula el fitness del individuo.
 
-![Diagrama de actividades del algoritmo genético.](img/DiagramasUML2/ActivityDiagram2.png)
+![Diagrama de actividades del algoritmo genético.](img/DiagramasUML2/ActivityDiagram2.png) \
 
 #### Diagrama de actividades general.
 1. Una vez hecha la carga de los archivos PDB, ALPSDocking inicializa el hilo de la capa.
@@ -71,7 +71,7 @@
 5. ALPSLayer redistribuye la población.
 6. ALPSDocking hace el join de las capas.
 
-![Diagrama de actividades general.](img/DiagramasUML2/ActivityDiagram3.png)
+![Diagrama de actividades general.](img/DiagramasUML2/ActivityDiagram3.png) \
 
 
 
@@ -111,7 +111,7 @@
 5. Nombre del componente: ALPSDocking
   - Descripción: Es el componente que une a DockingProblem con ALPS
 
-![Diagrama de componentes del sistema.](img/DiagramasUML2/ComponentDiagram1.png) 
+![Diagrama de componentes del sistema.](img/DiagramasUML2/ComponentDiagram1.png) \
 
 ###Diagrama de secuencia
 
@@ -153,7 +153,7 @@
 35. ALPSDocking hace join a las capas de ALPSLayer.
 36. ALPSLayer envía a ALPSDocking el mejor individuo.
 
-![Diagrama de secuencia del sistema.](img/DiagramasUML2/SequenceDiagram1.png) 
+![Diagrama de secuencia del sistema.](img/DiagramasUML2/SequenceDiagram1.png) \
 
 ## Pruebas
 La implementación del algoritmo genético con ALPS se probó con un par de funciones de optimización considerardas difíciles de minimizar. Son, además, similares al problema de acoplamiento en cuanto al tamaño del espacio de búsqueda y interés de encontrar un punto en particular con valor óptimo.
@@ -163,17 +163,17 @@ En ambos casos se usó un factor de esquema de envejecimiento de 3, las poblacio
 Se observa que el algoritmo genético con ALPS es, en realidad, una gran herramienta de exploración de soluciones óptimas en espacios de búsqueda muy grandes, pues con las relativamente pocas iteraciones se llegó a una muy buena aproximación al óptimo global. Se concluye, también, que mantiene su utilidad al enfrentarse a casos extremos como la falta de variedad en los valores de la función objetivo en el caso de la de Easom o como la abundancia de mínimos locales en la de Rastregin.
 
 ### Easom
-La función de Easom es comunmente usada para probar algoritmos de optimización. Es constante en casi todo el plano y el mínimo global tiene un área pequeña en relación al espacio de búsqueda.[[@easom15]]
+La función de Easom es comunmente usada para probar algoritmos de optimización. Es constante en casi todo el plano y el mínimo global tiene un área pequeña en relación al espacio de búsqueda. [[@easom15]]
 
 El problema de minimización está dado por:
 $$f(x) = -cos(x_1)cos(x_2) exp(-(x_1 - \pi)^2 - (x_2 - \pi)^2)$$
 $$\text{mínimo en} f(\pi, \pi) = -1$$
 
-![Gráfica de la función de Easom.](img/easom.png)
+![Gráfica de la función de Easom.](img/easom.png) [[@easom15]] \
 
-En la siguiente gráfica se muestran los mejores individuos obtenidos por capa y al final el mejor individuo tiene una aptitud de -0.98. Se nota claramente cómo las soluciones van convergiendo hacia el óptimo global a pesar de que el espacio de búsqueda es amplio.
+En la imagen \ref{easom_prueba} se muestran los mejores individuos obtenidos por capa y al final el mejor individuo tiene una aptitud de -0.98. Se nota claramente cómo las soluciones van convergiendo hacia el óptimo global a pesar de que el espacio de búsqueda es amplio.
 
-![Gráfica de los mejores individuos por iteración de la ejecución del algoritmo para la función de Easom.](img/pruebas/easom.jpg)
+![Gráfica de los mejores individuos por iteración de la ejecución del algoritmo para la función de Easom.\label{easom_prueba}](img/pruebas/easom.jpg) \
 
 
 ### Rastrigin
@@ -187,8 +187,8 @@ $$f(x_1 \cdots x_n) = 10n + \sum_{i=1}^n (x_i^2 -10cos(2\pi x_i))$$
 $$-5.12 \leq x_i \leq 5.12$$
 $$\text{mínimo en }f(0, \cdots, 0) = 0$$ 
 
-![Gráfica de la función de Rastrigin para dos variables](img/rastrigin.png)
+![Gráfica de la función de Rastrigin para dos variables](img/rastrigin.png) [[@rastrigin15]]\
 
-En la siguiente gráfica se aprecian los mejores individuos de cada iteración. Se aprecia claramente cómo las soluciones van convergiendo rapidamente hacia el óptimo global y al final de la ejecución el mejor individuo tiene una aptitud de 0.79.
+En la imagen \ref{rastrigin_prueba} se aprecian los mejores individuos de cada iteración. Se aprecia claramente cómo las soluciones van convergiendo rapidamente hacia el óptimo global y al final de la ejecución el mejor individuo tiene una aptitud de 0.79.
 
-![Gráfica de los mejores individuos por iteración de la ejecución del algoritmo para la función de Rastrigin.](img/pruebas/rastrigin.jpg)
+![Gráfica de los mejores individuos por iteración de la ejecución del algoritmo para la función de Rastrigin.\label{rastrigin_prueba}](img/pruebas/rastrigin.jpg) \

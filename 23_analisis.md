@@ -7,16 +7,16 @@ Con base en los requerimientos funcionales, se identifican tres diferentes casos
 ![Carga de moléculas.](img/DiagramasUML/UseCases/usecase_1.png)
 
 ### Iteración
-Primera iteración, última modificación realizada el 26 de Octubre del 2015 por Jesús Fernández
+Primera iteración.
 
 ### Actor principal
 Usuario.
 
 ### Objetivo en contexto
-Utilizando la interfaz gráfica del sistema, cargar archivos PDB con la configuración de una proteína y un archivo PDB con la configuración de un ligando para ser validados por el sistema y así poder empezar el proceso de acoplamiento de moléculas.
+Utilizando la interfaz gráfica del sistema, cargar archivos PDB e ITP con las configuraciones de la proteína y el ligando para ser validados por el sistema y así poder empezar el proceso de acoplamiento de moléculas.
 
 ### Precondiciones
-Iniciar el sistema y tener los archivos PDB correspondientes en una ruta válida del ordenador del usuario, es decir que tenga los suficientes priviligios de acceso para lectura y escritura.
+Iniciar el sistema y tener los archivos PDB e ITP correspondientes en una ruta válida del ordenador del usuario, es decir que tenga los suficientes priviligios de acceso para lectura y escritura.
 
 ### Disparador
 El usuario decide realizar el acoplamiento de dos moléculas.
@@ -42,10 +42,16 @@ El usuario decide realizar el acoplamiento de dos moléculas.
 
 10. El sistema indica si el archivo PDB de los huecos de la proteína es válido.
 
-11. Se habilita el botón de realizar acoplamiento.
+11. El usuario da click en el botón de cargar el archivo ITP del ligando.
+
+12. El usuario escoge la ruta donde se encuentra el archivo ITP del ligando.
+
+13. El sistema indica si el archivo ITP del ligando es válido.
+
+14. Se habilita el botón de realizar acoplamiento.
 
 ### Excepciones
-1. Los archivos PDB cargados en el sistema no son válidos.
+1. Los archivos PDB y/o ITP cargados en el sistema no son válidos.
 
 ### Prioridad
 Alta, es necesaria para realizar el proceso de acoplamiento de moléculas.
@@ -65,7 +71,7 @@ PyMOL
 ![Realización de acoplamiento.](img/DiagramasUML/UseCases/usecase_2.png)
 
 ### Iteración
-Primera iteración, última modificación realizada el 26 de Octubre del 2015 por Jesús Fernández
+Primera iteración.
 
 ### Actor principal
 Usuario.
@@ -74,7 +80,7 @@ Usuario.
 Realizar el acoplamiento entre dos moléculas, una proteína a elegir por el usuario y un ligando a elegir por el usuario y visualizar un porcentaje del progreso avanzado por el sistema.
 
 ### Precondiciones
-Previamente se debió de haber cargado un archivo PDB para la proteína, validado por el sistema y un archivo PDB para el ligando, también validado por el sistema. Una vez hecho esto, el botón que ejecuta el proceso del acoplamiento de moléculas se activa.
+Previamente se debió de haber cargado un archivo PDB para la proteín, un archivo PDB para el ligando, un archivo PPDB que describa las cavidades y un archivo ITP del ligando, todos estos validados por el sistema. Una vez hecho esto, el botón que ejecuta el proceso del acoplamiento de moléculas se activa.
 
 ### Disparador
 El usuario decide realizar el acoplamiento de las dos moléculas previamente cargadas, una vez que han pasado la validación del sistema.
@@ -111,7 +117,7 @@ PyMOL
 ![Visualización de complejo acoplado.](img/DiagramasUML/UseCases/usecase_3.png)
 
 ### Iteración
-Primera iteración, última modificación realizada el 26 de Octubre del 2015 por Jesús Fernández
+Primera iteración.
 
 ### Actor principal
 Usuario.

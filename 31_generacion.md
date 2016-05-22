@@ -3,12 +3,12 @@
 1. Definición del algoritmo de búsqueda de cavidades posibles de la proteína.
 2. Definición y diseño del cromosoma a utilizar en el algoritmo genético con estructura de población en capas según edad.
 3. Desarrollo de analizador de archivos PDB.
-3. Modelado de diseño: Diagrama de clases.
-4. Modelado de diseño: Diagrama de actividades.
-5. Modelado de diseño: Diagrama de secuencias.
-6. Modelado de diseño: Diagrama de componentes.
-7. Definición de analizador de cavidades.
-8. Definición de analizador de flexibilidad.
+4. Modelado de diseño: Diagrama de clases.
+5. Modelado de diseño: Diagrama de actividades.
+6. Modelado de diseño: Diagrama de secuencias.
+7. Modelado de diseño: Diagrama de componentes.
+8. Definición de analizador de cavidades.
+9. Definición de analizador de flexibilidad.
 
 
 ## Modelos de diseño

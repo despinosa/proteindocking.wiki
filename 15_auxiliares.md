@@ -51,6 +51,11 @@ La eficacia de LISE fue comparada como parte de su presentación con varios otro
 
 Este software se ejecutará como una etapa previa al acoplamiento para determinar los puntos más probables de unión en la macromolécula.
 
+## ATB
+Automated Topolody Builder(ATB) es un software que facilita la construcción de archivos que describen la topología de una biomolécula. Las aplicaciones pueden ser el estudio de ligandos, el cálculo de energía libre en complejos. Genera topología que son compatibles con Gromacs, razón por la cuál se eligió.
+
+Requiere como entrada un archivo PDB que incluya todos los hidrógenos. [[@atb16]]
+
 
 ## Biopython
 Biopython es un conjunto de herramientas para bioinformática escritas en python por un grupo internacional de desarrolladores.

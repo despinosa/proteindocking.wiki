@@ -78,7 +78,17 @@ Además, al ser una aplicación de usuario final, se tiene como objetivo de impl
 
 ## Reglas de negocio
 Archivos PDB
-  ~ Los archivos que se cargarán en el sistema únicamente pueden ser de tipo PDB, uno con la información de una proteína y otro con la información de un ligando. Archivos con más de una cadena de estructura serán descartados como inválidos. Se validarán en base a la especificación indicada por el Worldwide Protein Data Bank [[@wwpdbesp]], donde se encuentra el formato y campos requeridos que tienen que tener dichos archivos PDB. Para las proteínas se necesitará tener los datos de `HELIX` y/o `SHEET`, que son los que especifican las estructuras secundarias de la proteína, para poder ejecutar nuestro algoritmo.
+  ~ Los archivos que se cargarán en el sistema únicamente pueden ser de tipo PDB, uno con la información de una proteína y otro con la información de un ligando. Archivos con más de una cadena de estructura serán descartados como inválidos. Se validarán en base a la especificación indicada por el Worldwide Protein Data Bank [[@wwpdbesp]], donde se encuentra el formato y campos requeridos que tienen que tener dichos archivos PDB.
 
 Complejo acoplado
-  ~ El usuario podrá guardar o no el archivo PDB de la molécula acoplada resultante.
+  ~ Para iniciar el acoplamiento el usuario deberá de especificar una ruta donde guardar el archivo del par acoplado.
+
+Archivo PDB de cavidades
+  ~ El archivo de las cavidades de la proteína deberá tener el mismo formato que los archivos de cavidades del software LISE \ref{Herramientas-auxiliares}
+
+Archivo ITP
+  ~ Se necesitará el archivo de topología del ligando.
+
+Archivo PDB de la proteína
+  ~ El archivo PDB de la proteína deberá contener únicamente la información de la proteína.
+

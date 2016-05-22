@@ -6,7 +6,6 @@
 4. Actualización de las reglas de negocio.
 5. Desarrollo de plugin con PyMOL.
 
-
 ## Modelos de diseño
 ### Diagrama de clases
 `Biopython`
@@ -45,13 +44,114 @@
 `ALPSMain`
   ~ Es la clase que se correrá en un hilo por separado, al recibir la señal de la interfaz gráfica de usuario, únicamente se encargará de instanciar a la clase ALPSDocking y correr el método correspondiente para iniciar el acoplamiento, recibirá la ruta absoluta de los archivos necesarios para acoplar, la ruta donde se escribirá el archivo de salida y el campo de fuerza que se utilizará. También recibirá la cola para sincronizar el proceso de acoplamiento con la barra de progreso de la interfaz gráfica.
 
-![Diagrama de clases del sistema.](img/DiagramasUML/ClassDiagram/clases_tercerait.png) \ 
+![Diagrama de clases del sistema.](img/DiagramasUML/ClassDiagram/clases_tercerait.png)
+
+### Diagramas de actividades
+#### Diagrama de actividades de la carga de los archivos.
+
+Descripción:
+
+1. El usuario selecciona los archivos PDB de la proteína, del ligando y de las cavidades de la proteína.
+2. El usuario presiona el botón "Realizar acoplamiento".
+3. La interfaz de PyMol crea un objeto ALPSmain.
+4. ALPSDocking carga los archivos y los valida.
+5. Si los archivos no son válidos, envía a la interfaz un mensaje de error indicando el archivo que no es válido.
+6. Si los archivos son válidos se crea el hilo para iniciar la ejecución del algoritmo.
+
+![Diagrama de actividades de la carga de archivos.](img/DiagramasUML2/ActivityDiagram1.png)
+
+#### Diagrama de actividades del algoritmo genético.
+
+Descripción:
+
+1. ALPSLayer inicializa una población inicial.
+2. Cada capa de ALPSLayer aplica elitismo a su población.
+3. Cada capa de ALPSLayer aplica operadores de cruzamiento a su población.
+4. La clase Chromosome muta al individuo respectivo, haciendo uso del factor de mutación.
+5. La herramienta auxiliar GROMACS calcula el fitness del individuo.
+
+![Diagrama de actividades del algoritmo genético.](img/DiagramasUML2/ActivityDiagram2.png)
+
+#### Diagrama de actividades general.
+
+Descripción:
+
+1. Una vez hecha la carga de los archivos PDB, ALPSDocking inicializa el hilo de la capa.
+2. Se inicializa la capa.
+3. se revisa la condición de paro, y mientras esta no se cumpla:
+4. Se ejecuta el algoritmo genético en ALPSLayer.
+5. ALPSLayer redistribuye la población.
+6. ALPSDocking hace el join de las capas.
+
+![Diagrama de actividades general.](img/DiagramasUML2/ActivityDiagram3.png)
+
+### Diagramas de secuencia
+
+#### Carga de moléculas.
+
+Actores: Usuario, PyMOL
+
+Descripción(Escenario):
+
+1. El usuario carga la ruta de los archivos necesarios para iniciar el acoplamiento: archivo PDB de la proteína, archivo PDB del ligando, archivo de topología del ligando y archivo PDB con las cavidades de la proteína.
+2. Al cargar los archivos se validarán y se habilitará el botón de iniciar acoplamiento en caso de que sean válidos.
+3. En caso de que no lo sean, la interfaz gráfica de usuario, mediante PyMOL, mostrará un mensaje de error al usuario.
+
+![Diagrama de secuencia para el caso de uso de carga de moléculas.](img/DiagramasUML2/SD_Carga_ITER2.png)
+
+#### Acoplamiento.
+
+Actores: Usuario, Gromacs
+
+Descripción (Escenario):
+
+1. El usuario inicia el acoplamiento.
+2. ALPSDocking instancía un objeto ALPS.
+3. El objeto ALPS crea un número n de instancias del objeto ALPSLayer, el número de instancias se obtiene del archivo config.
+4. ALPSDocking instancia un objeto DockingProblem, el objeto ALPSDocking hereda de ALPS y DockingProblem.
+5. En el objeto DockingProblem se instanciará una clase PDBParser, la cual se encuentra en BioPython.
+6. El objeto DockingProblem inicia el preprocesamiento llamando a la herramienta auxiliar GROMACS.
+7. Para empezar el preprocesamiento, GROMACS crea una carpeta temporal donde copiará todos los archivos precargados en el sistema, necesarios para iniciar el algoritmo.
+8. Una vez realizado el preprocesamiento se manda la señal a DockingProblem, el cual se correrá en un hilo.
+9. Al iniciar ALPSDocking, empezará a correr ALPS.
+10. ALPS corre cada objeto ALPSLayer en un hilo.
+11. Cada capa de ALPSLayer empieza el ciclo iterate.
+12. En cada iteración corrida se realizará el proceso de cruzamiento, el cual escogerá un número n de padres de la población existente.
+13. Con los padres escogidos se tomarán parejas y se generarán dos hijos por cada pareja.
+14. Se empezará el calculo del fitness.
+15. Para dicho proceso primero se tendrá que decodificar el cromosoma.
+16. Para decodificarlo se creará una instancia de DockedPair, el cual realizará la decodificación y guardará el resultado en un archivo PDB.
+17. Teniendo dicho archivo PDB, mediante la clase estática GMX se calculará la energía libre del complejo.
+18. Esa energía se regresa a la función de score, la cual sumará la energía calculada con el factor de score de la cavidad.
+19. Aquí termina el proceso de cruzamiento.
+20. El siguiente paso de la iteración será aplicar elitismo a la población.
+21. Una vez aplicado el elitismo se construirá la nueva generación de la capa en que esté corriendo dicho proceso.
+22. Al tener los nuevos individuos se mutarán de acuerdo a un factor de probabilidad, el cual se especifica en el archivo config del sistema.
+23. Se calculará el fitness de los individuos mutados.
+24. Se redistribuirá la población de acuerdo a su edad, los individuos que hayan pasado la edad máxima de alguna capa migrarán a la siguient capa, a menos que estén en la última capa.
+25. Se repite el proceso hasta que se haya llegado al número máximo de generaciones.
+26. Se asigna una propuesta de mejor individuo a la clase ALPS.
+27. Al terminar el proceso se tendrá al mejor individuo en el atributo best de la clase ALPS.
+
+![Diagrama de secuencia del sistema.](img/DiagramasUML/SequenceDiagrams/SequenceDiagram_iteraciontres.png)
+
+#### Visualización.
+
+Actores: Usuario, PyMOL
+
+Descripción(Escenario):
+
+1. El sistema devuelve el mensaje de que el acoplamiento fue exitoso.
+2. El sistema devuelve la ruta del archivo PDB del par acoplado.
+3. El usuario cierra el mensaje y puede visualizar el par acoplado utilizando el visor de moléculas PyMOL.
+
+![Diagrama de secuencia para el caso de uso de visualización.](img/DiagramasUML3/SD_Vis.png)
 
 ### Diagrama de componentes
 1. Nombre del componente: DockingProblem
-  - Descripción: Son las clases DockingProblem, DockedPair y gmx. Son la mayoría de clases que se encargan de la parte bioinformática de la solución propuesta.
+  - Descripción: Son las clases DockingProblem, DockedPair y gmx. Son las clases que se encargan de la parte bioinformática de la solución propuesta.
   - Puertos:
-    * Entrada de usuario: Los archivos que fueron elegidos por el usuario serán.
+    * Entrada de usuario: Los archivos que fueron elegidos por el usuario.
     * Preprocesamiento de dinámica molecular: A partir de la información obtenida del procesamiento se obtendrá información adicional de dinámica molecular.
     * Entrada de dinámica molecular.
   - Interfaces:
@@ -60,7 +160,7 @@
     * Generación de topología: El programa gromacs generará la topología necesaria para la solución.
     * Preprocesamiento de dinámica molecular.
     * Análisis de dinámica molecular.
-    * ALPSDocking: Interfaz entre DockingProblem y ALPS
+    * ALPSDocking: Interfaz entre DockingProblem y ALPS.
 
 2. Nombre del componente: ALPS
   - Descripción: Son las clases ALPS, chromosome y ALPSLayer. Son la parte de la solución que implementan el algoritmo ALPS.
@@ -81,7 +181,7 @@
     * Análisis de dinámica molecular.
 
 5. Nombre del componente: ALPSDocking
-  - Descripción: Es el componente que une a DockingProblem con ALPS
+  - Descripción: Es el componente que une a DockingProblem con ALPS.
 
 6. Nombre del componente: PyMOL
   - Descripción: Es visor molecular de código abierto, desarrollado en pyton usada, en este caso, como interfaz gráfica para el usuario.
@@ -89,91 +189,15 @@
 7. Nombre del componente: GUI
   - Descripción: Integrada por las clases GUI y ALPSMain, es el componente encargado de conectar el sistema con la interfaz gráfica para el usuario.
 
-![Diagrama de componentes del sistema.](img/DiagramasUML3/ComponentDiagram1.png) \ 
-
-### Diagramas de actividades
-#### Diagrama de actividades de la carga de los archivos.
-1. El usuario selecciona los archivos PDB de la proteína, del ligando y de las cavidades de la proteína.
-2. El usuario presiona el botón "Realizar acoplamiento".
-3. La interfaz de PyMol crea un objeto ALPSmain.
-4. ALPSDocking carga los archivos y los valida.
-5. Si los archivos no son válidos, envía a la interfaz un mensaje de error indicando el archivo que no es válido.
-6. Si los archivos son válidos se crea el hilo para iniciar la ejecución del algoritmo.
-
-![Diagrama de actividades de la carga de archivos.](img/DiagramasUML2/ActivityDiagram1.png)
-
-#### Diagrama de actividades del algoritmo genético.
-1. ALPSLayer inicializa una población inicial.
-2. ALPSLayer realiza el elitismo.
-3. ALPSLAyer hace la reproducción.
-4. Chromosome muta a los individuos.
-5. gmx calcula el fitness del individuo.
-
-![Diagrama de actividades del algoritmo genético.](img/DiagramasUML2/ActivityDiagram2.png)
-
-#### Diagrama de actividades general.
-1. Una vez hecha la carga de los archivos PDB, ALPSDocking inicializa el hilo de la capa.
-2. Se inicializa la capa.
-3. se revisa la condición de paro, y mientras esta no se cumpla:
-4. Se ejecuta el algoritmo genético en ALPSLayer.
-5. ALPSLayer redistribuye la población.
-6. ALPSDocking hace el join de las capas.
-
-![Diagrama de actividades general.](img/DiagramasUML2/ActivityDiagram3.png)
-
-###Diagrama de secuencia
-
-1. La interfaz gráfica de usuario manda a crea una instancia de ALPSDocking
-2. ALPSDocking crea un ALPS.
-3. ALPSDockign crea ALPSLayers.
-4. ALPSDocking crea un DockingPRoblem.
-5. ALPSDocking crea un PDBparser.
-6. ALPSDocking envía un mensaje a GMX para iniciarlo.
-7. GMX envía una señal a ALPSDoking.
-8. ALPSDocking crea un folder.
-9. ALPSDocking inicia un hilo.
-10. ALPSDocking inicia un hilo para una capa.
-11. ALPSLayer revisa la condición de paro.
-12. ALPSDocking asíncronamente hace el calculo del progreso.
-13. ALPSDocking envía un estimado del progreso a la interfaz gráfica de usuario.
-14. La interfaz gráfica de usuario actualiza el valor a mostrar al usuario.
-15. ALPSLayer hace un iterate.
-16. ALPSLayer hace un ciclo para las cruzas.
-17. ALPSLayer crea la cruza para Chromosome.
-18. Chromosome ejecuta fitness.
-19. Chromosome envía fitness a ALPSDocking.
-20. ALPSDocking pide a DockedPair que se decodifique el cromosoma.
-21. DockedPair decodifica el cromosoma.
-22. DockedPair transforma el ligando.
-23. ALPSDocking pide calcular la energía libre.
-24. DockedPair ejecuta free_energy.
-25. DockedPair crea un PDBOut. 
-26. PDBOut prepara la estructura.
-27. PDBOut guarda la estructura.
-28. DockedPair pide a GMX que calcule la energía libre.
-29. GMX envía la energía a DockedPair.
-30. DockedPair envía la energía a ALPSDocking.
-31. ALPSDocking envía el score a chromosome.
-32. Chromosome envía la cruza a ALPSLayer.
-33. ALPSLayer ejecuta el elitismo.
-34. ALPSLayer inicia un ciclo para cada ciclo de mutación.
-35. ALPSLayer inicia la mutación.
-36. Chromosome hace la mutación.
-36.1. Se recalcula el score de la misma manera que arriba.
-37. Chromosome envía el individuo mutado a ALPSLayer.
-38. ALPSLayer ejecuta la función de redistribución.
-39. ALPSDocking hace join a las capas de ALPSLayer.
-40. ALPSLayer envía a ALPSDocking el mejor individuo.
-
-<!-- ![Diagrama de secuencia del sistema.](img/DiagramasUML/SequenceDiagram_iteraciontres.png) \  -->
+![Diagrama de componentes del sistema.](img/DiagramasUML3/ComponentDiagram1.png)
 
 ## Pruebas
 ### 3ptb
 
 #### Tripsina
 La tripsina es una enzima peptidasa que rompe enlaces peptídicos de las proteínas mediante hidrólisis para formar péptidos de menor tamaño y aminoácidos. Se produce en el páncreas y se secreta en el duodeno, donde es esencial para la digestión. La activación de la tripsina puede dar lugar a una serie de acontencimientos que causan pancreatíca auto-digestión, lo que resulta en pancreatitis.
+
 #### Benzamidina
 La Benzamidina es un inhibidor reversible de la tripsina, y también es usado como ligando en la cristalografía de proteínas para evitar la degradación de la proteína de interés.
-
 
 ### 5byy

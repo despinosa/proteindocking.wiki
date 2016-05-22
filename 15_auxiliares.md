@@ -29,8 +29,6 @@ Es fácil añadir aminoácidos para su visualización, como en el caso del ejemp
 
 ![Aminoacidos](img/PyMOL5.png)
 
-
-
 ## GROMACS
 GROMACS simula dinámica molecular y ecuaciones Newtonianas para sistemas de cientos de millones de partículas. Está diseñado principalmente para moléculas como proteínas, lípidos y ácidos nucléicos que tienen muchas interacciones de uniones. 
 
@@ -44,7 +42,6 @@ Como se ha mencionado previamente, el formato estándar para estructuras molecul
 Posteriormente se pasa a una etapa de preprocesado con `grompp`, donde se obtiene la representación interna de GROMACS a partir de la descripción de estructura y topología, además de una serie criterios como los límites geométricos, el esquema de corte y el tipo de campos de fuerza a manejar. Todas estas características se eligen caso a caso, ya que cada opción tiene sus ventajas y desventajas.
 
 Partiendo de esta representación, es posible realizar diversas simulaciones de dinámica molecular. Para el presente trabajo es de paricular interés la simulación de minimización de energía.
-
 
 
 ## LISE

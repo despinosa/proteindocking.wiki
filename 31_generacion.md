@@ -47,6 +47,7 @@ _`DockingAlgorithm`_
 
 
 ### Diagramas de actividades
+
 Descripción:
 
 1. El usuario tiene que cargar, mediante la interfaz gráfica integrada a PyMOL un archivo PDB del ligando y de la proteína a acoplar.
@@ -60,21 +61,40 @@ Descripción:
 
 ![Diagrama de actividades general del sistema.](img/DiagramasUML/ActivityDiagram/ActivityDiagram_general.png) \ 
 
-<!-- #### Carga de moléculas
+#### Carga de moléculas
+
+Descripción:
 
 1. El usuario carga el archivo PDB de la proteína, después la interfaz manda una señal para crear la instancia de un complejo.
 2. El complejo crea la instancia de una proteína, valida el archivo PDB cargado y si es válido guarda la información necesaria de la proteína en su instancia.
 3. Si el archivo no es válido manda un mensaje al usuario.
-4. Si el archivo es válido
+4. Si el archivo es válido se termina el flujo.
 ![Diagrama de actividades para el caso de uso de carga de moléculas.](img/DiagramasUML/ActivityDiagram/ActivityDiagram_1.png) \ 
 
 #### Acoplamiento
 
+Descripción:
+
+1. La interfaz gráfica de usuario manda la señal al algoritmo ALPS.
+2. El algoritmo ALPS crea la instancia de la proteína.
+3. El algoritmo ALPS crea la instancia del ligando.
+4. Una vez obtenido los puntos flexibles del ligando y las cavidades de la proteína se codifica el cromosoma.
+5. Al hacer dicho procesamiento se inicia el algoritmo de acoplamiento ALPS.
+6. Asíncronamente se manda la señal a la interfaz gráfica de usuario el progreso del algoritmo.
+7. La interfaz gráfica muestra el progreso al usuario.
+8. Una vez terminado el proceso de acoplamiento se manda un mensaje a la interfaz gráfica de que se ha terminado la ejecución del algoritmo.
 ![Diagrama de actividades para el caso de uso de acoplamiento.](img/DiagramasUML/ActivityDiagram/ActivityDiagram_2.png) \ 
 
 #### Visualización
 
-![Diagrama de actividades para el caso de uso de visualización.](img/DiagramasUML/ActivityDiagram/ActivityDiagram_3.png) \  -->
+Descripción:
+
+1. El usuario visualiza el complejo acoplado.
+2. El usuario decide si guardará el archivo PDB del complejo acoplado.
+3. En caso de que decida guardar el complejo, la interfaz gráfica mandará un mensaje donde se podrá escoger la ruta donde se guardará el archivo PDB.
+4. Se guardará el archivo PDB.
+5. En caso de que no decida guardarlo se termina el flujo.
+![Diagrama de actividades para el caso de uso de visualización.](img/DiagramasUML/ActivityDiagram/ActivityDiagram_3.png) \ 
 
 ### Diagramas de secuencias
 #### Carga de moléculas
@@ -158,4 +178,3 @@ Descripción(Escenario):
     + numpy: Utilizaremos un paquete de Python comúnmente usado en cómputo científico llamado numpy. El cual ofrece un gran número de funciones matemáticas y mayor soporte para arreglos multi-dimensionales.
 
 ![Diagrama de componentes del sistema.](img/DiagramasUML/ComponentDiagram/ComponentDiagram_v1.png) \ 
-

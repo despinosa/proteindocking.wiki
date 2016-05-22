@@ -101,8 +101,7 @@ A través de la interfaz gráfica implementada por el software PyMOL.
 
 ### Actores secundarios
 GROMACS
-  ~ La primer etapa del acoplamiento para el ligando es el análisis de sus modos normales. Se realizará por medio del software GROMACS. El archivo de estructura molecular correspondiente se carga en este programa y se realiza el análisis de modos normales a fin de identificar los puntos flexibles de la molécula.
-
+  ~ La herramienta auxiliar GROMACS se utilizará para el cálculo de la energía entre una propuesta de complejo proteína-ligando, la herramienta auxiliar devolverá como salida la energía en KJ/mol
 
 PyMOL
   ~ El acoplamiento se realiza desde la interfaz de usuario de PyMOL.
@@ -152,63 +151,3 @@ A través de la interfaz gráfica y el visor molecular implementado por el softw
 ### Actores secundarios
 PyMOL
   ~ Se utiliza la interfaz de usuario de PyMOL para visualizar la propuesta de acoplamiento generada.
-
-<!--
-## Caso de uso: Carga de moléculas
-![Carga de moléculas.](img/DiagramasUML/UseCases/usecase_1.png)
-
------------------- ------------------------------------------------------------
-Sistema            Sistema de acoplamiento molecular.
-
-Caso de uso        Carga de moléculas.
-
-Actores            Usuario, sistema de acoplamiento molecular.
-
-Datos              El sistema tiene la opción de especificar la ruta de donde se encuentra el archivo PDB de las moléculas que el usuario desea acoplar, los cuales serán validados por el sistema. Si la validación fue satisfactoria, el usuario podrá empezar a realizar el acoplamiento de las moléculas.
-
-Estímulo           Mediante un botón que se encuentra en la interfaz gráfica del sistema de acoplamiento se podrá abrir un asistente donde se podrá escoger el archivo PDB a procesar.
-
-Respuesta          Validación de los archivos PDB
-
-Comentarios        Inicialmente se podrán cargar 3 archivos PDB, el del ligando, la proteína y el que describe los huecos de la proteína.
------------------- ------------------------------------------------------------
-
-
-## Caso de uso: Acoplamiento
-
-![Realización de acoplamiento.](img/usecase_2.png)
-
------------------- ------------------------------------------------------------
-Sistema            Sistema de acoplamiento molecular.
-
-Caso de uso        Acoplamiento de moléculas.
-
-Actores            Usuario, sistema de acoplamiento molecular.
-
-Datos              Una vez cargado la configuración de las moléculas el sistema iniciará la ejecución del algoritmo propuesto para encontrar el mejor espacio conformacional entre las moléculas en un tiempo computacional aceptable, se podrá visualizar el progreso del algoritmo.
-
-Estímulo           Los archivos PDB de las moléculas a acoplar y el evento de botón para iniciar el proceso.
-
-Respuesta          Visualización del progreso del algoritmo y un modelado final del complejo acoplado.
-
-Comentarios        El usuario podrá visualizar el porcentaje del progreso realizado.
------------------- ------------------------------------------------------------
-
-
-## Caso de uso: Visualización
-
-![Visualización de complejo acoplado.](img/usecase_3.png)
-
------------------- ------------------------------------------------------------
-Sistema            Sistema de acoplamiento molecular.
-
-Caso de uso        Visualización de complejo acoplado.
-
-Actores            Usuario, sistema de acoplamiento molecular.
-
-Datos              Una vez terminado el proceso de acoplamiento, el usuario podrá visualizar el complejo acoplado, simulado en PyMOL y tendrá la opción de guardar la configuración de las moléculas acopladas y podrá ver la energía óptima calculada.
-Estímulo           Proceso del algoritmo de acoplamiento.
-Respuesta          Modelado gráfico de el complejo acoplado, haciendo uso de la interfaz de PyMOL.
-Comentarios        Para visualizar el complejo acoplado, se utilizará el sistema de visualización molecular de código abierto PyMOL.
------------------- ------------------------------------------------------------
--->

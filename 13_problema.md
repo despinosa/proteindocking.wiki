@@ -4,12 +4,9 @@ El acoplamiento molecular de estructuras de ligandos con proteínas es un paso c
 Esto se puede atacar utilizando algoritmos de acoplamiento. Los problemas clave que se atacan en dichos algoritmos son obtener la menor cantidad de energía libre posible entre las uniones del ligando con la proteína y realizarlo en un tiempo computacional razonable, es decir, el menor posible. Esto último es relevante porque al experimentar con la conformación de las dos moléculas resulta una infinidad de posibilidades de acoplamientos resultantes.
 Entonces se necesita por un lado una función de valoración que pueda distinguir con alta selectividad y eficiencia entre estructuras acopladas correctamente e incorrectamente, según su energía total. Por otro lado, se requiere un algoritmo de búsqueda que pueda realizar robusta y eficientemente la minimización global de dicha función de valoración. Es importante destacar que para este problema es particularmente importante encontrar la conformación óptima global y no localmente.
 
-
 Se han identificado tres clasificaciones de los complejos proteína-ligando de acuerdo a su acomodación conformacional. Esto viene de mano con la flexibilidad de las moléculas. En el primer caso (A en la figura) la proteína se deforma para dar espacio al ligando; esto es típico en interacciones sirviendo de regulación. En el segundo caso (B) el cambio de conformación se da en el ligando; esto es característico de transformaciones enzimaticas. El tercer caso (C) ocurre una acomodación mutua entre las moléculas; esto ocurre en interacciones para el transporte del ligando. [[@klotz74]]
 
-
-
-El presente trabajo se enfoca a darle solución al acoplamiento en el  caso e que ni la proteína ni el ligando son flexibles. Este caso se da, por ejemplo, cuando se acoplan neurotransmisores o proteínas de transporte vitales.
+El presente trabajo se enfoca a darle solución al acoplamiento en el caso en que ni la proteína ni el ligando son flexibles. Este caso se da, por ejemplo, cuando se acoplan neurotransmisores o proteínas de transporte vitales.
 
 
 ## Critical Assessment of Predicted Interactions

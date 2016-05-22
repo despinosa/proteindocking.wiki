@@ -74,8 +74,9 @@ De los métodos de reemplazo definidos, se optó por el propuesto, $\lambda + q 
 
 
 ## Detalles técnicos
+El sistema hace un uso intensivo de operaciones entrada/salida para comunicarse con la herramienta auxiliar GROMACS. Trabaja en el directorio temporal del sistema operativo, que puede ser modificado facilmente por el usuario. Se recomienda encarecidamente considerar el uso de un disco virtual en memoria RAM, como `tmpfs` en Linux/GNU o su equivalente. En el manual de usuario se detallan instrucciones de cómo configurar esto. Se aseguró que existen alternativas para los sistemas operativos Windows, OS X y Linux/GNU.
 
-El sistema se distribuirá como un archivo .zip, el cual contendrá los archivos de código fuente y los archivos necesarios para el correcto funcionamiento del mismo. Dicho archivo se instalará como un plugin, haciendo uso de la herramienta auxiliar PyMOL. Los archivos necesarios son los siguientes:
+El sistema se distribuirá como un archivo _zip_, el cual contiene los archivos de código fuente y los archivos necesarios para el correcto funcionamiento del mismo. Dicho archivo se instalará como un plugin, haciendo uso de la herramienta auxiliar PyMOL. Los archivos necesarios son los siguientes:
 
 1. Archivo em.mdp: Archivo de configuración que utilizará la herramienta auxiliar GROMACS, necesario para el cálculo de la energía libre.
 2. Carpeta gromos54a7_atb_pd: Carpeta que contiene los archivos necesarios para hacer uso del campo de fuerza gromos54a7 que se necesita para calcular la energía al hacer uso de ligandos que se obtuvieron del sitio: https://atb.uq.edu.au/

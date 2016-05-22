@@ -29,7 +29,7 @@ La estructura primaria de las proteínas consiste en su composición atómica y 
 
 Se ha observado que ocurren subestructuras locales muy regulares en la cadena péptidica central. Los dos tipos principales de esta estructura secundaria son las hélices alfa y las hebras beta (_$\alpha$-helix_ y _$\beta$-strands_) [[@pauling51]]. Están definidas por ciertos patrones entre los puentes de hidrógeno, que generan una importante fuerza intermolecular [[@tramontano06]].
 
-![$\alpha$-helix (izquierda), $\beta$-strand (derecha)](img/primary.png) [[@tramontano06]]
+![$\alpha$-helix (izquierda), $\beta$-strand (derecha) [[@tramontano06]].](img/primary.png)
 
 La estructura terciaria de una proteína se refiere a un plegamiento que muestran ciertos conjuntos de hélices alfa y hebras beta. Este plegamiento se da por interacciones hidrofóbicas, el ocultamiento de residuos no polares ante el agua. La estructura sólo es estable cuando partes del dominio de la proteína están bloqueados en su lugar por interacciones específicas entre estructuras terciarias. [[@tramontano06]]
 
@@ -44,7 +44,7 @@ Todos los aminoácidos componentes de las proteínas son L-alfa-aminoácidos. Es
 
 La unión de varios aminoácidos da lugar a cadenas llamadas péptidos o polipéptidos, que se denominan proteínas cuando la cadena polipeptídica supera una cierta longitud (entre 50 y 100 residuos aminoácidos, dependiendo de los autores) o la masa molecular total supera las 5000 uma y, especialmente, cuando tienen una estructura tridimensional estable definida.
 
-![Estructura básica de un aminoácido.](img/aminoacido.jpg) [[@tramontano06]]
+![Estructura básica de un aminoácido [[@tramontano06]].](img/aminoacido.jpg)
 
 
 
@@ -59,7 +59,7 @@ El incrustado tri-dimensional de las moléculas que se define cuando ponemos val
 
 Un aspecto clave de el modelado molecular es calcular la energía de las conformaciones e interacciones. Hay numerosos métodos para calcular esto, desde mecánica cuántica hasta funciones empíricas de energía. [[@teodoro01]]
 
-![Esferas representan los átomos y las uniones que los conectan. Las flechas los grados de libertad entre las uniones.](img/rotatablebonds.PNG)
+![Esferas representan los átomos y las uniones que los conectan. Las flechas los grados de libertad entre las uniones [[@tramontano06]].](img/rotatablebonds.PNG)
 
 ### Interaciones a nivel atómico
 Aquí se enlistan algunos aspectos importantes de la dinámica de las proteínas. [[@sternberg01]]

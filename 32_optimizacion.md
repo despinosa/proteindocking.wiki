@@ -4,8 +4,9 @@
 2. Modelado de diseño: Actualización del diagrama de clases.
 3. Modelado de diseño: Actualización del diagrama de componentes.
 4. Modelado de diseño: Actualización del diagrama de secuencias.
-5. Actualización de las reglas de negocio.
-6. Pruebas de funcionamiento del algoritmo genético ALPS.
+5. Modelado de diseño: Actualización del diagrama de actividades.
+6. Actualización de las reglas de negocio.
+7. Pruebas de funcionamiento del algoritmo genético ALPS.
 
 ## Modelos de diseño
 ### Diagrama de clases
@@ -148,7 +149,7 @@ Envía la señal de join actual a los hilos.
 ##### Método `setup`
 Establece los valores para el algoritmo genético.
 
-#### Clase `ALPStest`
+#### Clase `ALPSTest`
 Es una clase que implementa ALPS para una función de prueba.
 
 ##### Atributo `lower`
@@ -273,7 +274,7 @@ Devuelve la energía libre del sistema.
 ![Diagrama de clases del sistema.](img/DiagramasUML2/Clases.png)
 
 ### Diagramas de actividades
-#### Diagrama de actividades de la carga de los archivos.
+#### Diagrama de actividades de la carga de los archivos
 
 Descripción:
 
@@ -286,7 +287,7 @@ Descripción:
 
 ![Diagrama de actividades de la carga de archivos.](img/DiagramasUML2/ActivityDiagram1.png)
 
-#### Diagrama de actividades del algoritmo genético.
+#### Diagrama de actividades del algoritmo genético
 
 Descripción:
 
@@ -298,7 +299,7 @@ Descripción:
 
 ![Diagrama de actividades del algoritmo genético.](img/DiagramasUML2/ActivityDiagram2.png)
 
-#### Diagrama de actividades general.
+#### Diagrama de actividades general
 
 Descripción:
 
@@ -314,7 +315,7 @@ Descripción:
 
 ### Diagramas de secuencia
 
-#### Carga de moléculas.
+#### Carga de moléculas
 
 Actores: Usuario, PyMOL
 
@@ -326,7 +327,7 @@ Descripción(Escenario):
 
 ![Diagrama de secuencia para el caso de uso de carga de moléculas.](img/DiagramasUML/SequenceDiagrams/Carga.png)
 
-#### Acoplamiento.
+#### Acoplamiento
 
 Actores: Usuario, Gromacs
 
@@ -362,7 +363,7 @@ Descripción (Escenario):
 
 ![Diagrama de secuencia del caso de uso de acoplamiento.](img/DiagramasUML2/SequenceDiagram1.png)
 
-#### Visualización.
+#### Visualización
 
 Actores: Usuario, PyMOL
 

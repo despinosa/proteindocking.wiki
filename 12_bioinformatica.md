@@ -13,11 +13,11 @@ En bioinformática es común que se requiera ubicar precisamente la posición de
 
 2. Coordenadas internas: En estas la posición del átomo es descrita de manera relativa en cómo está posicionada a los demás átomos. Dichas coordenadas usualmente son escritas como una matriz-Z (_Z-matrix_). La matriz-Z contiene una línea por cada átomo en el sistema.
 
-![Conformación alternada del etano.](img/etano.png)
+![Conformación alternada del etano [[@leach01]].](img/etano.png)
 
 Las coordenadas internas quedarían de la siguiente manera.
 
-![Matriz-Z para la molécula de etano.](img/matriz.png)
+![Matriz-Z para la molécula de etano [[@leach01]].](img/matriz.png)
 
 En la primera línea de la matriz-Z se define el átomo 1, que es un átomo de carbono. El átomo número 2 es también un átomo de carbono, el cual se encuentra a $1.54 \dot{A}$, donde $1 \dot{A} = 10^{-10} m = 100 pm$ (ésta unidad es muy conveniente ya que la mayoría de los enlaces son de orden $1-2 \dot{A}$), del primer átomo (esto se puede ver en las columnas 3 y 4). El tercer átomo es un átomo de hidrógeno que está unido al primer átomo con una distancia de enlace de $1 \dot{A}$. El ángulo formado por los átomos 2-1-3 es de $109.5º$, esta información se puede ver en la quinta y sexta columna. El cuarto átomo es uno de hidrógeno y está a una distancia de $1 \dot{A}$ del segundo átomo, el ángulo que se forma entre los átomos 4-2-1-3 es de $180º$. Todos los átomos en este caso, excepto por los primeros 3 tienen 3 coordenadas internas, las cuales son:
 
@@ -27,7 +27,7 @@ En la primera línea de la matriz-Z se define el átomo 1, que es un átomo de c
 
 En la figura se puede observar cómo se define el ángulo de torsión para 4 moléculas A, B, C y D, que es el que ángulo formado entre los planos A-B-C y B-C-D.
 
-![Estructura y plegamiento de proteínas](img/folding.png)
+![Estructura y plegamiento de proteínas [[@leach01]].](img/folding.png)
 
 #### PDB
 El archivo del Banco de Datos de Proteínas (PDB) es el único repositorio mundial de información acerca de la estructura tridimensional de macromoléculas biológicas, incluyendo proteínas y ácidos nucléicos. Las estructuras en el archivo varían de proteínas diminutas y segmentos de ADN a complejas máquinas moleculares como el ribosoma. Se encuentra disponible sin costo a los usuarios y se actualiza semanalmente. [[@berman00]]

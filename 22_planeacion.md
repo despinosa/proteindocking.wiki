@@ -1,9 +1,10 @@
 # Planeación
-El proyecto de software se lleva a cabo con base en una metodología ágil de desarrollo. El equipo de trabajo comparte la idea de dichas metodologías de valorar el software funcional y de calidad sobre la documentación extensiva, que en casos llega a ser excesiva [[@myass]]. Además, ya que el proyecto aspira a resolver un problema con muchas soluciones ya propuestas, pero ninguna definitiva, su valor será particularmente influido por el desempeño del algoritmo. Estas razones, aunadas al pequeño tamaño del equipo de trabajo, llevaron a la elección de una metodología ágil, a pesar de la relativamente larga duración del proyecto.
+El proyecto de software se lleva a cabo con base en una metodología ágil de desarrollo. El equipo de trabajo comparte la idea de dichas metodologías de valorar el software funcional y de calidad sobre la documentación extensiva, que en casos llega a ser excesiva. Además, ya que el proyecto aspira a resolver un problema con muchas soluciones ya propuestas, pero ninguna definitiva, su valor será particularmente influido por el desempeño del algoritmo. Estas razones, aunadas al pequeño tamaño del equipo de trabajo, llevaron a la elección de una metodología ágil, a pesar de la relativamente larga duración del proyecto.
 
-Se eligió el proceso de software de desarrollo rápido de aplicaciones (RAD por sus siglas en inglés). Este esquema contempla un contínuo seguimiento del diseño del software por parte del cliente, experto en el ámbito del proyecto. En este caso, la pericia en bioinformática de los directores del proyecto es invaluable para el buen fin del mismo. Las reuniones propuestas por el proceso para el diseño en conjunto del software permiten una decisión más informada y correcta del curso a tomar por el equipo de trabajo.
+Se eligió el proceso de software de desarrollo rápido de aplicaciones (RAD por sus siglas en inglés). Este esquema contempla un contínuo seguimiento del diseño del software por parte del cliente, osea un experto en el ámbito del proyecto. En este caso, la pericia en bioinformática de los directores del proyecto es invaluable para el buen fin del mismo. Las reuniones propuestas por el proceso para el diseño en conjunto del software permiten una decisión más informada y correcta del curso a tomar por el equipo de trabajo.
 
 RAD comienza con una fase preliminar de planeación y análisis general del proyecto, llamada iteración 0, en que se identifican los requerimientos del software y se divide el sistema en módulos. Enseguida, se realiza una serie de iteraciones de diseño, implementación y prueba de cada uno de los módulos del sistema. Al final de cada iteración se tiene un módulo completo y funcional del software, junto con su documentación correspondiente. El presente proyecto de software se divide en tres módulos: el de generación de predicciones de acoplamiento (iteración 1), seguido por uno de valoración y optimización de las soluciones generadas (iteración 2) y finalizando con la integración del software con PyMOL y desarrollo de la interfaz de usuario (iteración 3).
+
 
 ## Delimitación de iteraciones
 ### Iteración 0: Estructuración de la solución propuesta
@@ -12,7 +13,7 @@ El proceso RAD contempla en la iteración 0 la planeación y análisis de la tot
 El presente capítulo del reporte técnico del proyecto da fin a esta fase. Las iteraciones subsecuentes tendrán un mayor enfoque en la generación y pruebas de código que en la documentación.
 
 ### Iteración 1: Generación de predicciones de acoplamiento
-El primer módulo del sistema abarca hasta la generación de una primer propuesta de predicción de acoplamiento. Se tienen que validar y analizar los archivos PDB, para obtener una representación interna de las moléculas. Una vez teniendo esta representación, se procede a una etapa de análisis previo al algoritmo de optimización. En la estructura de la proteína se buscan huecos apropiados para que se acoplara el ligando, según su tamaño. Para el ligando, por otro lado, se definen cuáles uniones entre átomos son flexibles y cuáles rígidas. Finalmente se define una codificación para toda esta información, de acuerdo a la representación empleada por el algoritmo de optimización y se proponen las primeras soluciones.
+El primer módulo del sistema abarca hasta la generación de una primer propuesta de predicción de acoplamiento. Se tienen que validar y analizar los archivos PDB e ITP, para obtener una representación interna de las moléculas. Una vez teniendo esta representación, se procede a una etapa de análisis previo al algoritmo de optimización y se define una codificación para toda esta información, de acuerdo a la representación empleada por el algoritmo de optimización y se proponen las primeras soluciones.
 
 Comprende el requisito funcional de _carga_ en su totalidad y una primera etapa del de _acoplamiento_. Al término de esta iteración, se pueden cargar las moléculas a acoplar y obtener una primera predicción del acoplamiento en la representación interna del sistema.
 
@@ -49,29 +50,16 @@ Las actividades a realizar en el marco del proyecto de software se planifican co
 |     - Implementación                                       |     - 16 de Noviembre al 4 de Diciembre                    |
 |     - Pruebas                                              |     - 30 de Noviembre al 4 de Diciembre                    |
 +------------------------------------------------------------+------------------------------------------------------------+
-
-
-
-## Comunicación
-A lo largo de la primera fase del desarrollo del proyecto (Trabajo Terminal I), hay varias citas programadas con la M. en C. Nancy Ocotitla Rojas, profesora asignada al seguimiento de éste.
-
-+----------+-------------------------+----------------------------------------------+
-| Revisión | Fecha                   | Entregables                                  |
-+==========+=========================+==============================================+
-|    1     | 12 de octubre de 2015   | + Avance de reporte de investigación         |
-+----------+-------------------------+----------------------------------------------+
-|          |                         | + Reporte de investigación                   |
-|    2     | 23 de octubre de 2015   | + Revisión de planeación                     |
-|          |                         | + Análisis del proyecto                      |
-+----------+-------------------------+----------------------------------------------+
-|    3     | 6 de noviembre de 2015  | + Avance de diseño de la iteración 1         |
-+----------+-------------------------+----------------------------------------------+
-|    4     | 20 de noviembre de 2015 | + Diseño de la iteración 1                   |
-+----------+-------------------------+----------------------------------------------+
-|    5     | 4 de diciembre de 2015  | + Avance de implementación de la iteración 1 |
-+----------+-------------------------+----------------------------------------------+
-
-En diciembre de 2015 se defiende una entrega parcial del proyecto, de acuerdo a lo previsto en el cronograma y a reserva de cambios. La entrega final del proyecto se presenta en mayo de 2016.
+|  + Iteración 2:  Valoración y optimización de soluciones   |  + 15 de enero al 15 de marzo del 2016                     |
+|     - Diseño                                               |     - 15 de enero al 25 de enero                           |
+|     - Implementación                                       |     - 25 de enero al 10 de marzo                           |
+|     - Pruebas                                              |     - 10 de marzo al 15 de marzo                           |
++------------------------------------------------------------+------------------------------------------------------------+
+|  + Iteración 3: Integración con PyMOL e interfaz de usuario|  + 16 de marzo al 15 de mayo del 2016                      |
+|     - Diseño                                               |     - 16 de marzo al 23 de marzo                           |
+|     - Implementación                                       |     - 23 de marzo al 8 de mayo                             |
+|     - Pruebas                                              |     - 8 de mayo al 15 de mayo                              |
++------------------------------------------------------------+------------------------------------------------------------+
 
 
 ## Documentación

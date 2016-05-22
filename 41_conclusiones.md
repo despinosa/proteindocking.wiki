@@ -1,1 +1,3 @@
 # Conclusiones
+El presente trabajo muestra el resultado de combinar las ramas de biología y química con la ingeniería en sistemas computacionales.
+Al hacer una abstracción de un problema muy estudiado en la biología como lo es el acoplamiento molecular podemos modelar una solución haciendo uso de sistemas informáticos. Incorporando varias ramas como lo es el cómputo evolutivo, sistemas operativos, cómputo paralelo, gráficos por computadora y bioinformática le hemos dado una solución a dicho problema. Esto lo basamos en el resultado de probar con casos de estudio, a los cuales nuestro sistema dió con el resultado esperado.

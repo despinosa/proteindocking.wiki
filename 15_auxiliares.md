@@ -1,12 +1,15 @@
 # Herramientas auxiliares
-Existen importantes proyectos con años de presencia en el campo de la bioinformática que resultan útiles para el desarrollo de este trabajo. Con base en la investigación documental previa, se seleccionaron siguientes sistemas para integrarse en el proyecto como módulos externos. Cada uno de ellos fue probado a fin de asegurar el correcto funcionamiento y comprensión de los mismos. 
+Existen importantes proyectos con años de presencia en el campo de la bioinformática que resultan útiles para el desarrollo de este trabajo. Con base en la investigación documental previa, se seleccionaron siguientes sistemas para integrarse en el proyecto como módulos externos o etapas previas de preprocesamiento. Cada uno de ellos fue probado a fin de asegurar el correcto funcionamiento y comprensión de los mismos. 
 
 ## PyMOL
-PyMOL es un visor molecular de código abierto y auspiciado por usuarios creado por Warren Lyford Delano y comercializado por Delano Scientific LLC, una compañía dedicada a la creación de herramientas accesibles universalmente para las comunidades científicas y educacionales. PyMOL es apropiado para producir imágenes 3D de alta calidad de moléculas pequeñas y de macromoléculas biológicas, como las proteínas.
+PyMOL es un visor molecular de código abierto y auspiciado por usuarios, creado por Warren Lyford Delano y comercializado por Delano Scientific LLC, una compañía dedicada a la creación de herramientas accesibles universalmente para las comunidades científicas y educacionales. PyMOL es apropiado para producir imágenes 3D de alta calidad de moléculas pequeñas y de macromoléculas biológicas, como las proteínas.
 
-PyMOL es una de las pocas herramientas de visualización de fuente abierta disponibles para biología estructural. La parte Py de su nombre alude al hecho de que extiende a, y es extensible mediante el lenguaje de programación Python, debido a lo cual puede ser extendido para realizar análisis complejos de estructuras moleculares utilizando bibliotecas disponibles para Python como NumPy o pylab. PyMOL es un software ampliamente usado y difundido en el ámbito científico y es facilmente escalable.
+PyMOL cuenta con una licencia libre y gratuita para estudiantes y maestros.
+
+PyMOL es una de las pocas herramientas de visualización de fuente abierta disponibles para biología estructural. La parte Py de su nombre alude al hecho de que extiende a, y es extensible mediante el lenguaje de programación Python, debido a lo cual puede ser extendido para realizar análisis complejos de estructuras moleculares utilizando bibliotecas disponibles para Python como NumPy o pylab. PyMOL es un software ampliamente usado y difundido en el ámbito científico y es facilmente escalable. [[@pymol16]]
 
 Se usará como _front end_ del sistema de predicción de acoplamiento debido a su accesibilidad, tanto para el usuario final, como para el equipo de desarrollo, al ser software libre.
+
 
 ### Pruebas
 La utilidad de PyMOL es muy amplia. Su principal aplicación es la visualización de una biomolécula en 3D.
@@ -34,7 +37,7 @@ GROMACS simula dinámica molecular y ecuaciones Newtonianas para sistemas de cie
 
 GROMACS tiene un rendimiento extremadamente alto comparado con otros programas gracias a las muchas optimizaciones que se han agregado al código, incluyendo la aceleración por hardware mediante OpenCL. [[@szilard15]]
 
-Este sistema se empleará para las simulaciones de dinámica molecular que se requieran en el desarrollo del proyecto. Para empezar, se realizará un análisis de modos normales para el ligando; esto determinara la flexibilidad del mismo a considerar en la propuesta de solución. También será útil, una vez obtenida una propuesta de solución, para conocer la energía libre del complejo acoplado.
+Este sistema se empleará para las simulaciones de dinámica molecular que se requieran en el desarrollo del proyecto. Será útil, una vez obtenida una propuesta de solución, para conocer la energía libre del complejo acoplado.
 
 ### Flujo de trabajo
 Como se ha mencionado previamente, el formato estándar para estructuras moleculares en tres dimensiones es PDB. GROMACS maneja diversos tipos de información en formatos tanto propios como comunes. El primer paso entonces en el flujo de trabajo es extraer la topología de la molécula de un archivo PDB mediante la herramienta `pdb2gmx`.
@@ -49,10 +52,10 @@ LISE es un servidor web y aplicación de escritorio con un nuevo método para la
 
 La eficacia de LISE fue comparada como parte de su presentación con varios otros métodos de predicción de sitios de acoplamiento. Sus resultados se encontraron siempre arriba en la puntuación asignada, particularmente en la predicción del mejor sitio. [[@xie12]]
 
-Este software se ejecutará como una etapa previa al acoplamiento para determinar los puntos más probables de unión en la macromolécula.
+Este software se ejecutará como una etapa previa al acoplamiento para determinar los puntos más probables de unión en la macromolécula y obtener el archivo PDB que los describa.
 
 ## ATB
-Automated Topolody Builder(ATB) es un software que facilita la construcción de archivos que describen la topología de una biomolécula. Las aplicaciones pueden ser el estudio de ligandos, el cálculo de energía libre en complejos. Genera topología que son compatibles con Gromacs, razón por la cuál se eligió.
+Automated Topolody Builder(ATB) es un software que facilita la construcción de archivos que describen la topología de una biomolécula. Las aplicaciones pueden ser el estudio de ligandos y el cálculo de energía libre en complejos. Genera un archivo de topología ITP que es compatible con Gromacs, razón por la cuál se eligió.
 
 Requiere como entrada un archivo PDB que incluya todos los hidrógenos. [[@atb16]]
 
@@ -60,15 +63,14 @@ Requiere como entrada un archivo PDB que incluya todos los hidrógenos. [[@atb16
 ## Biopython
 Biopython es un conjunto de herramientas para bioinformática escritas en python por un grupo internacional de desarrolladores.
 
-Es un esfuerzo de colaboración para desarrollar librerías para el lunguaje python que se enfoca en las necesidades actuales y futuras de la bioinformática. Contiene clases que representan secuencias biológicas y secuencias de anotaciones. Es capaz de leer y escribir varios formatos. 
-[[@cock09]]
+Es un esfuerzo de colaboración para desarrollar librerías para el lunguaje python que se enfoca en las necesidades actuales y futuras de la bioinformática. Contiene clases que representan secuencias biológicas y secuencias de anotaciones. Es capaz de leer y escribir varios formatos. [[@cock09]]
 
 ### Pruebas
-En su versión de aplicación web, LISE recibe la molécula a analizar ya sea como un archivo de estructura en formato `.pdb` o mediante una búsqueda del identificador en el PDB. Los resultados los devuelve en dos versiones: en tres cavidades como conjuntos de puntos y como una serie de 10 puntos representativos de las cavidades. Tras realizar el análisis, se muestran ambas representaciones en 3D en un applet JMol. Se ofrece también la opción de descargar el archivo `.pdb` con los resultados añadidos como pseudoátomos.
+En su versión de aplicación web, LISE recibe la molécula a analizar ya sea como un archivo de estructura en formato PDB o mediante una búsqueda usando el identificador de la molécula. Los resultados los devuelve en dos versiones: en tres cavidades como conjuntos de puntos y como una serie de 10 puntos representativos de las cavidades. Tras realizar el análisis, se muestran ambas representaciones en 3D en un applet JMol. Se ofrece también la opción de descargar el archivo PDB con los resultados añadidos como pseudoátomos.
 
 ![Visualización de las cavidades predecidas. A la izquierda se muestra el resultado como tres clústeres. A la derecha se limita a 10 puntos representativos. El coloreado de los resutados está en función de una valoración de cada posible cavidad.](img/lise.png)
 
-Para verificar el funcionamiento y la utilidad de la herramienta, se probó con la molécula de la ubiquitina, identificador '1UBQ' en el PDB. Debido a que la intención es automatizar la prueba de sitios de unión, se considera más útil la representación como 10 puntos representativos, ya que evita la necesidad de un algoritmo de agrupación para delimitar cada cavidad o la exhaustiva tarea de probar cada punto de los clústeres como sitio posible de unión. Para el caso de esta proteína, la sección de anotaciones aportada por la herramienta queda como sigue.
+Para verificar el funcionamiento y la utilidad de la herramienta, se probó con la molécula de la ubiquitina, identificador '1UBQ'. Debido a que la intención es automatizar la prueba de sitios de unión, se considera más útil la representación como 10 puntos representativos, ya que evita la necesidad de un algoritmo de agrupación para delimitar cada cavidad o la exhaustiva tarea de probar cada punto de los clústeres como sitio posible de unión. Para el caso de esta proteína, la sección de anotaciones aportada por la herramienta queda como sigue.
 
 ~~~
 HETATM    0  R   ClA     0      34.000  26.000  26.000 100.00 14.64

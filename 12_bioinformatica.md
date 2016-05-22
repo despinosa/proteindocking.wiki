@@ -35,7 +35,7 @@ El archivo del Banco de Datos de Proteínas (PDB) es el único repositorio mundi
 Almacena la información de la estructura molecular en archivos independientes de texto plano, con extensión `.pdb`. En ellos se describen las posiciones de cada átomo de forma similar a como se analizó anteriormente, además de anotaciones respecto al residuo del que forma parte y la estructura secundaria que presenta.
 
 #### ITP
-Include Topology file es un archivo de descripción de topología usado por Gromacs. Este archivo incluye una completa descripción de las interacciones internas de la proteína. [[@itp15]]
+Include Topology file es un archivo de descripción de topología usado por GROMACS. Este archivo incluye una completa descripción de las interacciones internas de la proteína. [[@itp15]]
 
 
 ### Secuencias de aminoácidos

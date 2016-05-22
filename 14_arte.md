@@ -51,7 +51,15 @@ Para este método de selección el tiempo de _takeover_ para un torneo de tamañ
 ##### Selección de ruleta
 En esta selección los mejores individuos tienen mayor probabilidad de ser elegidos, pero al mismo tiempo no descarta a los peores individuos ser elegidos, por lo que permite que haya diversidad. El mayor problema de este método es que si hay un grupo de individuos o uno solo con una aptitud mucho mayor que la del resto, se provoca un sesgo en la probabilidad de la selección, que se traduce en una pérdida de diversidad, que a su vez puede llevar a una convergencia prematura.
 
-El tiempo de _takeover_ en este caso varía según la forma de la función objetivo, pero es del orden $O(n\ln n)$. La complejidad en tiempo de la implementación con búsqueda binaria es $O(n \log n)$. [[@goldberg91]]
+El funcionamiento de este método consiste en que, dado un conjunto de individuos diferentes y el valor de la función objetivo para cada uno, la probabilidad de cada uno de ser escogido sea:
+
+$$P(\textrm{ind}_i) = \frac{\textrm{obj}(\textrm{ind}_i)}{\sum_{j=1}^{n_\textrm{ind}} \textrm{obj}(\textrm{ind}_j}$$
+
+Esto se puede conseguir de diferentes formas. Para el caso en que la función objetivo es fácilmente integrable, basta sustituir la sumatoria por una integral y proveer así de una aproximación contínua.
+
+En caso contrario, se deben evaluar todos los individuos y, en la implementación típica, construir un arreglo de la sumatoria de los valores resultantes ordenados de forma ascendente. Entonces, dado un valor aleatorio dentro de los límites de la suma, para elegir un individuo se requiere buscar la posición en el arreglo en que se insertaría conservando el orden. El individuo en esa posición sería el elegido.
+
+El tiempo de _takeover_ para este caso también varía según la forma de la función objetivo, pero es de orden $O(n \ln n)$. La complejidad en tiempo de la implementación discreta con búsqueda binaria es $O(n \log n)$. [[@goldberg91]]
 
 #### Reproducción o Cruza
 Una vez seleccionados los padres se procede a hacer la cruza de estos, esto consiste en el intercambio de material genético entre 2 cromosomas, esperando que el descendiente mejore la aptitud de sus padres. [[@arranz07]]
@@ -93,8 +101,8 @@ Selecciona los mejores $\mu$ individuos de la unión de la población original c
 ##### $\lambda, \mu$
 Selecciona los mejores $\mu$ individuos de la población recién creada en tiempo $O(\lambda \log \lambda)$. Con esta estrategia es posible perder al mejor individuo si es que sólo existía en la población original, con la ventaja de asegurar un cambio en la población.
 
-##### $\lambda + p \mu$
-Selecciona una fracción $p \mu$ (con $0 < p < 1$) de los mejores individuos de la población original y el resto $(1-p) \mu$ de los mejores individuos de la población recién creada en tiempo $O(\lambda \log \lambda + \mu \log \mu)$. Esta estrategia propuesta conjunta las ventajas de las anteriores.
+##### $\lambda + q \mu$
+Selecciona una fracción $q \mu$ (con $0 < q < 1$) de los mejores individuos de la población original y el resto $(1-q) \mu$ de los mejores individuos de la población recién creada en tiempo $O(\lambda \log \lambda + \mu \log \mu)$. Esta estrategia propuesta conjunta las ventajas de las anteriores.
 
 ### Algoritmos genéticos Lamarckianos
 Se llama así en honor a Jean-Baptiste de Lamarck y define que las características fenotípicas que se adquieren en la vida de un individuo pueden ser hereditarias. En términos de la implementación esto se traduce en introducir un método adicional de búsqueda local. En la vida de un individuo en la población puede haber movimientos que pueden ser transmitidos a sus descendientes; esta búsqueda local altera la codificación fenotípica del individuo.
@@ -118,7 +126,7 @@ En la figura \ref{alps_plot} se aprecia una gráfica del rendimiento del algorit
 
 ## Trabajo previo
 ### AutoDock
-El sistema AutoDock es uno de los más usados en el campo de acoplamiento molecular, ya que predice como las moléculas pequeñas se unen a otra molécula que tenga estructura tridimensional conocida [[@morris98]]. Este sistema utiliza tres diferentes algoritmos de búsqueda: simulated annealing (SA), algoritmo genético (GA) y algoritmo genético Lamarckiano (LGA). La desventaja con estos algoritmos es que están sujetos al problema de optimización local y debido a la naturaleza estocástica  de los algoritmos, para obtener resultados razonables en el sistema hay que correrlo múltiples veces, esto aumenta significativamente el tiempo computacional necesario 
+El sistema AutoDock es uno de los más usados en el campo de acoplamiento molecular, ya que predice como las moléculas pequeñas se unen a otra molécula que tenga estructura tridimensional conocida [[@morris98]]. Este sistema utiliza tres diferentes algoritmos de búsqueda: simulated annealing (SA), algoritmo genético (GA) y algoritmo genético Lamarckiano (LGA). La desventaja con estos algoritmos es que están sujetos al problema de optimización local y debido a la naturaleza estocástica  de los algoritmos, para obtener resultados razonables en el sistema hay que correrlo múltiples veces. Esto aumenta significativamente el tiempo computacional necesario 
 para el acoplamiento.
 
 <!-- Es por ello que se han propuesto algoritmos evolutivos sostenibles, que tienen una mayor capacidad de atacar el problema de convergencia prematura del que sufren los algoritmos evolutivos tradicionales. De esta manera se propone en AutoDockX un nuevo tipo de algoritmo genético, el algoritmo de Age-Layered Population Structure (ALPS) ya que con este algoritmo se puede medir el tiempo que ha estado el material genético evolucionando en alguna generación, de esta manera evitamos que el algoritmo se quede atorado una solución óptima local y pueda llegar o acercarse más a una solución óptima global [[@hornby09]], así como mejorar significativamente el tiempo computacional que toma en resolver el problema. -->

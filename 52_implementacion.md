@@ -2,30 +2,75 @@
 Se ha descrito el proceso de investigación y de desarrollo software seguido para construir el sistema de predicción presentado en este trabajo. Sin embargo, algunos aspectos de implementación, considerados importantes por el equipo, quedan por detallar. A continuación se explica la toma de decisiones con mayor impacto en el producto final, así como algunas otras consideraciones para el óptimo desempeño del sistema.
 
 ## Problema de acoplamiento (módulo `docking`)
-### Codificación del cromosoma
-El problema de acoplamiento molecular se codifica en un arreglo de longitud 6.
+El módulo `docking` contiene la representación interna de un problema de acoplamiento, así como sus soluciones posibles y una interfaz a la herramienta auxiliar GROMACS.
 
-Se construye una _ruleta_ de selección para determinar la cavidad a probar en una solución propuesta. También se definenlos límites superior e inferior de cada posición del arreglo.
+Como se ha visto anteriormente, el problema de acoplamiento molecular suele verse como un problema de optimización exploratoria en un espacio de 5 dimensiones reales. Tres de ellas corresponden a una traslación de una molécula respecto a la otra, mientras que las otras dos a la rotación relativa que presentan respecto a un punto de referencia.
+
+Para el sistema del presente trabajo se tiene como descripción del problema las estructuras atómicas de las moléculas a acoplar y una serie de cavidades de la proteína. Toda esta información se emplea en la representación del problema y su solución.
+
+Las cavidades provistas por la herramienta auxiliar LISE contienen, además de las coordenadas de cada una, una distancia al átomo más cercano de la proteína y una puntuación de la cavidad. A partir de las puntuaciones de las cavidades se construye una ruleta de selección para determinar la cavidad a probar en una solución propuesta. La distancia al átomo más cercano se ocupa como distancia máxima al centro de la cavidad a la que se explorará por soluciones.
+
+### Codificación del arreglo
+El problema se codifica en un arreglo de 6 dimensiones reales, representadas como `float`, con precisión sencilla. El estándar de precisión sencilla es de 4 bytes, lo que daría un total de $(2^{32})^6 \approx 6.277 \cdot 10^{57}$ combinaciones posibles. Como se vio anteriormente, el algoritmo se probó con una versión de la función de Rastregin con exactamente la misma codificación con buenos resultados. Más importante, esta precisión permite explorar una amplia gama de posibles soluciones, a la vez que manitene el uso de memoria en apenas 24 bytes por individuo.
+
+A pesar de tener una posición más que la codificación más intuitiva, esto permite una búsqueda más limitada a las posiciones más probables de tener una mejor solución. A continuación se detalla lo que representa cada una de las posiciones.
 
 `arr[0]`
-  ~ Valor del tiro de la _ruleta_ de cavidades.
+  ~ Valor del tiro de la ruleta de cavidades. Los límites son de $(0, s)$, donde $s = \sum_{i=1}^{n_\textrm{cavs}}\textrm{obj}_\textrm{LISE}(cav_i))$. Se ocupa para seleccionar una cavidad de la ruleta previamente creada.
 
 `arr[1:2]`
-  ~ Ángulos de rotación del ligando.
+  ~ Ángulos $\alpha$, $\beta$ de rotación del ligando. Los límites para ambos son de $(0, 2\pi)$.
 
 `arr[3:5]`
-  ~ Desfase del ligando en coordenadas esféricas respecto del centro de la cavidad.
+  ~ Desfase del ligando en coordenadas esféricas ($r, \Theta y \Phi$, respectivamente) respecto del centro de la cavidad. Los límites son de $(0, 1)$ para $r$ y de $(0, 2\pi)$ para $\Theta$ y $\Phi$.
+
 
 ### Función objetivo
+La función a ser minimizada en este problema es la energía potencial en el estado propuesto, como se ha mencionado, ya que el estado en que se da el acoplamiento en la naturaleza suele tener una energía mínima. En el presente trabajo esta energía se calcula mediante la herramienta auxiliar GROMACS, como se describe en el desarrollo de la segunda iteración.
+
+Además se propone añadir un término a la función como sigue.
+
+$$\textrm{obj}(\textrm{par}) = E_\textrm{pot}(\textrm{par}) + \frac{\exp(\pi \cdot \textrm{desp}(\textrm{par}))}{\textrm{obj}_\textrm{LISE}(\textrm{par})}$$
+
+Donde:
+
+obj
+  ~ Función objetivo.
+
+par
+  ~ Propuesta de par acoplado a evaluar.
+
+$E_\textrm{pot}$
+  ~ Energía potencial calculada por GROMACS.
+
+desp
+  ~ Desplazamiento respecto al centro de la cavidad elegida.
+
+$\textrm{obj}_\textrm{LISE}$
+  ~ Función objetivo de LISE para la cavidad elegida.
+
+Se toma una exponencial del desplazamiento entre las moléculas para castigar propuestas muy alejadas y eliminar soluciones poco pertinentes rápidamente. Se pondera con el inverso de la función objetivo de LISE debido a que ésta es de un orden de magnitud similar ($\sim exp(15)$) y se desea darles una ligera ventaja a las cavidades preferidas por LISE.
 
 
 
 ## Algoritmo genético con ALPS (módulo `alps`)
+El algoritmo genético se implementó en un módulo totalmente independiente `alps`. En él está toda la lógica del algoritmo, pero sin función objetivo a evaluar. Esta parte del proyecto es multihilos; como se observó anteriormente, cada capa de población ejecuta el algoritmo genético en un hilo sincronizado con los demás.
+
+
 ### Selección
+El método de selección implementado es el de torneo. Se eligió este métdodo por ser el de menor costo computacional y por la facilidad de ajustar la presión con sólo variar el tamaño del torneo.
+
+Se optó por una presión variable, para obtener mayor variedad en las primeras iteraciones y una selección más elitista conforme se acerca al límite de edad en la capa. Esto se consigue proponiendo un tiempo de _takeover_ deseado en cada generación de acuerdo a:
+
+$$t_\textit{takeover} = \textrm{gen} \mod \textrm{edad}_\textrm{max} + 1$$
+
+Y, a partir de esto, se obtiene el tamaño del torneo necesario como:
+
+$$\textrm{n}_\textrm{torneo} = exp(\frac{\ln \textrm{n}_\textrm{pob} + \ln(\ln \textrm{n}_\textrm{pob})}{t_\textit{takeover}})$$
 
 
 ### Reemplazo
-
+De los métodos de reemplazo definidos, se optó por el propuesto, $\lambda + q \mu$. Se ocupa el parámetro del algoritmo genético con ALPS `mating_rate`, que define la taza de cruza en la generación de una población nueva. Se toma que $q = 1 - \textrm{taza}_\textrm{cruza}$.
 
 
 ## Detalles técnicos

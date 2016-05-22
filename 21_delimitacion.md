@@ -33,7 +33,7 @@ Eficiencia
   ~ El algoritmo deberá correr en un tiempo computacional aceptable. Debido a la naturaleza NP del problema, una solución trivial sería $O(n!)$. Se sabe, por otro lado, que los algoritmos genéticos tienen un tiempo computacional polinomial. El proceso de acoplamiento, iniciando desde el análisis de los archivos PDB de estructura  molecular y hasta la devolución de la mejor predicción, cumplirá la restricción de tiempo $O(n^a)$.
 
 Robustez
-  ~ El algoritmo, a pesar de incluir un estocástico, deberá arrojar resultados similares para un mismo caso de prueba.
+  ~ El algoritmo, a pesar de incluir un factor estocástico, deberá arrojar resultados similares para un mismo caso de prueba.
 
 Integración con PyMOL
   ~ La interacción con el usuario se hará, dentro de lo que permitan las restricciones técnicas, en la aplicación PyMOL.

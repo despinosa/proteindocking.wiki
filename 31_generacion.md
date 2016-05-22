@@ -43,7 +43,7 @@ _`DockingAlgorithm`_
 `Chromosome`
   ~ Cromosoma del algoritmo genético. Es una especialización de `numpy.array`, añadiendo una puntuación de la solución `score`, así como el método de obtenerla en `scoring`. Puede mutar con `mutate` durante la ejecución del algoritmo genético y su edad `age` requerida para el algoritmo ALPS.
 
-![Diagrama de clases del sistema.](img/DiagramasUML/ClassDiagram/clases.png) \ 
+![Diagrama de clases del sistema.](img/DiagramasUML/ClassDiagram/clases.png)
 
 
 ### Diagramas de actividades
@@ -59,7 +59,7 @@ Descripción:
 7. Una vez terminado el proceso la interfaz gráfica mostrará los resultados utilizando el visor molecular de PyMOL.
 8. La interfaz le dará la opción al usuario de guardar o no la configuración del complejo acoplado.
 
-![Diagrama de actividades general del sistema.](img/DiagramasUML/ActivityDiagram/ActivityDiagram_general.png) \ 
+![Diagrama de actividades general del sistema.](img/DiagramasUML/ActivityDiagram/ActivityDiagram_general.png)
 
 #### Carga de moléculas
 
@@ -69,10 +69,10 @@ Descripción:
 2. El complejo crea la instancia de una proteína, valida el archivo PDB cargado y si es válido guarda la información necesaria de la proteína en su instancia.
 3. Si el archivo no es válido manda un mensaje al usuario.
 4. Si el archivo es válido se termina el flujo.
-![Diagrama de actividades para el caso de uso de carga de moléculas.](img/DiagramasUML/ActivityDiagram/ActivityDiagram_1.png) \ 
+
+![Diagrama de actividades para el caso de uso de carga de moléculas.](img/DiagramasUML/ActivityDiagram/ActivityDiagram_1.png)
 
 #### Acoplamiento
-
 Descripción:
 
 1. La interfaz gráfica de usuario manda la señal al algoritmo ALPS.
@@ -83,10 +83,10 @@ Descripción:
 6. Asíncronamente se manda la señal a la interfaz gráfica de usuario el progreso del algoritmo.
 7. La interfaz gráfica muestra el progreso al usuario.
 8. Una vez terminado el proceso de acoplamiento se manda un mensaje a la interfaz gráfica de que se ha terminado la ejecución del algoritmo.
-![Diagrama de actividades para el caso de uso de acoplamiento.](img/DiagramasUML/ActivityDiagram/ActivityDiagram_2.png) \ 
+
+![Diagrama de actividades para el caso de uso de acoplamiento.](img/DiagramasUML/ActivityDiagram/ActivityDiagram_2.png)
 
 #### Visualización
-
 Descripción:
 
 1. El usuario visualiza el complejo acoplado.
@@ -94,7 +94,8 @@ Descripción:
 3. En caso de que decida guardar el complejo, la interfaz gráfica mandará un mensaje donde se podrá escoger la ruta donde se guardará el archivo PDB.
 4. Se guardará el archivo PDB.
 5. En caso de que no decida guardarlo se termina el flujo.
-![Diagrama de actividades para el caso de uso de visualización.](img/DiagramasUML/ActivityDiagram/ActivityDiagram_3.png) \ 
+
+![Diagrama de actividades para el caso de uso de visualización.](img/DiagramasUML/ActivityDiagram/ActivityDiagram_3.png)
 
 ### Diagramas de secuencias
 #### Carga de moléculas
@@ -110,7 +111,7 @@ Descripción(Escenario):
 5. Al instanciar una proteína o ligando, el constructor validará la estructura del archivo PDB y guardará los datos necesarios utilizando la clase PDBParser.
 6. PyMOL mandará un mensaje al usuario una vez validados los archivos.
 
-![Diagrama de secuencia para el caso de uso de carga de moléculas.](img/DiagramasUML/SequenceDiagrams/Carga.png) \ 
+![Diagrama de secuencia para el caso de uso de carga de moléculas.](img/DiagramasUML/SequenceDiagrams/Carga.png)
 
 #### Acoplamiento
 
@@ -127,7 +128,7 @@ Descripción(Escenario):
 7. PyMOL muestra el progreso del algoritmo al usuario.
 8. Cuando haya terminado de ejecutarse el algoritmo, PyMOL manda un mensaje al usuario de dicho evento.
 
-![Diagrama de secuencia para el caso de uso de acoplamiento.](img/DiagramasUML/SequenceDiagrams/Acoplamiento.png) \ 
+![Diagrama de secuencia para el caso de uso de acoplamiento.](img/DiagramasUML/SequenceDiagrams/Acoplamiento.png)
 
 #### Visualización
 
@@ -142,7 +143,7 @@ Descripción(Escenario):
 5. PyMOL muestra un mensaje al usuario preguntando si quiere guardar el archivo PDB del complejo acoplado en su computadora.
 6. En caso de que el usuario quiera guardar el archivo, PyMOL guarda el archivo PDB en una ruta previamente especificada del sistema.
 
-![Diagrama de secuencia para el caso de uso de visualización.](img/DiagramasUML/SequenceDiagrams/Visualizacion.png) \ 
+![Diagrama de secuencia para el caso de uso de visualización.](img/DiagramasUML/SequenceDiagrams/Visualizacion.png)
 
 
 ### Diagrama de componentes
@@ -175,6 +176,6 @@ Descripción(Escenario):
 5. Nombre del componente: ALPS
   * Descripción: En este componente se crearán todos los atributos y métodos necesarios para ejecutar el algoritmo de acoplamiento molecular.
   * Puertos:
-    + numpy: Utilizaremos un paquete de Python comúnmente usado en cómputo científico llamado numpy. El cual ofrece un gran número de funciones matemáticas y mayor soporte para arreglos multi-dimensionales.
+    + numpy: Se empleará un paquete de Python comúnmente usado en cómputo científico llamado numpy. El cual ofrece un gran número de funciones matemáticas y mayor soporte para arreglos multi-dimensionales.
 
-![Diagrama de componentes del sistema.](img/DiagramasUML/ComponentDiagram/ComponentDiagram_v1.png) \ 
+![Diagrama de componentes del sistema.](img/DiagramasUML/ComponentDiagram/ComponentDiagram_v1.png)

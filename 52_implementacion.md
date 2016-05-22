@@ -13,10 +13,10 @@ Las cavidades provistas por la herramienta auxiliar LISE contienen, además de l
 ### Codificación del arreglo
 El problema se codifica en un arreglo de 6 dimensiones reales, representadas como `float`, con precisión sencilla. El estándar de precisión sencilla es de 4 bytes, lo que daría un total de $(2^{32})^6 \approx 6.277 \cdot 10^{57}$ combinaciones posibles. Como se vio anteriormente, el algoritmo se probó con una versión de la función de Rastregin con exactamente la misma codificación con buenos resultados. Más importante, esta precisión permite explorar una amplia gama de posibles soluciones, a la vez que manitene el uso de memoria en apenas 24 bytes por individuo.
 
-A pesar de tener una posición más que la codificación más intuitiva, esto permite una búsqueda más limitada a las posiciones más probables de tener una mejor solución. A continuación se detalla lo que representa cada una de las posiciones.
+A pesar de tener una posición más que la codificación más intuitiva, esto permite una búsqueda más limitada a las posiciones más probables de tener una mejor solución. Debido a que esta posición se mapea a un conjunto pequeño de cavidades candidatas, en realidad las soluciones posibles se reducen a $n_{cavs} \cdot (2^{32})^5 \approx 1.461 \cdot 10^{48} n_\mathrm{cavs}$. A continuación se detalla lo que representa cada una de las posiciones.
 
 `arr[0]`
-  ~ Valor del tiro de la ruleta de cavidades. Los límites son de $(0, s)$, donde $s = \sum_{i=1}^{n_\textrm{cavs}}\textrm{obj}_\textrm{LISE}(cav_i))$. Se ocupa para seleccionar una cavidad de la ruleta previamente creada.
+  ~ Valor del tiro de la ruleta de cavidades. Los límites son de $(0, s)$, donde $s = \sum_{i=1}^{n_\mathrm{cavs}}\mathrm{obj}_\mathrm{LISE}(cav_i))$. Se ocupa para seleccionar una cavidad de la ruleta previamente creada.
 
 `arr[1:2]`
   ~ Ángulos $\alpha$, $\beta$ de rotación del ligando. Los límites para ambos son de $(0, 2\pi)$.
@@ -30,23 +30,23 @@ La función a ser minimizada en este problema es la energía potencial en el est
 
 Además se propone añadir un término a la función como sigue.
 
-$$\textrm{obj}(\textrm{par}) = E_\textrm{pot}(\textrm{par}) + \frac{\exp(\pi \cdot \textrm{desp}(\textrm{par}))}{\textrm{obj}_\textrm{LISE}(\textrm{par})}$$
+$$\mathrm{obj}(\mathrm{par}) = E_\mathrm{pot}(\mathrm{par}) + \frac{\exp(\pi \cdot \mathrm{desp}(\mathrm{par}))}{\mathrm{obj}_\mathrm{LISE}(\mathrm{par})}$$
 
 Donde:
 
-obj
+$\mathrm{obj}$
   ~ Función objetivo.
 
-par
+$\mathrm{par}$
   ~ Propuesta de par acoplado a evaluar.
 
-$E_\textrm{pot}$
+$E_\mathrm{pot}$
   ~ Energía potencial calculada por GROMACS.
 
-desp
+$\mathrm{desp}$
   ~ Desplazamiento respecto al centro de la cavidad elegida.
 
-$\textrm{obj}_\textrm{LISE}$
+$\mathrm{obj}_\mathrm{LISE}$
   ~ Función objetivo de LISE para la cavidad elegida.
 
 Se toma una exponencial del desplazamiento entre las moléculas para castigar propuestas muy alejadas y eliminar soluciones poco pertinentes rápidamente. Se pondera con el inverso de la función objetivo de LISE debido a que ésta es de un orden de magnitud similar ($\sim exp(15)$) y se desea darles una ligera ventaja a las cavidades preferidas por LISE.
@@ -56,21 +56,22 @@ Se toma una exponencial del desplazamiento entre las moléculas para castigar pr
 ## Algoritmo genético con ALPS (módulo `alps`)
 El algoritmo genético se implementó en un módulo totalmente independiente `alps`. En él está toda la lógica del algoritmo, pero sin función objetivo a evaluar. Esta parte del proyecto es multihilos; como se observó anteriormente, cada capa de población ejecuta el algoritmo genético en un hilo sincronizado con los demás.
 
+Con 
 
 ### Selección
 El método de selección implementado es el de torneo. Se eligió este métdodo por ser el de menor costo computacional y por la facilidad de ajustar la presión con sólo variar el tamaño del torneo.
 
 Se optó por una presión variable, para obtener mayor variedad en las primeras iteraciones y una selección más elitista conforme se acerca al límite de edad en la capa. Esto se consigue proponiendo un tiempo de _takeover_ deseado en cada generación de acuerdo a:
 
-$$t_\textit{takeover} = \textrm{gen} \mod \textrm{edad}_\textrm{max} + 1$$
+$$t_\mathit{takeover} = \mathrm{gen} \mod \mathrm{edad}_\mathrm{max} + 1$$
 
 Y, a partir de esto, se obtiene el tamaño del torneo necesario como:
 
-$$\textrm{n}_\textrm{torneo} = exp(\frac{\ln \textrm{n}_\textrm{pob} + \ln(\ln \textrm{n}_\textrm{pob})}{t_\textit{takeover}})$$
+$$\mathrm{n}_\mathrm{torneo} = exp(\frac{\ln n_\mathrm{pob} + \ln(\ln n_\mathrm{pob})}{t_\mathit{takeover}})$$
 
 
 ### Reemplazo
-De los métodos de reemplazo definidos, se optó por el propuesto, $\lambda + q \mu$. Se ocupa el parámetro del algoritmo genético con ALPS `mating_rate`, que define la taza de cruza en la generación de una población nueva. Se toma que $q = 1 - \textrm{taza}_\textrm{cruza}$.
+De los métodos de reemplazo definidos, se optó por el propuesto, $\lambda + q \mu$. Se ocupa el parámetro del algoritmo genético `mating_rate`, que define la taza de cruza al crear una población nueva. Se toma que $q = 1 - \mathrm{taza}_\mathrm{cruza}$.
 
 
 ## Detalles técnicos
@@ -79,8 +80,13 @@ El sistema hace un uso intensivo de operaciones entrada/salida para comunicarse 
 El sistema se distribuirá como un archivo _zip_, el cual contiene los archivos de código fuente y los archivos necesarios para el correcto funcionamiento del mismo. Dicho archivo se instalará como un plugin, haciendo uso de la herramienta auxiliar PyMOL. Los archivos necesarios son los siguientes:
 
 1. Archivo em.mdp: Archivo de configuración que utilizará la herramienta auxiliar GROMACS, necesario para el cálculo de la energía libre.
-2. Carpeta gromos54a7_atb_pd: Carpeta que contiene los archivos necesarios para hacer uso del campo de fuerza gromos54a7 que se necesita para calcular la energía al hacer uso de ligandos que se obtuvieron del sitio: https://atb.uq.edu.au/
+
+2. Carpeta gromos54a7_atb_pd: Carpeta que contiene los archivos necesarios para hacer uso del campo de fuerza gromos54a7 modificado que se necesita para calcular la energía al hacer uso de ligandos obtenidos de la herramienta auxiliar ATB. <!-- https://atb.uq.edu.au/ -->
+
 3. Archivo elements.dat: Archivo necesario para hacer uso del campo de fuerza gromos54a7_atb_pd.
+
 4. Archivo residuetypes.dat: Archivo necesario para hacer uso del campo de fuerza gromos54a7_atb_pd.
+
 5. Archivo specbond.dat: Archivo necesario para hacer uso del campo de fuerza gromos54a7_atb_pd.
+
 6. Archivo xlateat.dat: Archivo necesario para hacer uso del campo de fuerza gromos54a7_atb_pd.

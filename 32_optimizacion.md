@@ -270,7 +270,7 @@ Agrega hidrógenos a una estructura.
 ##### Método `calculate_fitness` 
 Devuelve la energía libre del sistema.
 
-![Diagrama de clases del sistema.](img/DiagramasUML2/Clases.png) \
+![Diagrama de clases del sistema.](img/DiagramasUML2/Clases.png)
 
 ### Diagramas de actividades
 #### Diagrama de actividades de la carga de los archivos.
@@ -324,7 +324,7 @@ Descripción(Escenario):
 2. Al cargar los archivos se validarán y se habilitará el botón de iniciar acoplamiento en caso de que sean válidos.
 3. En caso de que no lo sean, la interfaz gráfica de usuario, mediante PyMOL, mostrará un mensaje de error al usuario.
 
-![Diagrama de secuencia para el caso de uso de carga de moléculas.](img/DiagramasUML/SequenceDiagrams/Carga.png) \ 
+![Diagrama de secuencia para el caso de uso de carga de moléculas.](img/DiagramasUML/SequenceDiagrams/Carga.png)
 
 #### Acoplamiento.
 
@@ -360,7 +360,7 @@ Descripción (Escenario):
 26. Se asigna una propuesta de mejor individuo a la clase ALPS.
 27. Al terminar el proceso se tendrá al mejor individuo en el atributo best de la clase ALPS
 
-![Diagrama de secuencia del caso de uso de acoplamiento.](img/DiagramasUML2/SequenceDiagram1.png) \
+![Diagrama de secuencia del caso de uso de acoplamiento.](img/DiagramasUML2/SequenceDiagram1.png)
 
 #### Visualización.
 
@@ -375,7 +375,7 @@ Descripción(Escenario):
 5. PyMOL muestra un mensaje al usuario preguntando si quiere guardar el archivo PDB del complejo acoplado en su computadora.
 6. En caso de que el usuario quiera guardar el archivo, PyMOL guarda el archivo PDB en una ruta previamente especificada del sistema.
 
-![Diagrama de secuencia para el caso de uso de visualización.](img/DiagramasUML/SequenceDiagrams/Visualizacion.png) \
+![Diagrama de secuencia para el caso de uso de visualización.](img/DiagramasUML/SequenceDiagrams/Visualizacion.png)
 
 ### Diagrama de componentes
 
@@ -416,7 +416,7 @@ Descripción:
 5. Nombre del componente: ALPSDocking
   - Descripción: Es el componente que une a DockingProblem con ALPS.
 
-![Diagrama de componentes del sistema.](img/DiagramasUML2/ComponentDiagram1.png) \
+![Diagrama de componentes del sistema.](img/DiagramasUML2/ComponentDiagram1.png)
 
 ## Pruebas
 La implementación del algoritmo genético con ALPS se probó con un par de funciones de optimización considerardas difíciles de minimizar. Son, además, similares al problema de acoplamiento en cuanto al tamaño del espacio de búsqueda y interés de encontrar un punto en particular con valor óptimo.
@@ -432,11 +432,11 @@ El problema de minimización está dado por:
 $$f(x) = -cos(x_1)cos(x_2) exp(-(x_1 - \pi)^2 - (x_2 - \pi)^2)$$
 $$\text{mínimo en} f(\pi, \pi) = -1$$
 
-![Gráfica de la función de Easom.](img/easom.png) [[@easom15]] \
+![Gráfica de la función de Easom [[@easom15]].](img/easom.png)
 
 En la imagen \ref{easom_prueba} se muestran los mejores individuos obtenidos por capa y al final el mejor individuo tiene una aptitud de -0.98. Se nota claramente cómo las soluciones van convergiendo hacia el óptimo global a pesar de que el espacio de búsqueda es amplio.
 
-![Gráfica de los mejores individuos por iteración de la ejecución del algoritmo para la función de Easom.\label{easom_prueba}](img/pruebas/easom.jpg) \
+![Gráfica de los mejores individuos por iteración de la ejecución del algoritmo para la función de Easom \label{easom_prueba}.](img/pruebas/easom.jpg)
 
 ### Rastrigin
 La función de Rastrigin es una función descrita por el matemático del mismo nombre que es usada comunmente para probar algoritmos de optimización debido a que tiene varios mínimos locales. Es altamente multimodal pero los mínimos están distribuidos regularmente. [[@rastrigin15]]
@@ -449,8 +449,8 @@ $$f(x_1 \cdots x_n) = 10n + \sum_{i=1}^n (x_i^2 -10cos(2\pi x_i))$$
 $$-5.12 \leq x_i \leq 5.12$$
 $$\text{mínimo en }f(0, \cdots, 0) = 0$$ 
 
-![Gráfica de la función de Rastrigin para dos variables](img/rastrigin.png) [[@rastrigin15]] \
+![Gráfica de la función de Rastrigin para dos variables [[@rastrigin15]].](img/rastrigin.png) 
 
 En la imagen \ref{rastrigin_prueba} se aprecian los mejores individuos de cada iteración. Se aprecia claramente cómo las soluciones van convergiendo rapidamente hacia el óptimo global y al final de la ejecución el mejor individuo tiene una aptitud de 0.79.
 
-![Gráfica de los mejores individuos por iteración de la ejecución del algoritmo para la función de Rastrigin.\label{rastrigin_prueba}](img/pruebas/rastrigin.jpg) \
+![Gráfica de los mejores individuos por iteración de la ejecución del algoritmo para la función de Rastrigin.\label{rastrigin_prueba}](img/pruebas/rastrigin.jpg)

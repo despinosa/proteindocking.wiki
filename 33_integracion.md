@@ -400,3 +400,7 @@ El par acoplado lo podemos ver en la figura \ref{casoestudio}. Las líneas rosas
 ![Valor RMS calculado con PyMOL](img/casoestudio_3ptb_rmsd.png)
 
 ![Resultado del caso de estudio 3ptb\label{casoestudio}](img/casoestudio_3ptb.png)
+
+En la figura \ref{grafica3ptb} podemos ver el resultado del promedio de 9 ejecuciones del algoritmo, con un máximo de 25 generaciones cada una. Podemos ver como va evolucionando el mejor individuo de la población, hasta converger en la generación 21, donde deja de cambiar dicho individuo.
+
+![Gráfica de convergencia para el caso de estudio 3ptb\label{grafica3ptb}](img/grafica3ptb.png)

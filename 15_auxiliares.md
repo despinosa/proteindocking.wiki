@@ -68,7 +68,7 @@ Este software se ejecutará como una etapa previa al acoplamiento para determina
 #### Pruebas
 En su versión de aplicación web, LISE recibe la molécula a analizar ya sea como un archivo de estructura en formato PDB o mediante una búsqueda usando el identificador de la molécula. Los resultados los devuelve en dos versiones: en tres cavidades como conjuntos de puntos y como una serie de 10 puntos representativos de las cavidades. Tras realizar el análisis, se muestran ambas representaciones en 3D en un applet JMol. Se ofrece también la opción de descargar el archivo PDB con los resultados añadidos como pseudoátomos (figura \ref{liseimg} ) .
 
-![Visualización de las cavidades predecidas. A la izquierda se muestra el resultado como tres clústeres. A la derecha se limita a 10 puntos representativos. El coloreado de los resutados está en función de una valoración de cada posible cavidad \label{liseimg} .](img/lise.png)
+![Visualización de las cavidades predecidas. A la izquierda se muestra el resultado como tres clústeres. A la derecha se limita a 10 puntos representativos. El coloreado de los resultados está en función de una valoración de cada posible cavidad \label{liseimg} .](img/lise.png)
 
 Para verificar el funcionamiento y la utilidad de la herramienta, se probó con la molécula de la ubiquitina, identificador '1UBQ'. Debido a que la intención es automatizar la prueba de sitios de unión, se considera más útil la representación como 10 puntos representativos, ya que evita la necesidad de un algoritmo de agrupación para delimitar cada cavidad o la exhaustiva tarea de probar cada punto de los clústeres como sitio posible de unión. Para el caso de esta proteína, la sección de anotaciones aportada por la herramienta queda como sigue.
 
@@ -90,6 +90,6 @@ La designación `HETATM` corresponde una categoría de coordenadas químicas no 
 
 
 ### ATB
-Automated Topolody Builder(ATB) es un software que facilita la construcción de archivos que describen la topología de una biomolécula. Las aplicaciones pueden ser el estudio de ligandos y el cálculo de energía libre en complejos. Genera un archivo de topología ITP que es compatible con GROMACS, razón por la cuál se eligió.
+Automated Topolody Builder(ATB) es un software web que facilita la construcción de archivos que describen la topología de una biomolécula. Las aplicaciones pueden ser el estudio de ligandos y el cálculo de energía libre en complejos. Genera un archivo de topología ITP que es compatible con GROMACS, razón por la cuál se eligió.
 
 Requiere como entrada un archivo PDB que incluya todos los hidrógenos. [[@atb16]]

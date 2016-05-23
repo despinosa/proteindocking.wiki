@@ -1,5 +1,5 @@
 # Delimitación del proyecto
-En la actualidad los software de docking requieren que el usuario ingrese las moléculas a acoplar y espere su turno para que su petición sea atendida por un CPU remoto; esta petición puede tardar horas e incluso días en ser respondida. La propuesta actual es desarrollar un algoritmo genético que se use como un módulo del software especializado PyMOL. El algoritmo a desarrollar será un algoritmo de tipo genético con un paradigma llamado Age-Layered Population Structure (ALPS), éste previene que la población converja en un óptimo local (el pricipal problema de los algoritmos genéticos). El usuario ingresará tres archivos en formato PDB: el del ligando, el de la proteína y el que describe las cavidades de la proteína. Este último puede ser obtenido mediante el programa LISE, con la libertad de cambiar los parámetros que se requieran para el problema específico. Además se requiere el archivo descriptor de la topología del ligando en formato ITP.
+En la actualidad los software de docking requieren que el usuario ingrese las moléculas a acoplar y espere su turno para que su petición sea atendida por un CPU remoto; esta petición puede tardar horas e incluso días en ser respondida. La propuesta actual es desarrollar un algoritmo genético que se use como un módulo del software especializado PyMOL. El algoritmo a desarrollar será un algoritmo de tipo genético con un paradigma llamado Age-Layered Population Structure (ALPS), éste previene que la población converja en un óptimo local (el pricipal problema de los algoritmos genéticos). El usuario ingresará tres archivos en formato PDB: el del ligando, el de la proteína y el que describe las cavidades de la proteína. Este último puede ser obtenido mediante el programa LISE, con la libertad de cambiar los parámetros que se requieran para el problema específico. Además se requiere el archivo descriptor de la topología del ligando en formato ITP que puede ser obtenido por el software ATB.
 
 Una vez hecho esto, el algoritmo genético evaluará, con la ayuda de la herramienta externa GROMACS, diversas opciones en que las moléculas podrían acoplarse siendo califcada cada opción con una función de _scoring_ y el algoritmo devolverá la opción óptima que haya encontrado.
 
@@ -21,7 +21,7 @@ Carga desde PDB
   ~ El usuario podrá cargar las moléculas a acoplar usando su identificador del PDB.
 -->
 Carga <!--desde archivo-->
-  ~ El usuario podrá cargar las moléculas a acoplar a partir del archivo de estructura en formato PDB. 
+  ~ El usuario podrá cargar las moléculas a acoplar a partir de los archivos de estructura en formato PDB e ITP. 
 
 Vista de progreso
   ~ El usuario podrá visualizar el progreso del acoplamiento.

@@ -56,8 +56,6 @@ Se toma una exponencial del desplazamiento entre las moléculas para castigar pr
 ## Algoritmo genético con ALPS (módulo `alps`)
 El algoritmo genético se implementó en un módulo totalmente independiente `alps`. En él está toda la lógica del algoritmo, pero sin función objetivo a evaluar. Esta parte del proyecto es multihilos; como se observó anteriormente, cada capa de población ejecuta el algoritmo genético en un hilo sincronizado con los demás.
 
-Con 
-
 ### Selección
 El método de selección implementado es el de torneo. Se eligió este métdodo por ser el de menor costo computacional y por la facilidad de ajustar la presión con sólo variar el tamaño del torneo.
 

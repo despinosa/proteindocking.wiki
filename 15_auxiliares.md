@@ -54,6 +54,15 @@ Biopython es un conjunto de herramientas para bioinformática escritas en python
 
 Es un esfuerzo de colaboración para desarrollar librerías para el lunguaje python que se enfoca en las necesidades actuales y futuras de la bioinformática. Contiene clases que representan secuencias biológicas y secuencias de anotaciones. Es capaz de leer y escribir varios formatos. [[@cock09]]
 
+
+## Externos
+### LISE\label{herrauxlise}
+LISE es un servidor web y aplicación de escritorio con un nuevo método para la predicción de sitios de unión en proteínas. Se diferencia de un número de servidores disponibles actualmente para tales predicciones en dos aspectos. En primer lugar, en lugar de basarse en el conocimiento de estructuras de proteínas similares, la identificación de cavidades superficiales o estimación de la energía de enlace, LISE calcula una puntuación contando motivos geométricos extraídos de subestructuras de las redes de interacción de conexión átomos de la proteína y el ligando. Estos motivos de la red tienen en cuenta  propiedades espaciales y fisicoquímicas de los átomos de la proteína de la superficie a interactuar con el ligando. En segundo lugar, LISE ha sido probado más a fondo, con una base de datos no redundante con más de 2000 proteinas. [[@xie12]]
+
+La eficacia de LISE fue comparada como parte de su presentación con varios otros métodos de predicción de sitios de acoplamiento. Sus resultados se encontraron siempre arriba en la puntuación asignada, particularmente en la predicción del mejor sitio. [[@xie12]]
+
+Este software se ejecutará como una etapa previa al acoplamiento para determinar los puntos más probables de unión en la macromolécula y obtener el archivo PDB que los describa.
+
 #### Pruebas
 En su versión de aplicación web, LISE recibe la molécula a analizar ya sea como un archivo de estructura en formato PDB o mediante una búsqueda usando el identificador de la molécula. Los resultados los devuelve en dos versiones: en tres cavidades como conjuntos de puntos y como una serie de 10 puntos representativos de las cavidades. Tras realizar el análisis, se muestran ambas representaciones en 3D en un applet JMol. Se ofrece también la opción de descargar el archivo PDB con los resultados añadidos como pseudoátomos.
 
@@ -77,17 +86,7 @@ HETATM    0  R   ClJ     9      33.000  18.000  23.000 100.00 13.46
 La designación `HETATM` corresponde una categoría de coordenadas químicas no estándar de acuerdo a la especificación del formato PDB. La segunda columna indica si se encuentra a hasta $4 \dot{A}$ del átomo más cercano de la molécula. La cuarta columna corresponde al clúster al que pertenece el punto característico. En la quinta columna se define un identificador para cada predicción. Las siguientes tres columnas son las coordenadas X, Y y Z, respectivamente, del punto. La novena columna es la distacia al átomo más cercano de la molécula. La última columna es la valoración de la predicción, siendo mejor valorada a mayor valor.
 
 
-
-## Externos
-### LISE
-LISE es un servidor web y aplicación de escritorio con un nuevo método para la predicción de sitios de unión en proteínas. Se diferencia de un número de servidores disponibles actualmente para tales predicciones en dos aspectos. En primer lugar, en lugar de basarse en el conocimiento de estructuras de proteínas similares, la identificación de cavidades superficiales o estimación de la energía de enlace, LISE calcula una puntuación contando motivos geométricos extraídos de subestructuras de las redes de interacción de conexión átomos de la proteína y el ligando. Estos motivos de la red tienen en cuenta  propiedades espaciales y fisicoquímicas de los átomos de la proteína de la superficie a interactuar con el ligando. En segundo lugar, LISE ha sido probado más a fondo, con una base de datos no redundante con más de 2000 proteinas. [[@xie12]]
-
-La eficacia de LISE fue comparada como parte de su presentación con varios otros métodos de predicción de sitios de acoplamiento. Sus resultados se encontraron siempre arriba en la puntuación asignada, particularmente en la predicción del mejor sitio. [[@xie12]]
-
-Este software se ejecutará como una etapa previa al acoplamiento para determinar los puntos más probables de unión en la macromolécula y obtener el archivo PDB que los describa.
-
-
-### ATB
+### ATB\label{atb}
 Automated Topolody Builder(ATB) es un software que facilita la construcción de archivos que describen la topología de una biomolécula. Las aplicaciones pueden ser el estudio de ligandos y el cálculo de energía libre en complejos. Genera un archivo de topología ITP que es compatible con Gromacs, razón por la cuál se eligió.
 
 Requiere como entrada un archivo PDB que incluya todos los hidrógenos. [[@atb16]]

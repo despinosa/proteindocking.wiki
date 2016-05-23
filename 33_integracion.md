@@ -395,9 +395,9 @@ La Benzamidina es un inhibidor reversible de la tripsina, y también es usado co
 Ejecutamos la versión final del proyecto utilizando como archivos de entrada dicho caso de estudio. La configuración del algoritmo fue la siguiente: 
   ~ Se utilizaron 7 capas, con un esquema de envejecimiento fibonacci, tamaño de población de 35 individuos, factor de mutación de 0.1, tasa de cruza de 0.8 y un número máximo de 50 generaciones.
 
-El par acoplado lo podemos ver en la figura \ref{casoestudio}. Las líneas rosas son la proteína y también podemos ver dos estructuras con un anillo de benceno. La estructura de color violeta es el ligando del complejo 3ptb, el cual se puede encontrar en la siguiente liga: http://www.rcsb.org/pdb/explore/explore.do?structureId=3ptb, la estructura de color verde es la posición de ligando propuesto por nuestro sistema. Al calcular el valor RMS (root-mean-square deviation) del par acoplado resultante con el complejo 3ptb y nos obtuvimos un valor de 0.005
+El par acoplado lo podemos ver en la figura \ref{casoestudio}. Las líneas rosas son la proteína y también podemos ver dos estructuras con un anillo de benceno. La estructura de color violeta es el ligando del complejo 3ptb, el cual se puede encontrar en la siguiente liga: http://www.rcsb.org/pdb/explore/explore.do?structureId=3ptb, la estructura de color verde es la posición de ligando propuesto por nuestro sistema. Al calcular el valor RMS (root-mean-square deviation) del par acoplado resultante con el complejo 3ptb obtuvimos un valor de 0.005, podemos verlo en la figura \ref{rms}
 
-![Valor RMS calculado con PyMOL](img/casoestudio_3ptb_rmsd.png)
+![Valor RMS calculado con PyMOL\label{rms}](img/casoestudio_3ptb_rmsd.png)
 
 ![Resultado del caso de estudio 3ptb\label{casoestudio}](img/casoestudio_3ptb.png)
 

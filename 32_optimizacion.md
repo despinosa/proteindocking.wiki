@@ -7,6 +7,7 @@
 5. Modelado de diseño: Actualización del diagrama de actividades.
 6. Actualización de las reglas de negocio.
 7. Pruebas de funcionamiento del algoritmo genético ALPS.
+8. Integración con BioPython
 
 ## Modelos de diseño
 ### Diagrama de clases

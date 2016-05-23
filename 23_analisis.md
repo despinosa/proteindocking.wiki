@@ -80,7 +80,7 @@ Usuario.
 Realizar el acoplamiento entre dos moléculas, una proteína a elegir por el usuario y un ligando a elegir por el usuario y visualizar un porcentaje del progreso avanzado por el sistema.
 
 ### Precondiciones
-Previamente se debió de haber cargado un archivo PDB para la proteín, un archivo PDB para el ligando, un archivo PPDB que describa las cavidades y un archivo ITP del ligando, todos estos validados por el sistema. Una vez hecho esto, el botón que ejecuta el proceso del acoplamiento de moléculas se activa.
+Previamente se debió de haber cargado un archivo PDB para la proteína, un archivo PDB para el ligando, un archivo PDB que describa las cavidades y un archivo ITP del ligando, todos estos validados por el sistema. Una vez hecho esto, el botón que ejecuta el proceso del acoplamiento de moléculas se activa.
 
 ### Disparador
 El usuario decide realizar el acoplamiento de las dos moléculas previamente cargadas, una vez que han pasado la validación del sistema.

@@ -13,6 +13,8 @@
 
 ## Modelos de diseño
 ### Diagrama de clases
+Figura \ref{clases_it1}.
+
 `Molecule`
   ~ Representación interna de una molécula. Corresponde a la estructura descrita en el archivo PDB `pdb_file`. Se compone de estructuras secundarias `SecStructure` organizadas en una colección por definir.
 
@@ -20,7 +22,7 @@
   ~ Molécula de tipo proteína. Es una especialización de `Molecule` que corresponde a la macromolécula a donde se acoplará el ligando. Añade una lista de sus cavidades en `cavities`.
 
 `Ligand`
-  ~ Molécula de tipo ligando. Es una especialización de `Molecule` que corresponde al ligando que se va a acoplar a la proteína. Añade una estructura alternativa `alternate_structure`, donde se guardaran las coordenadas del modo normal que se va a analizar.
+  ~ Molécula de tipo ligando. Es una especialización de `Molecule` que corresponde al ligando que se va a acoplar a la proteína. Añade una estructura alternativa `alternate_structure`, donde se guardarán las coordenadas del modo normal que se va a analizar.
 
 `SecondaryStructure`
   ~ Estructura secundaria de las que se compone una molécula. Puede ser de los tipo `type`: 'Helix', 'Sheet' o 'Joint'. Tiene una lista de los residuos que la componen en `residue_chain` y unas coordenadas del punto donde termina `ending_point`. Además tiene una relación con las estructuras anterior en la cadena de la molécula en `prev_structure`.
@@ -43,11 +45,11 @@ _`DockingAlgorithm`_
 `Chromosome`
   ~ Cromosoma del algoritmo genético. Es una especialización de `numpy.array`, añadiendo una puntuación de la solución `score`, así como el método de obtenerla en `scoring`. Puede mutar con `mutate` durante la ejecución del algoritmo genético y su edad `age` requerida para el algoritmo ALPS.
 
-![Diagrama de clases del sistema.](img/DiagramasUML/ClassDiagram/clases.png)
+![Diagrama de clases del sistema. \label{clases_it1}](img/DiagramasUML/ClassDiagram/clases.png)
 
 
 ### Diagramas de actividades
-
+Figura \ref{ac_diag_gral_it1}.
 Descripción:
 
 1. El usuario tiene que cargar, mediante la interfaz gráfica integrada a PyMOL un archivo PDB del ligando y de la proteína a acoplar.
@@ -59,9 +61,10 @@ Descripción:
 7. Una vez terminado el proceso la interfaz gráfica mostrará los resultados utilizando el visor molecular de PyMOL.
 8. La interfaz le dará la opción al usuario de guardar o no la configuración del complejo acoplado.
 
-![Diagrama de actividades general del sistema.](img/DiagramasUML/ActivityDiagram/ActivityDiagram_general.png)
+![Diagrama de actividades general del sistema. \label{ac_diag_gral_it1} ](img/DiagramasUML/ActivityDiagram/ActivityDiagram_general.png)
 
 #### Carga de moléculas
+Figura \ref{ac_diag_1_it1}.
 
 Descripción:
 
@@ -70,9 +73,11 @@ Descripción:
 3. Si el archivo no es válido manda un mensaje al usuario.
 4. Si el archivo es válido se termina el flujo.
 
-![Diagrama de actividades para el caso de uso de carga de moléculas.](img/DiagramasUML/ActivityDiagram/ActivityDiagram_1.png)
+![Diagrama de actividades para el caso de uso de carga de moléculas. \label{ac_diag_1_it1} ](img/DiagramasUML/ActivityDiagram/ActivityDiagram_1.png)
 
 #### Acoplamiento
+Figura \ref{ac_diag_2_it1}.
+
 Descripción:
 
 1. La interfaz gráfica de usuario manda la señal al algoritmo ALPS.
@@ -84,9 +89,11 @@ Descripción:
 7. La interfaz gráfica muestra el progreso al usuario.
 8. Una vez terminado el proceso de acoplamiento se manda un mensaje a la interfaz gráfica de que se ha terminado la ejecución del algoritmo.
 
-![Diagrama de actividades para el caso de uso de acoplamiento.](img/DiagramasUML/ActivityDiagram/ActivityDiagram_2.png)
+![Diagrama de actividades para el caso de uso de acoplamiento. \label{ac_diag_2_it1} ](img/DiagramasUML/ActivityDiagram/ActivityDiagram_2.png)
 
 #### Visualización
+Figura \ref{ac_diag_3_it1}.
+
 Descripción:
 
 1. El usuario visualiza el complejo acoplado.
@@ -95,10 +102,11 @@ Descripción:
 4. Se guardará el archivo PDB.
 5. En caso de que no decida guardarlo se termina el flujo.
 
-![Diagrama de actividades para el caso de uso de visualización.](img/DiagramasUML/ActivityDiagram/ActivityDiagram_3.png)
+![Diagrama de actividades para el caso de uso de visualización. \label{ac_diag_3_it1} ](img/DiagramasUML/ActivityDiagram/ActivityDiagram_3.png)
 
 ### Diagramas de secuencias
 #### Carga de moléculas
+Figura \ref{sec_carga_it1}.
 
 Actores: Usuario, PyMOL
 
@@ -111,9 +119,10 @@ Descripción(Escenario):
 5. Al instanciar una proteína o ligando, el constructor validará la estructura del archivo PDB y guardará los datos necesarios utilizando la clase PDBParser.
 6. PyMOL mandará un mensaje al usuario una vez validados los archivos.
 
-![Diagrama de secuencia para el caso de uso de carga de moléculas.](img/DiagramasUML/SequenceDiagrams/Carga.png)
+![Diagrama de secuencia para el caso de uso de carga de moléculas. \label{sec_carga_it1} ](img/DiagramasUML/SequenceDiagrams/Carga.png)
 
 #### Acoplamiento
+Figura \ref{sec_acoplamiento_it1}.
 
 Actores: Usuario, PyMOL
 
@@ -128,9 +137,10 @@ Descripción(Escenario):
 7. PyMOL muestra el progreso del algoritmo al usuario.
 8. Cuando haya terminado de ejecutarse el algoritmo, PyMOL manda un mensaje al usuario de dicho evento.
 
-![Diagrama de secuencia para el caso de uso de acoplamiento.](img/DiagramasUML/SequenceDiagrams/Acoplamiento.png)
+![Diagrama de secuencia para el caso de uso de acoplamiento. \label{sec_acoplamiento_it1} ](img/DiagramasUML/SequenceDiagrams/Acoplamiento.png)
 
 #### Visualización
+Figura \ref{sec_visualizacion_it1}
 
 Actores: Usuario, PyMOL
 
@@ -143,10 +153,12 @@ Descripción(Escenario):
 5. PyMOL muestra un mensaje al usuario preguntando si quiere guardar el archivo PDB del complejo acoplado en su computadora.
 6. En caso de que el usuario quiera guardar el archivo, PyMOL guarda el archivo PDB en una ruta previamente especificada del sistema.
 
-![Diagrama de secuencia para el caso de uso de visualización.](img/DiagramasUML/SequenceDiagrams/Visualizacion.png)
+![Diagrama de secuencia para el caso de uso de visualización. \label{sec_visualizacion_it1} ](img/DiagramasUML/SequenceDiagrams/Visualizacion.png)
 
 
 ### Diagrama de componentes
+Figura \ref{componentes_it1}
+
 1. Nombre del componente: PyMOL
   - Descripción: En el software libre PyMOL implementaremos los métodos necesarios para integrar nuestro sistema.
   - Puertos:
@@ -178,4 +190,4 @@ Descripción(Escenario):
   * Puertos:
     + numpy: Se empleará un paquete de Python comúnmente usado en cómputo científico llamado numpy. El cual ofrece un gran número de funciones matemáticas y mayor soporte para arreglos multi-dimensionales.
 
-![Diagrama de componentes del sistema.](img/DiagramasUML/ComponentDiagram/ComponentDiagram_v1.png)
+![Diagrama de componentes del sistema.\{componentes_it1} ](img/DiagramasUML/ComponentDiagram/ComponentDiagram_v1.png)

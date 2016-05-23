@@ -11,6 +11,8 @@
 
 ## Modelos de diseño
 ### Diagrama de clases
+Figura \ref{clases_it2}.
+
 #### Módulo `Bio`
 Biopython es un módulo que usamos para acceder a métodos ya desarrollados por expertos usados en el tratamiento y procesamiento de informacíón especializada obtenida en los archivos PDB. 
 
@@ -118,6 +120,7 @@ Define como muta el individuo.
 
 #### Clase `ALPS`
 ALPS es una clase abstracta. ALPS es el algoritmo genético que se dedicará a explorar el espacio de soluciones en busca de la mejor.
+
 ##### Atributo `pop_size` 
 Es el tamaño de la población.
 
@@ -134,7 +137,7 @@ Son los individuos que se preservan en el elitismo (cuando aplica).
 Son los ciclos de reproducción.
 
 ##### Atributo `n_parents` 
-Es en número de padres requerido para el método de cruza.
+Es el número de padres requerido para el método de cruza.
 
 ##### Atributo `max_generations` 
 Es el límite de generaciones.
@@ -198,7 +201,6 @@ Método run de la clase.
 
 ##### Método `fitnesss`
 Calcula el fitness del individuo.
-
 
 #### Clase `ALPSLayer`
 ##### Atributo `name` 
@@ -288,10 +290,11 @@ Agrega hidrógenos a una estructura.
 ##### Método `calculate_fitness` 
 Devuelve la energía libre del sistema.
 
-![Diagrama de clases del sistema.](img/DiagramasUML2/Clases.png)
+![Diagrama de clases del sistema. \label{clases_it2} ](img/DiagramasUML2/Clases.png)
 
 ### Diagramas de actividades
 #### Diagrama de actividades de la carga de los archivos
+Figura \ref{act_diag_1_it2}.
 
 Descripción:
 
@@ -302,9 +305,10 @@ Descripción:
 5. Si los archivos no son válidos, envía a la interfaz un mensaje de error indicando el archivo que no es válido.
 6. Si los archivos son válidos se crea el hilo para iniciar la ejecución del algoritmo.
 
-![Diagrama de actividades de la carga de archivos.](img/DiagramasUML2/ActivityDiagram1.png)
+![Diagrama de actividades de la carga de archivos. \label{act_diag_1_it2} ](img/DiagramasUML2/ActivityDiagram1.png)
 
 #### Diagrama de actividades del algoritmo genético
+Figura \ref{act_diag_2_it2}.
 
 Descripción:
 
@@ -314,9 +318,10 @@ Descripción:
 4. La clase Chromosome muta al individuo respectivo, haciendo uso del factor de mutación.
 5. La herramienta auxiliar GROMACS calcula el fitness del individuo.
 
-![Diagrama de actividades del algoritmo genético.](img/DiagramasUML2/ActivityDiagram2.png)
+![Diagrama de actividades del algoritmo genético. \label{act_diag_2_it2} ](img/DiagramasUML2/ActivityDiagram2.png)
 
 #### Diagrama de actividades general
+Figura \ref{act_diag_3_it2}.
 
 Descripción:
 
@@ -327,12 +332,13 @@ Descripción:
 5. ALPSLayer redistribuye la población.
 6. ALPSDocking hace el join de las capas.
 
-![Diagrama de actividades general.](img/DiagramasUML2/ActivityDiagram3.png)
+![Diagrama de actividades general. \label{act_diag_3_it2} ](img/DiagramasUML2/ActivityDiagram3.png)
 
 
 ### Diagramas de secuencia
 
 #### Carga de moléculas
+Figura \ref{secdiag_carga_it2}.
 
 Actores: Usuario, PyMOL
 
@@ -342,9 +348,10 @@ Descripción(Escenario):
 2. Al cargar los archivos se validarán y se habilitará el botón de iniciar acoplamiento en caso de que sean válidos.
 3. En caso de que no lo sean, la interfaz gráfica de usuario, mediante PyMOL, mostrará un mensaje de error al usuario.
 
-![Diagrama de secuencia para el caso de uso de carga de moléculas.](img/DiagramasUML/SequenceDiagrams/Carga.png)
+![Diagrama de secuencia para el caso de uso de carga de moléculas. \label{secdiag_carga_it2} ](img/DiagramasUML/SequenceDiagrams/Carga.png)
 
 #### Acoplamiento
+Figura \ref{secdiag_acop_it2}.
 
 Actores: Usuario, GROMACS
 
@@ -378,9 +385,10 @@ Descripción (Escenario):
 26. Se asigna una propuesta de mejor individuo a la clase ALPS.
 27. Al terminar el proceso se tendrá al mejor individuo en el atributo best de la clase ALPS
 
-![Diagrama de secuencia del caso de uso de acoplamiento.](img/DiagramasUML2/SequenceDiagram1.png)
+![Diagrama de secuencia del caso de uso de acoplamiento. \label{secdiag_acop_it2} ](img/DiagramasUML2/SequenceDiagram1.png)
 
 #### Visualización
+Figura \ref{secdiag_vis_it2}.
 
 Actores: Usuario, PyMOL
 
@@ -393,9 +401,10 @@ Descripción(Escenario):
 5. PyMOL muestra un mensaje al usuario preguntando si quiere guardar el archivo PDB del complejo acoplado en su computadora.
 6. En caso de que el usuario quiera guardar el archivo, PyMOL guarda el archivo PDB en una ruta previamente especificada del sistema.
 
-![Diagrama de secuencia para el caso de uso de visualización.](img/DiagramasUML/SequenceDiagrams/Visualizacion.png)
+![Diagrama de secuencia para el caso de uso de visualización. \label{secdiag_vis_it2} ](img/DiagramasUML/SequenceDiagrams/Visualizacion.png)
 
 ### Diagrama de componentes
+Figura \ref{compdiag_it2}.
 
 Descripción:
 
@@ -434,7 +443,7 @@ Descripción:
 5. Nombre del componente: ALPSDocking
   - Descripción: Es el componente que une a DockingProblem con ALPS.
 
-![Diagrama de componentes del sistema.](img/DiagramasUML2/ComponentDiagram1.png)
+![Diagrama de componentes del sistema. \label{compdiag_it2} ](img/DiagramasUML2/ComponentDiagram1.png)
 
 ## Pruebas
 La implementación del algoritmo genético con ALPS se probó con un par de funciones de optimización considerardas difíciles de minimizar. Son, además, similares al problema de acoplamiento en cuanto al tamaño del espacio de búsqueda y interés de encontrar un punto en particular con valor óptimo.

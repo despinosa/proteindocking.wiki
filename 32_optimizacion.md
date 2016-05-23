@@ -11,7 +11,25 @@
 ## Modelos de diseño
 ### Diagrama de clases
 #### Módulo `Bio`
-Biopython es un módulo que usamos para acceder a métodos ya desarrollados por expertos usados en el tratamiento y procesamiento de informacíón especializada obtenida en los archivos PDB. Se usa la clase `Structure` que está compuesta por la clase `Model` que se compone de `Chain` que se compone de `Residue` que a su vez está formada de `Atom`. Se usa la clase `PDBparser` que produce un objeto `Structure`, que puede ser usado para acceder a la información atómica del archivo PDB de manera conveniente.
+Biopython es un módulo que usamos para acceder a métodos ya desarrollados por expertos usados en el tratamiento y procesamiento de informacíón especializada obtenida en los archivos PDB. 
+
+#### Clase `Structure`
+Clase implementada que modela a la estructura de una molécula, compuesta por la clase Model.
+
+#### Clase `Model`
+Compuesta que modela un modelo, compuesto por Chain.
+
+#### Clase `Chain`
+Clase que modela las cadenas de una molécula, compuesta por Residue.
+
+#### Clase `Residue`
+Clase que modela los residuos de una molécula, compuesta por atom.
+
+#### Clase `Atom`
+Unidad mínima que modela los átomos en una molécula.
+
+#### Clase `PDBparser`
+Produce un objeto Structure, que puede ser usado para acceder a la información atómica del archivo PDB de manera conveniente.
 
 #### Clase `DockingProblem`
 Es una clase abstracta que define el problema de acoplamiento y, tras la ejecución del algoritmo de predicción, su solución.
@@ -41,7 +59,7 @@ Carga las cavidades.
 Codifica el problema en un arreglo de longitud 6, se construye una _ruleta_ de selección para determinar la cavidad a probar en una solución propuesta. También se definen los límites superior e inferior de cada posición del arreglo.
 
 ##### Método `fitness`
-Se encarga de calificar al complejo acoplado en función de cuánta energía libre resultante. 
+Se encarga de calificar al complejo acoplado en función de cuánta energía libre resulte. 
 
 ##### Método `estimate_progress` 
 Devuelve el ratio del avance de la solución al problema de acoplamiento. 
@@ -181,9 +199,6 @@ Calcula el fitness del individuo.
 
 
 #### Clase `ALPSLayer`
-ALPS es una clase abstracta contiene toda la lógica del algoritmo genético que se dedicará a explorar el espacio de soluciones en busca de la mejor. `pop_size` es el tamaño de la población, `tourn_size` es el tamaño del torneo, `mutate_cycles` es el número de ciclos de mutación, `preservar` son los individuos que se preservan en el elitismo (cuando aplica), `reprod_cycles` son los ciclos de reproducción, `n_parents` es en número de padres requerido para el método de cruza, `max_generations` es el límite de generaciones,`generation` es el número de generación actual,  `limits` son los límites superior e inferior para los individuos, `layers` son las capas del algoritmo.
-`stop_condition` describe la condición de paro para el algoritmo, `crossover` define la cruza para dar a luz a un nuevo individuo, `elitismo` es el método de selección del elitismo, `fitness` es el método que califica al individuo, `start_layers` inicializa las capas, `join_layers` envía la señal de join actual a los hilos.
-
 ##### Atributo `name` 
 En el nombre del hilo sobre el que se ejecuta la capa.
 
@@ -245,7 +260,7 @@ La raiz del directorio de trabajo.
 La raiz de los archivos de acoplamiento.
 
 ##### Atributo `docked_pair`
-El par acoplado
+El par acoplado.
 
 ##### Atributo `protein_topology` 
 Archivo de topología que describe a la proteína.
@@ -321,7 +336,7 @@ Actores: Usuario, PyMOL
 
 Descripción(Escenario):
 
-1. El usuario carga la ruta de los archivos necesarios para iniciar el acoplamiento: archivo PDB de la proteína, archivo PDB del ligando, archivo de topología del ligando y archivo PDB con las cavidades de la proteína.
+1. El usuario carga la ruta de los archivos necesarios para iniciar el acoplamiento: archivo PDB de la proteína, archivo PDB del ligando, archivo ITP del ligando y archivo PDB con las cavidades de la proteína.
 2. Al cargar los archivos se validarán y se habilitará el botón de iniciar acoplamiento en caso de que sean válidos.
 3. En caso de que no lo sean, la interfaz gráfica de usuario, mediante PyMOL, mostrará un mensaje de error al usuario.
 
@@ -329,7 +344,7 @@ Descripción(Escenario):
 
 #### Acoplamiento
 
-Actores: Usuario, Gromacs
+Actores: Usuario, GROMACS
 
 Descripción (Escenario):
 
@@ -349,13 +364,13 @@ Descripción (Escenario):
 14. Se empezará el calculo del fitness.
 15. Para dicho proceso primero se tendrá que decodificar el cromosoma.
 16. Para decodificarlo se creará una instancia de DockedPair, el cual realizará la decodificación y guardará el resultado en un archivo PDB.
-17. Teniendo dicho archivo PDB, mediante la clase estática GMX se calculará la energía libre del complejo.
+17. Teniendo dicho archivo PDB, mediante la clase estática gmx se calculará la energía libre del complejo.
 18. Esa energía se regresa a la función de score, la cual sumará la energía calculada con el factor de score de la cavidad.
 19. Aquí termina el proceso de cruzamiento.
-20. El siguiente paso de la iteración será aplicar elitismo a la población.
-21. Una vez aplicado el elitismo se construirá la nueva generación de la capa en que esté corriendo dicho proceso.
-22. Al tener los nuevos individuos se mutarán de acuerdo a un factor de probabilidad, el cual se especifica en el archivo config del sistema.
-23. Se calculará el fitness de los individuos mutados.
+20. El siguiente paso de la iteración será aplicar mutación de acuerdo a un factor de probabilidad, el cual se especifica en el archivo config del sistema.
+21. Se calculará el fitness de los individuos mutados.
+22. Una vez aplicada la mutación se construirá la nueva generación de la capa en que esté corriendo dicho proceso.
+23. Al tener los nuevos individuos se aplicará elitismo.
 24. Se redistribuirá la población de acuerdo a su edad, los individuos que hayan pasado la edad máxima de alguna capa migrarán a la siguient capa, a menos que estén en la última capa.
 25. Se repite el proceso hasta que se haya llegado al número máximo de generaciones.
 26. Se asigna una propuesta de mejor individuo a la clase ALPS.

@@ -71,18 +71,18 @@ Al ser una aplicación de usuario final, se tiene como objetivo de implantación
 
 
 ## Reglas de negocio
-Archivos PDB e ITP
-  ~ Los archivos que se cargarán en el sistema únicamente pueden ser de tipo PDB e ITP. El archivo PDB del ligando sólo contendrá una cadena, al igual que el archivo de las cavidades, el archivo de la proteína puede contener n cadenas y el archivo ITP será validado por GROMACS. Se validarán los archivos PDB en base a la especificación indicada por el Worldwide Protein Data Bank [[@wwpdbesp]].
+### Archivos PDB e ITP
+Los archivos que se cargarán en el sistema únicamente pueden ser de tipo PDB e ITP. El archivo PDB del ligando sólo contendrá una cadena, al igual que el archivo de las cavidades, el archivo de la proteína puede contener n cadenas y el archivo ITP será validado por GROMACS. Se validarán los archivos PDB en base a la especificación indicada por el Worldwide Protein Data Bank [[@wwpdbesp]].
 
-Complejo acoplado
-  ~ Para iniciar el acoplamiento el usuario deberá de especificar una ruta donde guardar el archivo del par acoplado.
+### Complejo acoplado
+Para iniciar el acoplamiento el usuario deberá de especificar una ruta donde guardar el archivo del par acoplado.
 
-Archivo PDB de cavidades
-  ~ El archivo de las cavidades de la proteína deberá tener el mismo formato que los archivos de cavidades del software LISE, como se especifica en la sección \ref{lise} del presente trabajo.
+### Archivo PDB de cavidades
+El archivo de las cavidades de la proteína deberá tener el mismo formato que los archivos de cavidades del software LISE, como se especifica en la sección \ref{lise} del presente trabajo.
 
-Archivo ITP
-  ~ Se necesitará el archivo de topología del ligando en formato ITP el cual tiene que venir con el formato como el que genera la herramienta ATB (sección \ref{atb}).
+### Archivo ITP
+Se necesitará el archivo de topología del ligando en formato ITP el cual tiene que venir con el formato como el que genera la herramienta ATB (sección \ref{atb}).
 
-Archivo PDB de la proteína
-  ~ El archivo PDB de la proteína deberá contener únicamente la información de la proteína.
+### Archivo PDB de la proteína
+El archivo PDB de la proteína deberá contener únicamente la información de la proteína.
 

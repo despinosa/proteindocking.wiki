@@ -16,7 +16,7 @@ El problema se codifica en un arreglo de 6 dimensiones reales, representadas com
 A pesar de tener una posición más que la codificación más intuitiva, esto permite una búsqueda más limitada a las posiciones más probables de tener una mejor solución. Debido a que esta posición se mapea a un conjunto pequeño de cavidades candidatas, en realidad las soluciones posibles se reducen a $n_{cavs} \cdot (2^{32})^5 \approx 1.461 \cdot 10^{48} n_\mathrm{cavs}$. A continuación se detalla lo que representa cada una de las posiciones.
 
 `arr[0]`
-  ~ Valor del tiro de la ruleta de cavidades. Los límites son de $(0, s)$, donde $s = \sum_{i=1}^{n_\mathrm{cavs}}\mathrm{obj}_\mathrm{LISE}(cav_i))$. Se ocupa para seleccionar una cavidad de la ruleta previamente creada.
+  ~ Valor del tiro de la ruleta de cavidades. Los límites son de $(0, s)$, donde $s = \sum_{i=1}^{n_\mathrm{cavs}}\mathrm{obj}_\mathrm{LISE}(cav_i)$. Se ocupa para seleccionar una cavidad de la ruleta previamente creada.
 
 `arr[1:2]`
   ~ Ángulos $\alpha$, $\beta$ de rotación del ligando. Los límites para ambos son de $(0, 2\pi)$.

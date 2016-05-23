@@ -171,10 +171,6 @@ $endfor$
   \end{abstract}
 \end{titlepage}
 
-$for(include-before)$
-$include-before$
-
-$endfor$
 {
 \hypersetup{linkcolor=black}
 \setcounter{tocdepth}{$toc-depth$}
@@ -186,6 +182,11 @@ $endif$
 $if(lof)$
 \listoffigures
 $endif$
+
+$for(include-before)$
+$include-before$
+$endfor$
+
 $body$
 
 $if(natbib)$

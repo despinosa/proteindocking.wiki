@@ -400,17 +400,24 @@ La tripsina es una enzima peptidasa que rompe enlaces peptídicos de las proteí
 #### Benzamidina
 La benzamidina es un inhibidor reversible de la tripsina, y también es usado como ligando en la cristalografía de proteínas para evitar la degradación de la proteína de interés.
 
-El par acoplado lo podemos ver en la figura \ref{rslt-3ptb}. Las líneas rosas son la proteína y también podemos ver dos estructuras con un anillo de benceno. La estructura de color violeta es el ligando del complejo `3ptb` (identficador del PDB (sección \ref{pdb})); la estructura de color verde es la posición de ligando propuesto por nuestro sistema. Al calcular el valor RMSD (raíz de la desviación media al cuadrado, métrica estadística de desviación) del par acoplado resultante con el complejo 3ptb obtuvimos un valor de 0.005, se puede ver en la figura \ref{rms-3ptb}.
+El par acoplado se puede observar en la figura \ref{rslt-3ptb}. Las líneas rosas son la proteína y también se puede observar dos estructuras con un anillo de benceno. La estructura de color violeta es el ligando del complejo `3ptb` (identficador del PDB (sección \ref{pdb})); la estructura de color verde es la posición de ligando propuesto por nuestro sistema. Al calcular el valor RMSD (raíz de la desviación media al cuadrado, métrica estadística de desviación) del par acoplado resultante con el complejo 3PTB se obtuvo un valor de 0.005, se puede ver en la figura \ref{rms-3ptb}.
 
 ![Valor RMS calculado con PyMOL.\label{rms-3ptb}](img/casoestudio_3ptb_rmsd.png)
 
-![Resultado del caso de estudio `3ptb`.\label{rslt-3ptb}](img/casoestudio_3ptb.png)
+![Resultado del caso de estudio 3PTB.\label{rslt-3ptb}](img/casoestudio_3ptb.png)
 
 En la figura \ref{plot-3ptb} se aprecia el resultado del promedio de 10 ejecuciones del algoritmo, con un máximo de 25 generaciones cada una. Podemos ver como va evolucionando el mejor individuo de la población, hasta converger en la generación 21, donde deja de cambiar dicho individuo.
 
-![Gráfica de convergencia para el caso de estudio `3ptb`.\label{plot-3ptb}](img/grafica3ptb.png)
+![Gráfica de convergencia para el caso de estudio 3PTB.\label{plot-3ptb}](img/grafica3ptb.png)
+
 
 ### Proteasa del VIH en complejo con inhibidor
+#### Proteasa
+Una proteasa es cualquier enzima que comienza el catabolismo por hidrólisis de los enlaces péptidos que unen a los aminoácidos en una cadena. Algunos viruses expresan su genoma completo en una proteína y usan una proteasa para unirla a unidades funcionales del huésped.
 
+#### Inhibidor
+Un inhibidor de enzimas es una molécula que se une a una enzima y decrementa su actividad. Como esta acción puede matar un patógeno o corregir un desequilibrio metabólico, muchas drogas son inhibidores.
 
-### Trasportador de dopamina acoplado a cocaína
+El par acoplado se observa en la figura \ref{rslt_1ec3} y también se muestra el resultado esperado del complejo 1EC3. Es claro que el sistema para este caso no arrojó el resultado ideal. Esto se puede atribuir al hecho de que el ligando es muy largo y ocupa el espacio de dos cavidades. Aunque es un caso previsible, el sistema no considera esta posibilidad y requiere un análisis manual previo de las cavidades proveidas.
+
+![Resultado del caso de estudio 1EC3.\label{rslt-1ec3}](img/casoestudio_1ec3.png)

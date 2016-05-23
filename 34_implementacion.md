@@ -56,6 +56,15 @@ Se toma una exponencial del desplazamiento entre las moléculas para castigar pr
 ## Algoritmo genético con ALPS (módulo `alps`)
 El algoritmo genético se implementó en un módulo totalmente independiente `alps`. En él está toda la lógica del algoritmo, pero sin función objetivo a evaluar. Esta parte del proyecto es multihilos; como se observó anteriormente, cada capa de población ejecuta el algoritmo genético en un hilo sincronizado con los demás.
 
+### Esquemas de edad
+Se proponen, de acuerdo a la literatura [[@hornby09]], diversos esquemas para los límites de edad en cada capa. La importancia de estos es doble: según el esquema indicado se darán las migraciones entre capas; además, el valor del límite de cada capa se emplea para calcular el tamaño del torneo en cada capa y así, tener una presión variante como se menciona en la sección \ref{selecciuxf3n-1}. Las siguientes funciones se implementaron como generadores de Python; todas reciben un factor que multiplica a cada término de la sucesión.
+
++ Fibonacci
++ Lineal
++ Polinomial
++ Exponencial
+
+
 ### Selección
 El método de selección implementado es el de torneo. Se eligió este métdodo por ser el de menor costo computacional y por la facilidad de ajustar la presión con sólo variar el tamaño del torneo.
 
@@ -70,8 +79,6 @@ $$\mathrm{n}_\mathrm{torneo} = exp(\frac{\ln n_\mathrm{pob} + \ln(\ln n_\mathrm{
 
 ### Reemplazo
 De los métodos de reemplazo definidos, se optó por el propuesto, $\lambda + q \mu$. Se ocupa el parámetro del algoritmo genético `mating_rate`, que define la taza de cruza al crear una población nueva. Se toma que $q = 1 - \mathrm{taza}_\mathrm{cruza}$.
-
-## Esquemas de edad
 
 
 

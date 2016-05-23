@@ -6,7 +6,7 @@
 4. Actualización de las reglas de negocio.
 5. Desarrollo de interfaz gráfica de usuario.
 6. Integración con PyMOL como plugin.
-7. Pruebas con caso de estudio
+7. Pruebas con casos de estudio.
 
 ## Modelos de diseño
 ### Diagrama de clases
@@ -74,12 +74,13 @@ Devuelve la energía libre del complejo acoplado.
 Implementación de la clase ALPS para el problema de acoplamiento.
 
 ##### Método `estimate_progress` 
-Estima el ratio del avance de la solución. 
+Estima el avance del algoritmo. 
 
 ##### Método `solve` 
 Inicia el proceso de solución.
 
 ##### Método `ALPS.setup`
+Constructor de la clase ALPS, configura los parámetros con los que correrá el algoritmo, y con los que se iniciará cada capa.
 
 #### `Chromosome`
 Chromosome son los individuos solución, es la abstracción en un arreglo de las propuestas de solución al problema. 
@@ -91,7 +92,7 @@ Define en cuándo se creó el individuo.
 Es la calificación otorgada al individuo. 
 
 ##### Método `fitness` 
-Define la función con la asigna al score.
+Define la función con la cual asigna el score.
 
 ##### Método `mutate` 
 Define como muta el individuo.
@@ -291,11 +292,11 @@ Descripción(Escenario):
 2. Al cargar los archivos se validarán y se habilitará el botón de iniciar acoplamiento en caso de que sean válidos.
 3. En caso de que no lo sean, la interfaz gráfica de usuario, mediante PyMOL, mostrará un mensaje de error al usuario.
 
-![Diagrama de secuencia para el caso de uso de carga de moléculas.](img/DiagramasUML2/SD_Carga_ITER2.png)
+![Diagrama de secuencias para el caso de uso de carga de moléculas.](img/DiagramasUML2/SD_Carga_ITER2.png)
 
 #### Acoplamiento
 
-Actores: Usuario, Gromacs
+Actores: Usuario, GROMACS
 
 Descripción (Escenario):
 
@@ -327,7 +328,7 @@ Descripción (Escenario):
 26. Se asigna una propuesta de mejor individuo a la clase ALPS.
 27. Al terminar el proceso se tendrá al mejor individuo en el atributo best de la clase ALPS.
 
-![Diagrama de secuencia del sistema.](img/DiagramasUML/SequenceDiagrams/SequenceDiagram_iteraciontres.png)
+![Diagrama de secuencias del sistema.](img/DiagramasUML/SequenceDiagrams/SequenceDiagram_iteraciontres.png)
 
 #### Visualización
 
@@ -339,7 +340,7 @@ Descripción(Escenario):
 2. El sistema devuelve la ruta del archivo PDB del par acoplado.
 3. El usuario cierra el mensaje y puede visualizar el par acoplado utilizando el visor de moléculas PyMOL.
 
-![Diagrama de secuencia para el caso de uso de visualización.](img/DiagramasUML3/SD_Vis.png)
+![Diagrama de secuencias para el caso de uso de visualización.](img/DiagramasUML3/SD_Vis.png)
 
 ### Diagrama de componentes
 1. Nombre del componente: DockingProblem
@@ -366,7 +367,7 @@ Descripción(Escenario):
   -Interfaces:
     * Parseo de archivos de entrada: Se obtendrá la información más relevante de los archivos de entrada mediante un procesamiento usando PDBParser.
 
-4. Nombre del componente: Gromacs
+4. Nombre del componente: GROMACS
   - Descripción: Programa externo usado para funciones de bioinformática.
   - Interfaces: 
     * Agregar hidrógenos: Mediante el programa externo gromacs se van a agregar hidrógenos que fueron pasados por alto en el archivo PDB.

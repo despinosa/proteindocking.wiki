@@ -98,6 +98,7 @@ Estima el ratio del avance de la solución.
 Inicia el proceso de solución.
 
 ##### Método `ALPS.setup`
+Constructor de la clase ALPS, configura los parámetros con los que correrá el algoritmo, y con los que se iniciará cada capa.
 
 #### `Chromosome`
 Chromosome son los individuos solución, es la abstracción en un arreglo de las propuestas de solución al problema. 
@@ -109,7 +110,7 @@ Define en cuándo se creó el individuo.
 Es la calificación otorgada al individuo. 
 
 ##### Método `fitness` 
-Define la función con la asigna al score.
+Define la función con la cual asigna el score.
 
 ##### Método `mutate` 
 Define como muta el individuo.
@@ -421,7 +422,7 @@ Descripción:
   -Interfaces:
     * Parseo de archivos de entrada: Se obtendrá la información más relevante de los archivos de entrada mediante un procesamiento usando PDBParser.
 
-4. Nombre del componente: Gromacs
+4. Nombre del componente: GROMACS
   - Descripción: Programa externo usado para funciones de bioinformática.
   - Interfaces: 
     * Agregar hidrógenos: Mediante el programa externo gromacs se van a agregar hidrógenos que fueron pasados por alto en el archivo PDB.

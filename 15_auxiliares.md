@@ -1,7 +1,9 @@
 # Herramientas auxiliares
-Existen importantes proyectos con años de presencia en el campo de la bioinformática que resultan útiles para el desarrollo de este trabajo. Con base en la investigación documental previa, se seleccionaron siguientes sistemas para integrarse en el proyecto como módulos externos o etapas previas de preprocesamiento. Cada uno de ellos fue probado a fin de asegurar el correcto funcionamiento y comprensión de los mismos. 
+Existen importantes proyectos con años de presencia en el campo de la bioinformática que resultan útiles para el desarrollo de este trabajo. Con base en la investigación documental previa, se seleccionaron siguientes sistemas para integrarse en el proyecto como módulos externos o etapas previas de preprocesamiento. Cada uno de ellos fue probado a fin de asegurar el 
+correcto funcionamiento y comprensión de los mismos. 
 
-## PyMOL
+## Actores secundarios
+### PyMOL
 PyMOL es un visor molecular de código abierto y auspiciado por usuarios, creado por Warren Lyford Delano y comercializado por Delano Scientific LLC, una compañía dedicada a la creación de herramientas accesibles universalmente para las comunidades científicas y educacionales. PyMOL es apropiado para producir imágenes 3D de alta calidad de moléculas pequeñas y de macromoléculas biológicas, como las proteínas.
 
 PyMOL cuenta con una licencia libre y gratuita para estudiantes y maestros.
@@ -10,8 +12,7 @@ PyMOL es una de las pocas herramientas de visualización de fuente abierta dispo
 
 Se usará como _front end_ del sistema de predicción de acoplamiento debido a su accesibilidad, tanto para el usuario final, como para el equipo de desarrollo, al ser software libre.
 
-
-### Pruebas
+#### Pruebas
 La utilidad de PyMOL es muy amplia. Su principal aplicación es la visualización de una biomolécula en 3D.
 
 ![Visualización simple de una proteina](img/PyMOL1.png)
@@ -32,14 +33,15 @@ Es fácil añadir aminoácidos para su visualización, como en el caso del ejemp
 
 ![Aminoacidos](img/PyMOL5.png)
 
-## GROMACS
+
+### GROMACS
 GROMACS simula dinámica molecular y ecuaciones Newtonianas para sistemas de cientos de millones de partículas. Está diseñado principalmente para moléculas como proteínas, lípidos y ácidos nucléicos que tienen muchas interacciones de uniones. 
 
 GROMACS tiene un rendimiento extremadamente alto comparado con otros programas gracias a las muchas optimizaciones que se han agregado al código, incluyendo la aceleración por hardware mediante OpenCL. [[@szilard15]]
 
 Este sistema se empleará para las simulaciones de dinámica molecular que se requieran en el desarrollo del proyecto. Será útil, una vez obtenida una propuesta de solución, para conocer la energía libre del complejo acoplado.
 
-### Flujo de trabajo
+#### Flujo de trabajo
 Como se ha mencionado previamente, el formato estándar para estructuras moleculares en tres dimensiones es PDB. GROMACS maneja diversos tipos de información en formatos tanto propios como comunes. El primer paso entonces en el flujo de trabajo es extraer la topología de la molécula de un archivo PDB mediante la herramienta `pdb2gmx`.
 
 Posteriormente se pasa a una etapa de preprocesado con `grompp`, donde se obtiene la representación interna de GROMACS a partir de la descripción de estructura y topología, además de una serie criterios como los límites geométricos, el esquema de corte y el tipo de campos de fuerza a manejar. Todas estas características se eligen caso a caso, ya que cada opción tiene sus ventajas y desventajas.
@@ -47,25 +49,12 @@ Posteriormente se pasa a una etapa de preprocesado con `grompp`, donde se obtien
 Partiendo de esta representación, es posible realizar diversas simulaciones de dinámica molecular. Para el presente trabajo es de paricular interés la simulación de minimización de energía.
 
 
-## LISE
-LISE es un servidor web y aplicación de escritorio con un nuevo método para la predicción de sitios de unión en proteínas. Se diferencia de un número de servidores disponibles actualmente para tales predicciones en dos aspectos. En primer lugar, en lugar de basarse en el conocimiento de estructuras de proteínas similares, la identificación de cavidades superficiales o estimación de la energía de enlace, LISE calcula una puntuación contando motivos geométricos extraídos de subestructuras de las redes de interacción de conexión átomos de la proteína y el ligando. Estos motivos de la red tienen en cuenta  propiedades espaciales y fisicoquímicas de los átomos de la proteína de la superficie a interactuar con el ligando. En segundo lugar, LISE ha sido probado más a fondo, con una base de datos no redundante con más de 2000 proteinas. [[@xie12]]
-
-La eficacia de LISE fue comparada como parte de su presentación con varios otros métodos de predicción de sitios de acoplamiento. Sus resultados se encontraron siempre arriba en la puntuación asignada, particularmente en la predicción del mejor sitio. [[@xie12]]
-
-Este software se ejecutará como una etapa previa al acoplamiento para determinar los puntos más probables de unión en la macromolécula y obtener el archivo PDB que los describa.
-
-## ATB
-Automated Topolody Builder(ATB) es un software que facilita la construcción de archivos que describen la topología de una biomolécula. Las aplicaciones pueden ser el estudio de ligandos y el cálculo de energía libre en complejos. Genera un archivo de topología ITP que es compatible con Gromacs, razón por la cuál se eligió.
-
-Requiere como entrada un archivo PDB que incluya todos los hidrógenos. [[@atb16]]
-
-
-## Biopython
+### Biopython
 Biopython es un conjunto de herramientas para bioinformática escritas en python por un grupo internacional de desarrolladores.
 
 Es un esfuerzo de colaboración para desarrollar librerías para el lunguaje python que se enfoca en las necesidades actuales y futuras de la bioinformática. Contiene clases que representan secuencias biológicas y secuencias de anotaciones. Es capaz de leer y escribir varios formatos. [[@cock09]]
 
-### Pruebas
+#### Pruebas
 En su versión de aplicación web, LISE recibe la molécula a analizar ya sea como un archivo de estructura en formato PDB o mediante una búsqueda usando el identificador de la molécula. Los resultados los devuelve en dos versiones: en tres cavidades como conjuntos de puntos y como una serie de 10 puntos representativos de las cavidades. Tras realizar el análisis, se muestran ambas representaciones en 3D en un applet JMol. Se ofrece también la opción de descargar el archivo PDB con los resultados añadidos como pseudoátomos.
 
 ![Visualización de las cavidades predecidas. A la izquierda se muestra el resultado como tres clústeres. A la derecha se limita a 10 puntos representativos. El coloreado de los resutados está en función de una valoración de cada posible cavidad.](img/lise.png)
@@ -87,3 +76,18 @@ HETATM    0  R   ClJ     9      33.000  18.000  23.000 100.00 13.46
 
 La designación `HETATM` corresponde una categoría de coordenadas químicas no estándar de acuerdo a la especificación del formato PDB. La segunda columna indica si se encuentra a hasta $4 \dot{A}$ del átomo más cercano de la molécula. La cuarta columna corresponde al clúster al que pertenece el punto característico. En la quinta columna se define un identificador para cada predicción. Las siguientes tres columnas son las coordenadas X, Y y Z, respectivamente, del punto. La novena columna es la distacia al átomo más cercano de la molécula. La última columna es la valoración de la predicción, siendo mejor valorada a mayor valor.
 
+
+
+## Externos
+### LISE
+LISE es un servidor web y aplicación de escritorio con un nuevo método para la predicción de sitios de unión en proteínas. Se diferencia de un número de servidores disponibles actualmente para tales predicciones en dos aspectos. En primer lugar, en lugar de basarse en el conocimiento de estructuras de proteínas similares, la identificación de cavidades superficiales o estimación de la energía de enlace, LISE calcula una puntuación contando motivos geométricos extraídos de subestructuras de las redes de interacción de conexión átomos de la proteína y el ligando. Estos motivos de la red tienen en cuenta  propiedades espaciales y fisicoquímicas de los átomos de la proteína de la superficie a interactuar con el ligando. En segundo lugar, LISE ha sido probado más a fondo, con una base de datos no redundante con más de 2000 proteinas. [[@xie12]]
+
+La eficacia de LISE fue comparada como parte de su presentación con varios otros métodos de predicción de sitios de acoplamiento. Sus resultados se encontraron siempre arriba en la puntuación asignada, particularmente en la predicción del mejor sitio. [[@xie12]]
+
+Este software se ejecutará como una etapa previa al acoplamiento para determinar los puntos más probables de unión en la macromolécula y obtener el archivo PDB que los describa.
+
+
+### ATB
+Automated Topolody Builder(ATB) es un software que facilita la construcción de archivos que describen la topología de una biomolécula. Las aplicaciones pueden ser el estudio de ligandos y el cálculo de energía libre en complejos. Genera un archivo de topología ITP que es compatible con Gromacs, razón por la cuál se eligió.
+
+Requiere como entrada un archivo PDB que incluya todos los hidrógenos. [[@atb16]]

@@ -1,4 +1,4 @@
-# Integración con PyMOL e interfaz de usuario
+# Iteración 3: Integración con PyMOL e interfaz de usuario
 ## Backlog
 1. Diseño de la arquitectura con la interfaz gráfica de usuario.
 2. Modelado de diseño: Actualización del diagrama de componentes.

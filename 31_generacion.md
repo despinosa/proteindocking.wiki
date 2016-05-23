@@ -1,4 +1,4 @@
-# Generación de predicciones de acoplamiento
+# Iteración 1: Generación de predicciones de acoplamiento
 ## Backlog
 1. Definición del algoritmo de búsqueda de cavidades posibles de la proteína.
 2. Definición y diseño del cromosoma a utilizar en el algoritmo genético con estructura de población en capas según edad.

@@ -41,7 +41,7 @@ Para definir la pertinencia de uno u otro método se tienen diferentes parámetr
 
 Otro aspecto importante a considerar es la complejidad en tiempo del método de seleccion que, en conjunto con el tamaño de la poblacion, determina el tiempo de ejecución del algoritmo y puede ser decisivo en la viabilidad de su uso. [[@goldberg91]]
 
-Para algunos métodos de selección es posible variar la presión [[@goldberg91]]
+Para algunos métodos de selección es posible variar la presión. [[@goldberg91]]
 
 De la literatura se conoce un análisis formal comparativo de los principales métodos de selección. A continuación se detallan los dos empleados en el presente trabajo.
 
@@ -67,19 +67,19 @@ El tiempo de _takeover_ para este caso también varía según la forma de la fun
 Una vez seleccionados los padres se procede a hacer la cruza de estos, esto consiste en el intercambio de material genético entre 2 cromosomas, esperando que el descendiente mejore la aptitud de sus padres. [[@arranz07]]
 
 ##### Cruza en un punto
-Los 2 cromosomas se cortan en un punto y se copia la información genética de uno de los padres desde el inicio hasta el punto de cruce y el resto se copia del otro progenitor.
+Los 2 cromosomas se cortan en un punto (como se puede ver en la figura \ref{cruza1}) y se copia la información genética de uno de los padres desde el inicio hasta el punto de cruce y el resto se copia del otro progenitor.
 
-![Cruza en un punto [[@arranz07]].](img/cruza1.PNG)
+![Cruza en un punto [[@arranz07]]. \label{cruza1}](img/cruza1.PNG)
 
 ##### Cruza en 2 puntos
-En este caso los padres se cortan en dos puntos. Se copiará al descendiente los genes de un cromosoma progenitor desde el principio hasta el primer punto de cruce, los genes del otro padre desde el primer punto de cruce hasta el segundo y del segundo punto de cruce hasta el final se copiará del primer progenitor.
+En este caso los padres se cortan en dos puntos. Como se muestra en la figura \ref{cruza2} se copiará al descendiente los genes de un cromosoma progenitor desde el principio hasta el primer punto de cruce, los genes del otro padre desde el primer punto de cruce hasta el segundo y del segundo punto de cruce hasta el final se copiará del primer progenitor.
 
-![Cruza en dos puntos [[@arranz07]].](img/cruza2.PNG)
+![Cruza en dos puntos [[@arranz07]]. \label{cruza2} ](img/cruza2.PNG)
 
 ##### Cruza uniforme
-Cada gen descendiente se obtiene de cualquiera de los padres de forma aleatoria. Una opción es generar un número aleatorio. Si este número supera cierto umbral se elegirá un padre determinado y si no lo supera se elige a otro. Otra opción es seleccionar una máscara. En caso de que el bit correspondiente a la máscara esté en uno, se copia el gen de un progenitor y en caso de que esté en cero se copia el gen de otro progenitor.
+Cada gen descendiente se obtiene de cualquiera de los padres de forma aleatoria (figura \ref{cruzauni} ). Una opción es generar un número aleatorio. Si este número supera cierto umbral se elegirá un padre determinado y si no lo supera se elige a otro. Otra opción es seleccionar una máscara. En caso de que el bit correspondiente a la máscara esté en uno, se copia el gen de un progenitor y en caso de que esté en cero se copia el gen de otro progenitor.
 
-![Cruza uniforme [[@arranz07]].](img/cruzauni.PNG)
+![Cruza uniforme [[@arranz07]]. \label{cruzauni} ](img/cruzauni.PNG)
 
 #### Mutación
 Tras el cruce, tiene lugar la mutación, esto previene a las soluciones de la población verse limitadas a un óptimo local. Consiste en modificar genes de manera aleatoria atendiendo a una probabilidad de mutación establecida anteriormente. Es necesaria para mantener la búsqueda de diversidad incluso cuando la población ya haya convergido a un óptimo. Sin embardo debe tenerse cuidado al eligir la probabilidad de mutación ya que si es demasiado alta se puede caer en el uso del algoritmo como una mera búsqueda aleatoria. [[@arranz07]]

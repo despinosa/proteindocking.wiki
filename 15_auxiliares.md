@@ -13,25 +13,25 @@ PyMOL es una de las pocas herramientas de visualización de fuente abierta dispo
 Se usará como _front end_ del sistema de predicción de acoplamiento debido a su accesibilidad, tanto para el usuario final, como para el equipo de desarrollo, al ser software libre.
 
 #### Pruebas
-La utilidad de PyMOL es muy amplia. Su principal aplicación es la visualización de una biomolécula en 3D.
+La utilidad de PyMOL es muy amplia. Su principal aplicación es la visualización de una biomolécula en 3D (figura \ref{pymol1}).
 
-![Visualización simple de una proteina](img/PyMOL1.png)
+![Visualización simple de una proteina. \label{pymol1}](img/PyMOL1.png)
 
-Se puede resaltar por colores el inicio y fin de una cadena.
+Como se puede ver en la figura \ref{pymol2} e puede resaltar por colores el inicio y fin de una cadena.
 
-![Inicio y fin de una cadena](img/PyMOL2.png)
+![Inicio y fin de una cadena. \label{pymol2} ](img/PyMOL2.png)
 
-O ver cada cadena de un diferente color.
+O ver cada cadena de un diferente color, como se ve en la figura \ref{pymol3} .
 
-![Resaltar por color las cadenas](img/PyMOL3.png)
+![Resaltar por color las cadenas. \label{pymol3} ](img/PyMOL3.png)
 
-También existe una opción para tomar una imagen de una molécula de alta resolución.
+También existe una opción para tomar una imagen de una molécula de alta resolución (figura \ref{pymol4}).
 
-![Molécula en alta resolución](img/PyMOL4.png)
+![Molécula en alta resolución. \label{pymol4} ](img/PyMOL4.png)
 
-Es fácil añadir aminoácidos para su visualización, como en el caso del ejemplo se añadieron la Isoleucina (`ile`) y el triptófano (`trp`).
+Es fácil añadir aminoácidos para su visualización, como en el caso del ejemplo se añadieron la Isoleucina (`ile`) y el triptófano (`trp`) (figura  \ref{pymol5}) .
 
-![Aminoacidos](img/PyMOL5.png)
+![Aminoacidos. \label{pymol5} ](img/PyMOL5.png)
 
 
 ### GROMACS
@@ -54,27 +54,6 @@ Biopython es un conjunto de herramientas para bioinformática escritas en python
 
 Es un esfuerzo de colaboración para desarrollar librerías para el lunguaje python que se enfoca en las necesidades actuales y futuras de la bioinformática. Contiene clases que representan secuencias biológicas y secuencias de anotaciones. Es capaz de leer y escribir varios formatos. [[@cock09]]
 
-#### Pruebas
-En su versión de aplicación web, LISE recibe la molécula a analizar ya sea como un archivo de estructura en formato PDB o mediante una búsqueda usando el identificador de la molécula. Los resultados los devuelve en dos versiones: en tres cavidades como conjuntos de puntos y como una serie de 10 puntos representativos de las cavidades. Tras realizar el análisis, se muestran ambas representaciones en 3D en un applet JMol. Se ofrece también la opción de descargar el archivo PDB con los resultados añadidos como pseudoátomos.
-
-![Visualización de las cavidades predecidas. A la izquierda se muestra el resultado como tres clústeres. A la derecha se limita a 10 puntos representativos. El coloreado de los resutados está en función de una valoración de cada posible cavidad.](img/lise.png)
-
-Para verificar el funcionamiento y la utilidad de la herramienta, se probó con la molécula de la ubiquitina, identificador '1UBQ'. Debido a que la intención es automatizar la prueba de sitios de unión, se considera más útil la representación como 10 puntos representativos, ya que evita la necesidad de un algoritmo de agrupación para delimitar cada cavidad o la exhaustiva tarea de probar cada punto de los clústeres como sitio posible de unión. Para el caso de esta proteína, la sección de anotaciones aportada por la herramienta queda como sigue.
-
-~~~
-HETATM    0  R   ClA     0      34.000  26.000  26.000 100.00 14.64
-HETATM    0  R   ClB     1      22.000  36.000  20.000 100.00 14.02
-HETATM    0  R   ClC     2      35.000  27.000   4.000 100.00 14.01
-HETATM    0  R   ClD     3      42.000  32.000  27.000 100.00 13.97
-HETATM    0  R   ClE     4      24.000  19.000  23.000 100.00 13.93
-HETATM    0  R   ClF     5      18.000  30.000  14.000 100.00 13.91
-HETATM    0  R   ClG     6      41.000  24.000  22.000 100.00 13.91
-HETATM    0  R   ClH     7      34.000  33.000  31.000 100.00 13.86
-HETATM    0  R   ClI     8      21.000  20.000   5.000 100.00 13.65
-HETATM    0  R   ClJ     9      33.000  18.000  23.000 100.00 13.46
-~~~
-
-La designación `HETATM` corresponde una categoría de coordenadas químicas no estándar de acuerdo a la especificación del formato PDB. La segunda columna indica si se encuentra a hasta $4 \dot{A}$ del átomo más cercano de la molécula. La cuarta columna corresponde al clúster al que pertenece el punto característico. En la quinta columna se define un identificador para cada predicción. Las siguientes tres columnas son las coordenadas X, Y y Z, respectivamente, del punto. La novena columna es la distacia al átomo más cercano de la molécula. La última columna es la valoración de la predicción, siendo mejor valorada a mayor valor.
 
 
 
@@ -86,8 +65,31 @@ La eficacia de LISE fue comparada como parte de su presentación con varios otro
 
 Este software se ejecutará como una etapa previa al acoplamiento para determinar los puntos más probables de unión en la macromolécula y obtener el archivo PDB que los describa.
 
+#### Pruebas
+En su versión de aplicación web, LISE recibe la molécula a analizar ya sea como un archivo de estructura en formato PDB o mediante una búsqueda usando el identificador de la molécula. Los resultados los devuelve en dos versiones: en tres cavidades como conjuntos de puntos y como una serie de 10 puntos representativos de las cavidades. Tras realizar el análisis, se muestran ambas representaciones en 3D en un applet JMol. Se ofrece también la opción de descargar el archivo PDB con los resultados añadidos como pseudoátomos (figura \ref{liseimg} ) .
+
+![Visualización de las cavidades predecidas. A la izquierda se muestra el resultado como tres clústeres. A la derecha se limita a 10 puntos representativos. El coloreado de los resutados está en función de una valoración de cada posible cavidad \label{liseimg} .](img/lise.png)
+
+Para verificar el funcionamiento y la utilidad de la herramienta, se probó con la molécula de la ubiquitina, identificador '1UBQ'. Debido a que la intención es automatizar la prueba de sitios de unión, se considera más útil la representación como 10 puntos representativos, ya que evita la necesidad de un algoritmo de agrupación para delimitar cada cavidad o la exhaustiva tarea de probar cada punto de los clústeres como sitio posible de unión. Para el caso de esta proteína, la sección de anotaciones aportada por la herramienta queda como sigue.
+
+~~~
+HETATM    0  R   ClA     0      34.000  26.000  26.000 99.99 14.64
+HETATM    0  R   ClB     1      22.000  36.000  20.000 99.99 14.02
+HETATM    0  R   ClC     2      35.000  27.000   4.000 99.99 14.01
+HETATM    0  R   ClD     3      42.000  32.000  27.000 99.99 13.97
+HETATM    0  R   ClE     4      24.000  19.000  23.000 99.99 13.93
+HETATM    0  R   ClF     5      18.000  30.000  14.000 99.99 13.91
+HETATM    0  R   ClG     6      41.000  24.000  22.000 99.99 13.91
+HETATM    0  R   ClH     7      34.000  33.000  31.000 99.99 13.86
+HETATM    0  R   ClI     8      21.000  20.000   5.000 99.99 13.65
+HETATM    0  R   ClJ     9      33.000  18.000  23.000 99.99 13.46
+~~~
+
+La designación `HETATM` corresponde una categoría de coordenadas químicas no estándar de acuerdo a la especificación del formato PDB. La segunda columna indica si se encuentra a hasta $4 \dot{A}$ del átomo más cercano de la molécula. La cuarta columna corresponde al clúster al que pertenece el punto característico. En la quinta columna se define un identificador para cada predicción. Las siguientes tres columnas son las coordenadas X, Y y Z, respectivamente, del punto. La novena columna es la distacia al átomo más cercano de la molécula. La última columna es la valoración de la predicción, siendo mejor valorada a mayor valor.
+
+
 
 ### ATB
-Automated Topolody Builder(ATB) es un software que facilita la construcción de archivos que describen la topología de una biomolécula. Las aplicaciones pueden ser el estudio de ligandos y el cálculo de energía libre en complejos. Genera un archivo de topología ITP que es compatible con Gromacs, razón por la cuál se eligió.
+Automated Topolody Builder(ATB) es un software que facilita la construcción de archivos que describen la topología de una biomolécula. Las aplicaciones pueden ser el estudio de ligandos y el cálculo de energía libre en complejos. Genera un archivo de topología ITP que es compatible con GROMACS, razón por la cuál se eligió.
 
 Requiere como entrada un archivo PDB que incluya todos los hidrógenos. [[@atb16]]

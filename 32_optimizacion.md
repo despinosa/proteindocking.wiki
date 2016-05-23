@@ -1,4 +1,4 @@
-# Valoración y optimización de soluciones
+# Iteración 2: Valoración y optimización de soluciones
 ## Backlog
 1. Diseño del cromosoma a utilizar en el algoritmo genético con estructura de población en capas según edad.
 2. Modelado de diseño: Actualización del diagrama de clases.

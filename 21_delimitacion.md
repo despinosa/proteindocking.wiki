@@ -78,10 +78,10 @@ Complejo acoplado
   ~ Para iniciar el acoplamiento el usuario deberá de especificar una ruta donde guardar el archivo del par acoplado.
 
 Archivo PDB de cavidades
-  ~ El archivo de las cavidades de la proteína deberá tener el mismo formato que los archivos de cavidades del software LISE.\ref{Herramientas-auxiliares}
+  ~ El archivo de las cavidades de la proteína deberá tener el mismo formato que los archivos de cavidades del software LISE, como se especifica en la sección \ref{lise} del presente trabajo.
 
 Archivo ITP
-  ~ Se necesitará el archivo de topología del ligando en formato ITP \ref{Herramientas-auxiliares}.
+  ~ Se necesitará el archivo de topología del ligando en formato ITP el cual tiene que venir con el formato como el que genera la herramienta ATB (seccion \ref{atb}).
 
 Archivo PDB de la proteína
   ~ El archivo PDB de la proteína deberá contener únicamente la información de la proteína.

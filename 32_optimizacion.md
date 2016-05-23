@@ -450,7 +450,9 @@ El problema de minimización está dado por:
 $$f(x) = -cos(x_1)cos(x_2) exp(-(x_1 - \pi)^2 - (x_2 - \pi)^2)$$
 $$\text{mínimo en} f(\pi, \pi) = -1$$
 
-![Gráfica de la función de Easom [[@easom15]].](img/easom.png)
+Y en la imagen \ref{graf_easom} se grafica la función.
+
+![Gráfica de la función de Easom [[@easom15]] \label{graf_easom} .](img/easom.png)
 
 En la imagen \ref{easom_prueba} se muestran los mejores individuos obtenidos por capa y al final el mejor individuo tiene una aptitud de -0.98. Se nota claramente cómo las soluciones van convergiendo hacia el óptimo global a pesar de que el espacio de búsqueda es amplio.
 
@@ -467,7 +469,9 @@ $$f(x_1 \cdots x_n) = 10n + \sum_{i=1}^n (x_i^2 -10cos(2\pi x_i))$$
 $$-5.12 \leq x_i \leq 5.12$$
 $$\text{mínimo en }f(0, \cdots, 0) = 0$$ 
 
-![Gráfica de la función de Rastrigin para dos variables [[@rastrigin15]].](img/rastrigin.png) 
+Y en la imagen \ref{graf_rastr} se grafica la función.
+
+![Gráfica de la función de Rastrigin para dos variables [[@rastrigin15]]. \label{graf_rastr} ](img/rastrigin.png) 
 
 En la imagen \ref{rastrigin_prueba} se aprecian los mejores individuos de cada iteración. Se aprecia claramente cómo las soluciones van convergiendo rapidamente hacia el óptimo global y al final de la ejecución el mejor individuo tiene una aptitud de 0.79.
 

@@ -415,7 +415,7 @@ Descripción:
 2. Nombre del componente: ALPS
   - Descripción: Son las clases ALPS, Chromosome y ALPSLayer. Son la parte de la solución que implementan el algoritmo ALPS.
   - Interfaces:
-    * Se conecta mediante ALPSDocking al componenete DockingProblem.
+    * Se conecta mediante ALPSDocking al componente DockingProblem.
 
 3. Nombre del componente: PDBParser
   - Descripción: Función de la librería Biopython que extrae información relevante de los archivos PDB de entrada.

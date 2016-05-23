@@ -81,7 +81,7 @@ Archivo PDB de cavidades
   ~ El archivo de las cavidades de la proteína deberá tener el mismo formato que los archivos de cavidades del software LISE, como se especifica en la sección \ref{lise} del presente trabajo.
 
 Archivo ITP
-  ~ Se necesitará el archivo de topología del ligando en formato ITP el cual tiene que venir con el formato como el que genera la herramienta ATB (seccion \ref{atb}).
+  ~ Se necesitará el archivo de topología del ligando en formato ITP el cual tiene que venir con el formato como el que genera la herramienta ATB (sección \ref{atb}).
 
 Archivo PDB de la proteína
   ~ El archivo PDB de la proteína deberá contener únicamente la información de la proteína.

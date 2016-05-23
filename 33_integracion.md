@@ -384,23 +384,33 @@ Descripción(Escenario):
 ![Diagrama de componentes del sistema.](img/DiagramasUML3/ComponentDiagram1.png)
 
 ## Pruebas
-### 3ptb
+Para probar la versión final del proyecto se utilizaron casos de estudio conocidos y publicados por expertos en el área. Se ejecutó el algoritmo 10 veces y se tomó el promedio de las ejecuciones para cada uno los casos con una misma configuración del algoritmo, la cual sigue.
 
+- 4 capas de ALPS.
+- Esquema de edad de Fibonacci (seccion \ref{esquemas-de-edad})
+- Tamaño de población de 35 individuos
+- Factor de mutación de 0.1
+- Tasa de cruza de 0.8
+- Número máximo de 25 generaciones.
+
+### Tripsina en complejo con inhibidor
 #### Tripsina
-La tripsina es una enzima peptidasa que rompe enlaces peptídicos de las proteínas mediante hidrólisis para formar péptidos de menor tamaño y aminoácidos. Se produce en el páncreas y se secreta en el duodeno, donde es esencial para la digestión. La activación de la tripsina puede dar lugar a una serie de acontencimientos que causan pancreatíca auto-digestión, lo que resulta en pancreatitis.
+La tripsina es una enzima peptidasa que rompe enlaces peptídicos de las proteínas mediante hidrólisis para formar péptidos de menor tamaño y aminoácidos. Se produce en el páncreas y se secreta en el duodeno, donde es esencial para la digestión. La activación de la tripsina puede dar lugar a una serie de acontencimientos que causan autodigestión pancreatíca, lo que resulta en pancreatitis.
 
 #### Benzamidina
-La Benzamidina es un inhibidor reversible de la tripsina, y también es usado como ligando en la cristalografía de proteínas para evitar la degradación de la proteína de interés.
+La benzamidina es un inhibidor reversible de la tripsina, y también es usado como ligando en la cristalografía de proteínas para evitar la degradación de la proteína de interés.
 
-Ejecutamos la versión final del proyecto utilizando como archivos de entrada dicho caso de estudio. La configuración del algoritmo fue la siguiente: 
-  ~ Se utilizaron 7 capas, con un esquema de envejecimiento fibonacci, tamaño de población de 35 individuos, factor de mutación de 0.1, tasa de cruza de 0.8 y un número máximo de 50 generaciones.
+El par acoplado lo podemos ver en la figura \ref{rslt-3ptb}. Las líneas rosas son la proteína y también podemos ver dos estructuras con un anillo de benceno. La estructura de color violeta es el ligando del complejo `3ptb` (identficador del PDB (sección \ref{pdb})); la estructura de color verde es la posición de ligando propuesto por nuestro sistema. Al calcular el valor RMSD (raíz de la desviación media al cuadrado, métrica estadística de desviación) del par acoplado resultante con el complejo 3ptb obtuvimos un valor de 0.005, se puede ver en la figura \ref{rms-3ptb}.
 
-El par acoplado lo podemos ver en la figura \ref{casoestudio}. Las líneas rosas son la proteína y también podemos ver dos estructuras con un anillo de benceno. La estructura de color violeta es el ligando del complejo 3ptb, el cual se puede encontrar en la siguiente liga: http://www.rcsb.org/pdb/explore/explore.do?structureId=3ptb, la estructura de color verde es la posición de ligando propuesto por nuestro sistema. Al calcular el valor RMS (root-mean-square deviation) del par acoplado resultante con el complejo 3ptb obtuvimos un valor de 0.005, podemos verlo en la figura \ref{rms}
+![Valor RMS calculado con PyMOL.\label{rms-3ptb}](img/casoestudio_3ptb_rmsd.png)
 
-![Valor RMS calculado con PyMOL\label{rms}](img/casoestudio_3ptb_rmsd.png)
+![Resultado del caso de estudio `3ptb`.\label{rslt-3ptb}](img/casoestudio_3ptb.png)
 
-![Resultado del caso de estudio 3ptb\label{casoestudio}](img/casoestudio_3ptb.png)
+En la figura \ref{plot-3ptb} se aprecia el resultado del promedio de 10 ejecuciones del algoritmo, con un máximo de 25 generaciones cada una. Podemos ver como va evolucionando el mejor individuo de la población, hasta converger en la generación 21, donde deja de cambiar dicho individuo.
 
-En la figura \ref{grafica3ptb} podemos ver el resultado del promedio de 9 ejecuciones del algoritmo, con un máximo de 25 generaciones cada una. Podemos ver como va evolucionando el mejor individuo de la población, hasta converger en la generación 21, donde deja de cambiar dicho individuo.
+![Gráfica de convergencia para el caso de estudio `3ptb`.\label{plot-3ptb}](img/grafica3ptb.png)
 
-![Gráfica de convergencia para el caso de estudio 3ptb\label{grafica3ptb}](img/grafica3ptb.png)
+### Proteasa del VIH en complejo con inhibidor
+
+
+### Trasportador de dopamina acoplado a cocaína

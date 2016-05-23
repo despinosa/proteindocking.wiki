@@ -71,6 +71,9 @@ $$\mathrm{n}_\mathrm{torneo} = exp(\frac{\ln n_\mathrm{pob} + \ln(\ln n_\mathrm{
 ### Reemplazo
 De los métodos de reemplazo definidos, se optó por el propuesto, $\lambda + q \mu$. Se ocupa el parámetro del algoritmo genético `mating_rate`, que define la taza de cruza al crear una población nueva. Se toma que $q = 1 - \mathrm{taza}_\mathrm{cruza}$.
 
+## Esquemas de edad
+
+
 
 ## Detalles técnicos
 El sistema hace un uso intensivo de operaciones entrada/salida para comunicarse con la herramienta auxiliar GROMACS. Trabaja en el directorio temporal del sistema operativo, que puede ser modificado facilmente por el usuario. Se recomienda encarecidamente considerar el uso de un disco virtual en memoria RAM, como `tmpfs` en Linux/GNU o su equivalente. En el manual de usuario se detallan instrucciones de cómo configurar esto. Se aseguró que existen alternativas para los sistemas operativos Windows, OS X y Linux/GNU.

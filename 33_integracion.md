@@ -82,8 +82,8 @@ Inicia el proceso de solución.
 ##### Método `ALPS.setup`
 Constructor de la clase ALPS, configura los parámetros con los que correrá el algoritmo, y con los que se iniciará cada capa.
 
-#### `Chromosome`
-Chromosome son los individuos solución, es la abstracción en un arreglo de las propuestas de solución al problema. 
+#### Clase `Chromosome`
+Los objetos `Chromosome` son los individuos solución; es la abstracción en un arreglo de las propuestas de solución al problema. 
 
 ##### Atributo `birth` 
 Define en cuándo se creó el individuo. 
@@ -99,6 +99,7 @@ Define como muta el individuo.
 
 #### Clase `ALPS`
 ALPS es una clase abstracta. ALPS es el algoritmo genético que se dedicará a explorar el espacio de soluciones en busca de la mejor.
+
 ##### Atributo `pop_size` 
 Es el tamaño de la población.
 
@@ -270,10 +271,10 @@ Agrega hidrógenos a una estructura.
 Devuelve la energía libre del sistema.
 
 #### Clase `GUI`
-  ~ Es la clase que instanciará el software PyMOL, la cual se encargará de mandar señales a algunos módulos del sistema para que se ejecuten. Contiene varios widgets como Labels, Texts, Buttons y Progress bar característicos de Tkinter, hereda de la clase Toplevel, y se le pasa un parámetro master.root, el cual será la ventana principal de PyMOL, contiene un método para sincronizar el módulo de acoplamiento con la barra de progreso del sistema, ya que se correran en diferentes hilos, de esta manera mostramos cuánto a avanzado el proceso de acoplamiento. 
+Es la clase que instanciará el software PyMOL, la cual se encargará de mandar señales a algunos módulos del sistema para que se ejecuten. Contiene varios widgets como Labels, Texts, Buttons y Progress bar característicos de Tkinter, hereda de la clase Toplevel, y se le pasa un parámetro master.root, el cual será la ventana principal de PyMOL, contiene un método para sincronizar el módulo de acoplamiento con la barra de progreso del sistema, ya que se correran en diferentes hilos, de esta manera mostramos cuánto a avanzado el proceso de acoplamiento. 
 
 #### Clase `ALPSMain`
-  ~ Es la clase que se correrá en un hilo por separado, al recibir la señal de la interfaz gráfica de usuario, únicamente se encargará de instanciar a la clase ALPSDocking y correr el método correspondiente para iniciar el acoplamiento, recibirá la ruta absoluta de los archivos necesarios para acoplar, la ruta donde se escribirá el archivo de salida y el campo de fuerza que se utilizará. También recibirá la cola para sincronizar el proceso de acoplamiento con la barra de progreso de la interfaz gráfica.
+Es la clase que se correrá en un hilo por separado, al recibir la señal de la interfaz gráfica de usuario, únicamente se encargará de instanciar a la clase ALPSDocking y correr el método correspondiente para iniciar el acoplamiento, recibirá la ruta absoluta de los archivos necesarios para acoplar, la ruta donde se escribirá el archivo de salida y el campo de fuerza que se utilizará. También recibirá la cola para sincronizar el proceso de acoplamiento con la barra de progreso de la interfaz gráfica.
 
 ![Diagrama de clases del sistema.](img/DiagramasUML/ClassDiagram/clases_tercerait.png)
 

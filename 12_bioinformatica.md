@@ -9,15 +9,15 @@ Un reto importante para la comunidad de la bioinformática ha sido la adquisici�
 ### Estructuras tridimensionales
 En bioinformática es común que se requiera ubicar precisamente la posición de cada uno de los átomos de las biomoléculas estudiadas. Esta información es usualmente la que determina la función de la proteína, lo que implica que comprende la mayor parte del conocimiento que se tiene sobre una molécula. Existen dos principales maneras de realizar esto:
 
-1. Coordenadas cartesianas $(x, y, z)$: Definir las coordenadas cartesianas de todos los átomos presentes. \ref{etano_xyz}
+1. Coordenadas cartesianas $(x, y, z)$: Definir las coordenadas cartesianas de todos los átomos presentes (figura \ref{etano-xyz}).
 
-2. Coordenadas internas: En estas la posición del átomo es descrita de manera relativa en cómo está posicionada a los demás átomos. Dichas coordenadas usualmente son escritas como una matriz-Z (_Z-matrix_). La matriz-Z contiene una línea por cada átomo en el sistema. \ref{etanol_matriz}
+2. Coordenadas internas: En estas la posición del átomo es descrita de manera relativa en cómo está posicionada a los demás átomos. Dichas coordenadas usualmente son escritas como una matriz-Z (_Z-matrix_). La matriz-Z contiene una línea por cada átomo en el sistema (figura \ref{etanol-matriz}).
 
-![Conformación alternada del etano [[@leach01]]. \label{etano_xyz}](img/etano.png)
+![Conformación alternada del etano [[@leach01]]. \label{etano-xyz}](img/etano.png)
 
 Las coordenadas internas quedarían de la siguiente manera.
 
-![Matriz-Z para la molécula de etano [[@leach01]]. \label{etanol_matriZ}](img/matriz.png)
+![Matriz-Z para la molécula de etano [[@leach01]]. \label{etanol-matriz}](img/matriz.png)
 
 En la primera línea de la matriz-Z se define el átomo 1, que es un átomo de carbono. El átomo número 2 es también un átomo de carbono, el cual se encuentra a $1.54 \dot{A}$, donde $1 \dot{A} = 10^{-10} m = 100 pm$ (ésta unidad es muy conveniente ya que la mayoría de los enlaces son de orden $1-2 \dot{A}$), del primer átomo (esto se puede ver en las columnas 3 y 4). El tercer átomo es un átomo de hidrógeno que está unido al primer átomo con una distancia de enlace de $1 \dot{A}$. El ángulo formado por los átomos 2-1-3 es de $109.5º$, esta información se puede ver en la quinta y sexta columna. El cuarto átomo es uno de hidrógeno y está a una distancia de $1 \dot{A}$ del segundo átomo, el ángulo que se forma entre los átomos 4-2-1-3 es de $180º$. Todos los átomos en este caso, excepto por los primeros 3 tienen 3 coordenadas internas, las cuales son:
 

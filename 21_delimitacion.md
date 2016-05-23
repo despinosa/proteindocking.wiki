@@ -50,7 +50,7 @@ Universalidad
 
 #### Requerimientos de usabilidad
 Portabilidad
-  ~ Funcionará íntegramente en cualquier plataforma que soporte python y tenga instalado GROMACS.
+  ~ Funcionará íntegramente en cualquier plataforma que soporte en su totalidad a las dependencias, particularmente Python y GROMACS.
 
 Consistencia
   ~ Donde aplique, se adoptarán las convenciones ya esperadas de interfaz de usuario para mejorar la experiencia de uso. Por ejemplo, el ícono de diskette sirve para guardar, y otros íconos con los que el usuario ya está familiarizado.
@@ -78,7 +78,7 @@ Los archivos que se cargarán en el sistema únicamente pueden ser de tipo PDB e
 Para iniciar el acoplamiento el usuario deberá de especificar una ruta donde guardar el archivo del par acoplado.
 
 ### Archivo PDB de cavidades
-El archivo de las cavidades de la proteína deberá tener el mismo formato que los archivos de cavidades del software LISE, como se especifica en la sección \ref{lise} del presente trabajo.
+El archivo de las cavidades de la proteína deberá tener el mismo formato que los archivos de cavidades del software LISE, como se especifica en la sección \ref{lise}.
 
 ### Archivo ITP
 Se necesitará el archivo de topología del ligando en formato ITP el cual tiene que venir con el formato como el que genera la herramienta ATB (sección \ref{atb}).

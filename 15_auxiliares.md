@@ -90,6 +90,6 @@ La designación `HETATM` corresponde una categoría de coordenadas químicas no 
 
 
 ### ATB
-Automated Topolody Builder(ATB) es un software web que facilita la construcción de archivos que describen la topología de una biomolécula. Las aplicaciones pueden ser el estudio de ligandos y el cálculo de energía libre en complejos. Genera un archivo de topología ITP que es compatible con GROMACS, razón por la cuál se eligió.
+Automated Topolody Builder (ATB) es un software web que facilita la construcción de archivos que describen la topología de una biomolécula. Las aplicaciones pueden ser el estudio de ligandos y el cálculo de energía libre en complejos. Genera un archivo de topología ITP que es compatible con GROMACS, razón por la cuál se eligió.
 
 Requiere como entrada un archivo PDB que incluya todos los hidrógenos. [[@atb16]]

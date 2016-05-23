@@ -103,8 +103,8 @@ Inicia el proceso de solución.
 ##### Método `ALPS.setup`
 Constructor de la clase ALPS, configura los parámetros con los que correrá el algoritmo, y con los que se iniciará cada capa.
 
-#### `Chromosome`
-Chromosome son los individuos solución, es la abstracción en un arreglo de las propuestas de solución al problema. 
+#### Clase `Chromosome`
+Los objetos `Chromosome` son los individuos solución; es la abstracción en un arreglo de las propuestas de solución al problema. 
 
 ##### Atributo `birth` 
 Define en cuándo se creó el individuo. 

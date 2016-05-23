@@ -15,41 +15,42 @@
 ### Diagrama de clases
 Figura \ref{clases_it1}.
 
-`Molecule`
-  ~ Representación interna de una molécula. Corresponde a la estructura descrita en el archivo PDB `pdb_file`. Se compone de estructuras secundarias `SecStructure` organizadas en una colección por definir.
+#### Clase `Molecule`
+Representación interna de una molécula. Corresponde a la estructura descrita en el archivo PDB `pdb_file`. Se compone de estructuras secundarias `SecStructure` organizadas en una colección por definir.
 
-`Protein`
-  ~ Molécula de tipo proteína. Es una especialización de `Molecule` que corresponde a la macromolécula a donde se acoplará el ligando. Añade una lista de sus cavidades en `cavities`.
+#### Clase `Protein`
+Molécula de tipo proteína. Es una especialización de `Molecule` que corresponde a la macromolécula a donde se acoplará el ligando. Añade una lista de sus cavidades en `cavities`.
 
-`Ligand`
-  ~ Molécula de tipo ligando. Es una especialización de `Molecule` que corresponde al ligando que se va a acoplar a la proteína. Añade una estructura alternativa `alternate_structure`, donde se guardarán las coordenadas del modo normal que se va a analizar.
+#### Clase `Ligand`
+Molécula de tipo ligando. Es una especialización de `Molecule` que corresponde al ligando que se va a acoplar a la proteína. Añade una estructura alternativa `alternate_structure`, donde se guardarán las coordenadas del modo normal que se va a analizar.
 
-`SecondaryStructure`
-  ~ Estructura secundaria de las que se compone una molécula. Puede ser de los tipo `type`: 'Helix', 'Sheet' o 'Joint'. Tiene una lista de los residuos que la componen en `residue_chain` y unas coordenadas del punto donde termina `ending_point`. Además tiene una relación con las estructuras anterior en la cadena de la molécula en `prev_structure`.
+#### Clase `SecondaryStructure`
+Estructura secundaria de las que se compone una molécula. Puede ser de los tipo `type`: 'Helix', 'Sheet' o 'Joint'. Tiene una lista de los residuos que la componen en `residue_chain` y unas coordenadas del punto donde termina `ending_point`. Además tiene una relación con las estructuras anterior en la cadena de la molécula en `prev_structure`.
 
-`PDBParser`
-  ~ Analizador de archivos PDB. Sirve para obtener el objeto `Molecule` descrito en el archivo de estructura PDB `pdb_file`; será `Protein` o `Ligand` de acuerdo al valor en `type`. Lanza una excepción `ValueError` si falla la verificación de la regla de negocio _Archivos PDB_.
+#### Clase `PDBParser`
+Analizador de archivos PDB. Sirve para obtener el objeto `Molecule` descrito en el archivo de estructura PDB `pdb_file`; será `Protein` o `Ligand` de acuerdo al valor en `type`. Lanza una excepción `ValueError` si falla la verificación de la regla de negocio _Archivos PDB_.
 
-`Complex`
-  ~ Complejo proteína-ligando característico del acoplamiento a predecir. Define el problema de acoplamiento y, tras la ejecución del algoritmo de predicción, su solución. Cuando recibe la señal correspondiente, carga una molécula con `load_molecule`, empleando un analizador `PDBParser`. Realiza el análisis previo a la predicción en `analyze_molecules`, i.e. el análisis de cavidades para la proteína y de modos normales para el ligando. Tras la ejecución del algoritmo de acoplamiento, contiene el archivo PDB del complejo acoplado en `pdb_file`.
+#### Clase `Complex`
+Complejo proteína-ligando característico del acoplamiento a predecir. Define el problema de acoplamiento y, tras la ejecución del algoritmo de predicción, su solución. Cuando recibe la señal correspondiente, carga una molécula con `load_molecule`, empleando un analizador `PDBParser`. Realiza el análisis previo a la predicción en `analyze_molecules`, i.e. el análisis de cavidades para la proteína y de modos normales para el ligando. Tras la ejecución del algoritmo de acoplamiento, contiene el archivo PDB del complejo acoplado en `pdb_file`.
 
-_`DockingAlgorithm`_
-  ~ Algoritmo abstracto de predicción de acoplamiento. Define las características esperadas del método de predicción de acoplamiento, consiguiendo una abstracción de la implementación del algoritmo de optimización. Contiene la definición de la codificación `encoding` a utilizar en el algoritmo de optimización y la función objetivo `scoring`. Es una especialización de `Thread`, de modo que el algoritmo de optimización se ejecute como hilo. Estima el progreso de la optimización en `estimate_progress`. Recibe las señales para iniciar el acoplamiento y mostrar el progreso y envía la señal de acoplamiento terminado.
+#### Clase _`DockingAlgorithm`_
+Algoritmo abstracto de predicción de acoplamiento. Define las características esperadas del método de predicción de acoplamiento, consiguiendo una abstracción de la implementación del algoritmo de optimización. Contiene la definición de la codificación `encoding` a utilizar en el algoritmo de optimización y la función objetivo `scoring`. Es una especialización de `Thread`, de modo que el algoritmo de optimización se ejecute como hilo. Estima el progreso de la optimización en `estimate_progress`. Recibe las señales para iniciar el acoplamiento y mostrar el progreso y envía la señal de acoplamiento terminado.
 
-`ALPS`
-  ~ Implementación del algoritmo de predicción usando un algoritmo genético con población separada en capas de edad. Se compone de una serie de capas de edad `layers`, donde se ejecutan las rutinas del algoritmo genético. Genera las capas de edad en `generate_layers` y las redistribuye en `distribute_layers`.
+#### Clase `ALPS`
+Implementación del algoritmo de predicción usando un algoritmo genético con población separada en capas de edad. Se compone de una serie de capas de edad `layers`, donde se ejecutan las rutinas del algoritmo genético. Genera las capas de edad en `generate_layers` y las redistribuye en `distribute_layers`.
 
-`ALPSLayer`
-  ~ Capa de edad de ALPS. Se compone de una colección `population` de cromosomas con un rango de edad limitado por `max_age`. Crea una nueva generación del algoritmo genético con `new_generation` para después seleccionar los más aptos con `perform_selection`. Se relaciona con la siguiente capa de edad `next_layer` para distribuir los individuos que excedan la edad límite en con `distribute_population`.
+#### Clase `ALPSLayer`
+Capa de edad de ALPS. Se compone de una colección `population` de cromosomas con un rango de edad limitado por `max_age`. Crea una nueva generación del algoritmo genético con `new_generation` para después seleccionar los más aptos con `perform_selection`. Se relaciona con la siguiente capa de edad `next_layer` para distribuir los individuos que excedan la edad límite en con `distribute_population`.
 
-`Chromosome`
-  ~ Cromosoma del algoritmo genético. Es una especialización de `numpy.array`, añadiendo una puntuación de la solución `score`, así como el método de obtenerla en `scoring`. Puede mutar con `mutate` durante la ejecución del algoritmo genético y su edad `age` requerida para el algoritmo ALPS.
+#### Clase `Chromosome`
+Cromosoma del algoritmo genético. Es una especialización de `numpy.array`, añadiendo una puntuación de la solución `score`, así como el método de obtenerla en `scoring`. Puede mutar con `mutate` durante la ejecución del algoritmo genético y su edad `age` requerida para el algoritmo ALPS.
 
 ![Diagrama de clases del sistema. \label{clases_it1}](img/DiagramasUML/ClassDiagram/clases.png)
 
 
 ### Diagramas de actividades
 Figura \ref{ac_diag_gral_it1}.
+
 Descripción:
 
 1. El usuario tiene que cargar, mediante la interfaz gráfica integrada a PyMOL un archivo PDB del ligando y de la proteína a acoplar.

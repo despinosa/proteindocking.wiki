@@ -394,7 +394,7 @@ Para probar la versión final del proyecto se utilizaron casos de estudio conoci
 - Tasa de cruza de 0.8
 - Número máximo de 25 generaciones.
 
-### Tripsina en complejo con inhibidor
+### Tripsina en complejo con inhibidor (3PTB)
 #### Tripsina
 La tripsina es una enzima peptidasa que rompe enlaces peptídicos de las proteínas mediante hidrólisis para formar péptidos de menor tamaño y aminoácidos. Se produce en el páncreas y se secreta en el duodeno, donde es esencial para la digestión. La activación de la tripsina puede dar lugar a una serie de acontencimientos que causan autodigestión pancreatíca, lo que resulta en pancreatitis.
 
@@ -405,14 +405,35 @@ El par acoplado se puede observar en la figura \ref{rslt-3ptb}. Las líneas rosa
 
 ![Valor RMS calculado con PyMOL.\label{rms-3ptb}](img/casoestudio_3ptb_rmsd.png)
 
-![Resultado del caso de estudio 3PTB.\label{rslt-3ptb}](img/casoestudio_3ptb.png)
+![Resultado del caso de prueba 3PTB.\label{rslt-3ptb}](img/casoestudio_3ptb.png)
 
 En la figura \ref{plot-3ptb} se aprecia el resultado del promedio de 10 ejecuciones del algoritmo, con un máximo de 25 generaciones cada una. Se puede ver como va evolucionando el mejor individuo de la población, hasta converger en la generación 21, donde deja de evolucionar.
 
-![Gráfica de convergencia para el caso de estudio 3PTB.\label{plot-3ptb}](img/grafica3ptb.png)
+![Gráfica de convergencia para el caso de prueba 3PTB.\label{plot-3ptb}](img/grafica3ptb.png)
+
+### Transferasa con riboflavina (1NB9)
+#### Transferasa
+Una transferasa es una enzima que cataliza la transferencia de un grupo funcional, por ejemplo un metilo o un grupo fosfato, de una molécula donadora a otra aceptora.
+
+#### Riboflavina
+La riboflavina es una vitamina B. Se puede encontrar en ciertos alimentos como la leche, la carne, los huevos, las nueces, la harina enriquecida y las verduras de color verde. La riboflavina es utilizada para la prevención de bajos niveles de riboflavina (deficiencia de riboflavina), para el cáncer cervical y los dolores de cabeza de migraña.
+
+En la figura \ref{plot-1nb9} podemos ver la evolución del mejor individuo a lo largo de 20 generaciones, alrededor de la generación 13, llegamos al resultado deseado, ya que converge llegando a la estructura que ocurre en la naturaleza. También podemos ver la convergencia para el caso de prueba 4PH9 llegando al resultado deseado en ejecuciones de 25 generaciones, como podemos ver en la figura \ref{plot-4ph9}.
+
+![Gráfica de convergencia para el caso de prueba 1NB9.\label{plot-1nb9}](img/grafica1nb9.png)
+
+### Ciclooxigenasa con ibuprofeno (4PH9)
+
+#### Ciclooxigenasa
+La Ciclooxigenasa (COX) o prostaglandina-endoperóxido sintasa, es una enzima que permite al organismo producir unas sustancias llamadas prostaglandinas a partir del ácido araquidónico. Tiene como función mediar en los procesos de inflamación y en la señalización por prostanoides. La COX-2 se expresa tras inducción inflamatoria, aunque es constitutiva en SNC y riñón.
+
+#### Ibuprofeno
+El ibuprofeno es un antiinflamatorio no esteroideo (AINE), utilizado frecuentemente como antipirético y para el alivio sintomático del dolor de cabeza (cefalea), dolor dental (odontalgia), dolor muscular o mialgia, molestias de la menstruación (dismenorrea), dolor neurológico de carácter leve y dolor postquirúrgico. También se usa para tratar cuadros inflamatorios, como los que se presentan en artritis, artritis reumatoide (AR) y artritis gotosa.
+
+![Gráfica de convergencia para el caso de prueba 4PH9.\label{plot-4ph9}](img/grafica4ph9.png)
 
 
-### Proteasa del VIH en complejo con inhibidor
+### Proteasa del VIH en complejo con inhibidor (1EC3)
 #### Proteasa
 Una proteasa es cualquier enzima que comienza el catabolismo por hidrólisis de los enlaces péptidos que unen a los aminoácidos en una cadena. Algunos viruses expresan su genoma completo en una proteína y usan una proteasa para unirla a unidades funcionales del huésped.
 
@@ -421,4 +442,4 @@ Un inhibidor de enzimas es una molécula que se une a una enzima y decrementa su
 
 El par acoplado devuelto por el sistema se observa en color verde en la figura \ref{rslt-1ec3}, junto con el resultado esperado del complejo 1EC3, en color morado. Es claro que el sistema para este caso no arrojó el resultado ideal. Esto se puede atribuir al hecho de que el ligando es muy largo y ocupa el espacio de dos cavidades. Aunque es un caso previsible, el sistema no considera esta posibilidad y requiere un análisis manual previo de las cavidades proveidas.
 
-![Resultado del caso de estudio 1EC3.\label{rslt-1ec3}](img/casoestudio_1ec3.png)
+![Resultado del caso de prueba 1EC3.\label{rslt-1ec3}](img/casoestudio_1ec3.png)

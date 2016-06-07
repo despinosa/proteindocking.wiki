@@ -158,7 +158,7 @@ Descripción(Escenario):
 
 
 ### Diagrama de componentes
-Figura \ref{componentes_it1}
+Figura \ref{componentes_it1}.
 
 1. Nombre del componente: PyMOL
   - Descripción: En el software libre PyMOL implementaremos los métodos necesarios para integrar nuestro sistema.
@@ -191,4 +191,56 @@ Figura \ref{componentes_it1}
   * Puertos:
     + numpy: Se empleará un paquete de Python comúnmente usado en cómputo científico llamado numpy. El cual ofrece un gran número de funciones matemáticas y mayor soporte para arreglos multi-dimensionales.
 
-![Diagrama de componentes del sistema.\{componentes_it1} ](img/DiagramasUML/ComponentDiagram/ComponentDiagram_v1.png)
+![Diagrama de componentes del sistema. \label{componentes_it1}](img/DiagramasUML/ComponentDiagram/ComponentDiagram_v1.png)
+
+
+
+## Notas de implementación
+El módulo `docking` contiene la representación interna de un problema de acoplamiento, así como sus soluciones posibles y una interfaz a la herramienta auxiliar GROMACS.
+
+Como se ha visto anteriormente, el problema de acoplamiento molecular suele verse como un problema de optimización exploratoria en un espacio de 5 dimensiones reales. Tres de ellas corresponden a una traslación de una molécula respecto a la otra, mientras que las otras dos a la rotación relativa que presentan respecto a un punto de referencia.
+
+Para el sistema del presente trabajo se tiene como descripción del problema las estructuras atómicas de las moléculas a acoplar y una serie de cavidades de la proteína. Toda esta información se emplea en la representación del problema y su solución.
+
+Las cavidades provistas por la herramienta auxiliar LISE contienen, además de las coordenadas de cada una, una distancia al átomo más cercano de la proteína y una puntuación de la cavidad. A partir de las puntuaciones de las cavidades se construye una ruleta de selección para determinar la cavidad a probar en una solución propuesta. La distancia al átomo más cercano se ocupa como distancia máxima al centro de la cavidad a la que se explorará por soluciones.
+
+### Codificación del arreglo
+El problema se codifica en un arreglo de 6 dimensiones reales, representadas como `float`, con precisión sencilla. El estándar de precisión sencilla es de 4 bytes, lo que daría un total de $(2^{32})^6 \approx 6.277 \cdot 10^{57}$ combinaciones posibles. Como se vio anteriormente, el algoritmo se probó con una versión de la función de Rastregin con exactamente la misma codificación con buenos resultados. Más importante, esta precisión permite explorar una amplia gama de posibles soluciones, a la vez que manitene el uso de memoria en apenas 24 bytes por individuo.
+
+A pesar de tener una posición más que la codificación más intuitiva, esto permite una búsqueda más limitada a las posiciones más probables de tener una mejor solución. Debido a que esta posición se mapea a un conjunto pequeño de cavidades candidatas, en realidad las soluciones posibles se reducen a $n_{cavs} \cdot (2^{32})^5 \approx 1.461 \cdot 10^{48} n_\mathrm{cavs}$. A continuación se detalla lo que representa cada una de las posiciones.
+
+`arr[0]`
+  ~ Valor del tiro de la ruleta de cavidades. Los límites son de $(0, s)$, donde $s = \sum_{i=1}^{n_\mathrm{cavs}}\mathrm{obj}_\mathrm{LISE}(cav_i)$. Se ocupa para seleccionar una cavidad de la ruleta previamente creada.
+
+`arr[1:2]`
+  ~ Ángulos $\alpha$, $\beta$ de rotación del ligando. Los límites para ambos son de $(0, 2\pi)$.
+
+`arr[3:5]`
+  ~ Desfase del ligando en coordenadas esféricas ($r, \Theta y \Phi$, respectivamente) respecto del centro de la cavidad. Los límites son de $(0, 1)$ para $r$ y de $(0, 2\pi)$ para $\Theta$ y $\Phi$.
+
+
+### Función objetivo
+La función a ser minimizada en este problema es la energía potencial en el estado propuesto, como se ha mencionado, ya que el estado en que se da el acoplamiento en la naturaleza suele tener una energía mínima. En el presente trabajo esta energía se calcula mediante la herramienta auxiliar GROMACS, como se describe en el desarrollo de la segunda iteración.
+
+Además se propone añadir un término a la función como sigue.
+
+$$\mathrm{obj}(\mathrm{par}) = E_\mathrm{pot}(\mathrm{par}) + \frac{\exp(\pi \cdot \mathrm{desp}(\mathrm{par}))}{\mathrm{obj}_\mathrm{LISE}(\mathrm{par})}$$
+
+Donde:
+
+$\mathrm{obj}$
+  ~ Función objetivo.
+
+$\mathrm{par}$
+  ~ Propuesta de par acoplado a evaluar.
+
+$E_\mathrm{pot}$
+  ~ Energía potencial calculada por GROMACS.
+
+$\mathrm{desp}$
+  ~ Desplazamiento respecto al centro de la cavidad elegida.
+
+$\mathrm{obj}_\mathrm{LISE}$
+  ~ Función objetivo de LISE para la cavidad elegida.
+
+Se toma una exponencial del desplazamiento entre las moléculas para castigar propuestas muy alejadas y eliminar soluciones poco pertinentes rápidamente. Se pondera con el inverso de la función objetivo de LISE debido a que ésta es de un orden de magnitud similar ($\sim exp(15)$) y se desea darles una ligera ventaja a las cavidades preferidas por LISE.

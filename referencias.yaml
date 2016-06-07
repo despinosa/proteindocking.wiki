@@ -475,4 +475,40 @@ references:
     - - 2016
   title: 'PyMOL'
 
+- id: kendall11
+  type: book
+  author:
+  - family: Kendall
+    given: K.
+  - family: Kendall
+    given: J.
+  issued:
+    date-parts:
+    - - 2011
+  title: 'Protein Structure Prediction, Concepts and Applications'
+  publisher: Pearson Prentice Hall
+  publisher-place: Upper Saddle River, N.J., U.S.
+  language: en-US
+
+- id: scidirect15
+  type: webpage
+  URL: http://www.sciencedirect.com/science/article/pii/S0014299909008784
+  accessed:
+    date-parts:
+    - - 2015
+      - 06
+      - 08
+  title: 'Rational drug design'
+
+- id: forbes12
+  type: webpage
+  URL: http://www.forbes.com/sites/matthewherper/2012/02/10/the-truly-staggering-cost-of-inventing-new-drugs
+  accessed:
+    date-parts:
+    - - 2015
+      - 06
+      - 08
+  title: 'The Truly Staggering Cost Of Inventing New Drugs'
+
+
 ...

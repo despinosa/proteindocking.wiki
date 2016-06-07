@@ -1,13 +1,12 @@
 open: all
 	open reporte.pdf
 
-modified: 12_bioinformatica.md 14_arte.md 15_auxiliares.md 21_delimitacion.md 22_planeacion.md 23_analisis.md 31_generacion.md referencias.yaml
-	pandoc --template=template.latex --chapters -V partial --bibliography=referencias.yaml --csl=ieee.csl -o reporte.pdf 01_introduccion.md 10_investigacion.md 14_arte.md 15_auxiliares.md 12_bioinformatica.md 20_solucion.md 21_delimitacion.md 22_planeacion.md 23_analisis.md 30_desarrollo.md 31_generacion.md
+all: tex pdf
 
-all: referencias.yaml introduccion.tex
-	pandoc --template=template.latex -B introduccion.tex --chapters --bibliography=referencias.yaml --csl=ieee.csl -o reporte.pdf *.md
+pdf: abstract.txt referencias.yaml reporte/referencias.md reporte/template.latex
+	pandoc -o reporte.pdf -V lof -V biblio-title="Referencias" -V abstract="$(shell cat abstract.txt)" --template=reporte/template.latex --chapters -N --bibliography=referencias.yaml --csl=ieee.csl reporte/1_marcoteorico/*.md reporte/2_problema/*.md reporte/3_desarrollo/*.md reporte/4_cierre/*.md reporte/referencias.md
 
-latex: referencias.yaml introduccion.tex
-	pandoc --template=template.latex -B introduccion.tex --chapters --bibliography=referencias.yaml --csl=ieee.csl -o reporte.tex *.md
+tex: abstract.txt referencias.yaml reporte/referencias.md reporte/template.latex
+	pandoc -o reporte.tex -V lof -V biblio-title="Referencias" -V abstract="$(shell cat abstract.txt)" --template=reporte/template.latex --chapters -N --bibliography=referencias.yaml --csl=ieee.csl reporte/1_marcoteorico/*.md reporte/2_problema/*.md reporte/3_desarrollo/*.md reporte/4_cierre/*.md reporte/referencias.md
  
-# pandoc --toc --chapters -N --bibliography=referencias.yaml --csl=ieee.csl -o reporte.pdf "0. Introducción.md" "1. Fundamento científico.md" "2. Bioinformática.md" "3. Planteamiento del problema.md" "4. Aproximaciones previas.md" "5. Propuesta de solución.md" "6. Generación de predicciones de acoplamiento.md"
+## pandoc --toc --chapters -N --bibliography=referencias.yaml --csl=ieee.csl -o reporte.pdf "0. Introducción.md" "1. Fundamento científico.md" "2. Bioinformática.md" "3. Planteamiento del problema.md" "4. Aproximaciones previas.md" "5. Propuesta de solución.md" "6. Generación de predicciones de acoplamiento.md"

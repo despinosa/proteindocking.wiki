@@ -342,15 +342,15 @@ Descripción(Escenario):
 
 ### Diagrama de componentes
 1. Nombre del componente: DockingProblem
-  - Descripción: Son las clases DockingProblem, DockedPair y gmx. Son las clases que se encargan de la parte bioinformática de la solución propuesta.
+  - Descripción: Son las clases DockingProblem, DockedPair y gmx. Son las clases que se encargan de la parte Bioinformática de la solución propuesta.
   - Puertos:
     * Entrada de usuario: Los archivos que fueron elegidos por el usuario.
     * Preprocesamiento de dinámica molecular: A partir de la información obtenida del procesamiento se obtendrá información adicional de dinámica molecular.
     * Entrada de dinámica molecular.
   - Interfaces:
     * Parseo de archivos de entrada: Se obtendrá la información más relevante de los archivos de entrada mediante un procesamiento usando PDBParser.
-    * Agregar hidrógenos: Mediante el programa externo gromacs se van a agregar hidrógenos que fueron pasados por alto en el archivo PDB.
-    * Generación de topología: El programa gromacs generará la topología necesaria para la solución.
+    * Agregar hidrógenos: Mediante el programa externo GROMACS se van a agregar hidrógenos que fueron pasados por alto en el archivo PDB.
+    * Generación de topología: El programa GROMACS generará la topología necesaria para la solución.
     * Preprocesamiento de dinámica molecular.
     * Análisis de dinámica molecular.
     * ALPSDocking: Interfaz entre DockingProblem y ALPS.
@@ -366,10 +366,10 @@ Descripción(Escenario):
     * Parseo de archivos de entrada: Se obtendrá la información más relevante de los archivos de entrada mediante un procesamiento usando PDBParser.
 
 4. Nombre del componente: GROMACS
-  - Descripción: Programa externo usado para funciones de bioinformática.
+  - Descripción: Programa externo usado para funciones de Bioinformática.
   - Interfaces: 
-    * Agregar hidrógenos: Mediante el programa externo gromacs se van a agregar hidrógenos que fueron pasados por alto en el archivo PDB.
-    * Generación de topología: El programa gromacs generará la topología necesaria para la solución.
+    * Agregar hidrógenos: Mediante el programa externo GROMACS se van a agregar hidrógenos que fueron pasados por alto en el archivo PDB.
+    * Generación de topología: El programa GROMACS generará la topología necesaria para la solución.
     * Preprocesamiento de dinámica molecular.
     * Análisis de dinámica molecular.
 
@@ -388,20 +388,20 @@ Descripción(Escenario):
 Para probar la versión final del proyecto se utilizaron casos de estudio conocidos y publicados por expertos en el área. Se ejecutó el algoritmo 10 veces y se tomó el promedio de las ejecuciones para cada uno los casos con una misma configuración del algoritmo, la cual sigue.
 
 - 4 capas de ALPS.
-- Esquema de edad de Fibonacci (seccion \ref{esquemas-de-edad})
+- Esquema de edad de Fibonacci (apartado \vref{esquemas-de-edad})
 - Tamaño de población de 35 individuos
 - Factor de mutación de 0.1
 - Tasa de cruza de 0.8
 - Número máximo de 25 generaciones.
 
 ### Tripsina en complejo con inhibidor
-#### Tripsina
-La tripsina es una enzima peptidasa que rompe enlaces peptídicos de las proteínas mediante hidrólisis para formar péptidos de menor tamaño y aminoácidos. Se produce en el páncreas y se secreta en el duodeno, donde es esencial para la digestión. La activación de la tripsina puede dar lugar a una serie de acontencimientos que causan autodigestión pancreatíca, lo que resulta en pancreatitis.
+Tripsina
+  ~ La tripsina es una enzima peptidasa que rompe enlaces peptídicos de las proteínas mediante hidrólisis para formar péptidos de menor tamaño y aminoácidos. Se produce en el páncreas y se secreta en el duodeno, donde es esencial para la digestión. La activación de la tripsina puede dar lugar a una serie de acontencimientos que causan autodigestión pancreatíca, lo que resulta en pancreatitis.
 
-#### Benzamidina
-La benzamidina es un inhibidor reversible de la tripsina, y también es usado como ligando en la cristalografía de proteínas para evitar la degradación de la proteína de interés.
+Benzamidina
+  ~ La benzamidina es un inhibidor reversible de la tripsina, y también es usado como ligando en la cristalografía de proteínas para evitar la degradación de la proteína de interés.
 
-El par acoplado se puede observar en la figura \ref{rslt-3ptb}. Las líneas rosas son la proteína y también se puede observar dos estructuras con un anillo de benceno. La estructura de color violeta es el ligando del complejo 3PTB (identficador del PDB (sección \ref{pdb})); la estructura de color verde es la posición de ligando propuesto por nuestro sistema. Al calcular el valor RMSD (raíz de la desviación media al cuadrado, métrica estadística de desviación) del par acoplado resultante con el complejo 3PTB se obtuvo un valor de 0.005, se puede ver en la figura \ref{rms-3ptb}.
+El par acoplado se puede observar en la figura \ref{rslt-3ptb}. Las líneas rosas son la proteína y también se puede observar dos estructuras con un anillo de benceno. La estructura de color violeta es el ligando del complejo 3PTB (identficador del PDB (apartado \vref{pdb}); la estructura de color verde es la posición de ligando propuesto por nuestro sistema. Al calcular el valor RMSD (raíz de la desviación media al cuadrado, métrica estadística de desviación) del par acoplado resultante con el complejo 3PTB se obtuvo un valor de 0.005, se puede ver en la figura \ref{rms-3ptb})); la estructura de color verde es la posición de ligando propuesto por nuestro sistema. Al calcular el valor RMSD (raíz de la desviación media al cuadrado, métrica estadística de desviación) del par acoplado resultante con el complejo 3PTB se obtuvo un valor de 0.005, se puede ver en la figura \ref{rms-3ptb}.
 
 ![Valor RMS calculado con PyMOL.\label{rms-3ptb}](img/casoestudio_3ptb_rmsd.png)
 
@@ -413,12 +413,31 @@ En la figura \ref{plot-3ptb} se aprecia el resultado del promedio de 10 ejecucio
 
 
 ### Proteasa del VIH en complejo con inhibidor
-#### Proteasa
-Una proteasa es cualquier enzima que comienza el catabolismo por hidrólisis de los enlaces péptidos que unen a los aminoácidos en una cadena. Algunos viruses expresan su genoma completo en una proteína y usan una proteasa para unirla a unidades funcionales del huésped.
+Proteasa
+  ~ Una proteasa es cualquier enzima que comienza el catabolismo por hidrólisis de los enlaces péptidos que unen a los aminoácidos en una cadena. Algunos viruses expresan su genoma completo en una proteína y usan una proteasa para unirla a unidades funcionales del huésped.
 
-#### Inhibidor
-Un inhibidor de enzimas es una molécula que se une a una enzima y decrementa su actividad. Como esta acción puede matar un patógeno o corregir un desequilibrio metabólico, muchas drogas son inhibidores.
+Inhibidor
+  ~ Un inhibidor de enzimas es una molécula que se une a una enzima y decrementa su actividad. Como esta acción puede matar un patógeno o corregir un desequilibrio metabólico, muchas drogas son inhibidores.
 
 El par acoplado devuelto por el sistema se observa en color verde en la figura \ref{rslt-1ec3}, junto con el resultado esperado del complejo 1EC3, en color morado. Es claro que el sistema para este caso no arrojó el resultado ideal. Esto se puede atribuir al hecho de que el ligando es muy largo y ocupa el espacio de dos cavidades. Aunque es un caso previsible, el sistema no considera esta posibilidad y requiere un análisis manual previo de las cavidades proveidas.
 
 ![Resultado del caso de estudio 1EC3.\label{rslt-1ec3}](img/casoestudio_1ec3.png)
+
+
+
+## Notas de implementación
+Como se detalló anteriormente, el sistema realiza la evaluación de propuestas de solución a través de la herramienta auxiliar GROMACS. Por ello se hace uso intensivo de operaciones de entrada y salida para comunicarse con dicha herramienta. Se trabaja en el directorio temporal del sistema operativo, que puede ser modificado facilmente por el usuario. Se recomienda encarecidamente considerar el uso de un disco virtual en memoria RAM, como `tmpfs` en Linux/GNU o su equivalente. En el manual de usuario se detallan instrucciones de cómo configurar esto. Se aseguró que existen alternativas para los sistemas operativos Windows, OS X y Linux/GNU.
+
+El sistema se distribuirá como un archivo _zip_, el cual contiene los archivos de código fuente, así como ciertos archivos necesarios para el correcto funcionamiento del mismo. Dicho archivo se instalará como un plugin, haciendo uso de la herramienta auxiliar PyMOL. Los archivos necesarios son los siguientes:
+
+1. Archivo `em.mdp`: Archivo de configuración que utilizará la herramienta auxiliar GROMACS, necesario para el cálculo de la energía libre.
+
+2. Carpeta `gromos54a7_atb_pd`: Carpeta que contiene los archivos necesarios para hacer uso del campo de fuerza `gromos54a7` modificado que se necesita para calcular la energía al hacer uso de ligandos obtenidos de la herramienta auxiliar ATB (apartado \vref{atb}). <!-- https://atb.uq.edu.au/ -->
+
+3. Archivo `elements.dat`: Archivo necesario para hacer uso del campo de fuerza `gromos54a7_atb_pd`.
+
+4. Archivo `residuetypes.dat`: Archivo necesario para hacer uso del campo de fuerza `gromos54a7_atb_pd`.
+
+5. Archivo `specbond.dat`: Archivo necesario para hacer uso del campo de fuerza `gromos54a7_atb_pd`.
+
+6. Archivo `xlateat.dat`: Archivo necesario para hacer uso del campo de fuerza `gromos54a7_atb_pd`.

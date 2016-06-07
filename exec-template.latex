@@ -1,10 +1,13 @@
-\documentclass[$if(fontsize)$$fontsize$,$endif$$if(lang)$$lang$,$endif$$if(papersize)$$papersize$,$endif$$for(classoption)$$classoption$$sep$,$endfor$]{report}
-\usepackage{palatino} %lmodern}
+\documentclass[$if(fontsize)$$fontsize$,$endif$$if(lang)$$lang$,$endif$$if(papersize)$$papersize$,$endif$$for(classoption)$$classoption$$sep$,$endfor$]{$documentclass$}
+$if(fontfamily)$
+\usepackage{$fontfamily$}
+$else$
+\usepackage{helvetica} %lmodern}
+$endif$
 $if(linestretch)$
 \usepackage{setspace}
 \setstretch{$linestretch$}
 $endif$
-\def\tightlist{}
 \usepackage{amssymb,amsmath}
 \usepackage{ifxetex,ifluatex}
 \usepackage{fixltx2e} % provides \textsubscript
@@ -21,7 +24,7 @@ $endif$
   \else
     \usepackage{fontspec}
   \fi
-  \defaultfontfeatures{Mapping=tex-text,Scale=MatchLowercase}  
+  \defaultfontfeatures{Mapping=tex-text,Scale=MatchLowercase}
   \newcommand{\euro}{€}
 $if(mainfont)$
     \setmainfont{$mainfont$}
@@ -43,9 +46,7 @@ $endif$
 \usepackage{microtype}
 \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
 }{}
-\usepackage[letterpaper,twoside,bindingoffset=1.5cm,%
-            left=3.33cm,right=3.33cm,top=3.33cm,bottom=3.33cm,%
-            footskip=0.667cm]{geometry}
+\usepackage[twocolumn]{geometry}
 $if(natbib)$
 \usepackage{natbib}
 \bibliographystyle{$if(biblio-style)$$biblio-style$$else$plainnat$endif$}
@@ -90,7 +91,6 @@ $endif$
 \else
   \usepackage[unicode=true]{hyperref}
 \fi
-\makeatletter\@addtoreset{chapter}{part}\makeatother%
 \hypersetup{breaklinks=true,
             bookmarks=true,
             pdfauthor={$author-meta$},
@@ -143,50 +143,32 @@ $for(header-includes)$
 $header-includes$
 $endfor$
 
-\begin{document}\begin{titlepage}
-  \begin{center}
-  \includegraphics[width=0.33\textwidth]{img/escom}\par\vspace{1cm}
-  {\scshape\LARGE Escuela Superior de Cómputo \par}
-  {\scshape\Large Instituto Politécnico Nacional \par}
-  \vspace{0.5cm}
-  {\scshape\large TT 2015-A043 \par}
-  \vspace{1cm}
-  {\huge\bfseries Sistema de acoplamiento molecular \par}
-  \vfill
-  {\large\itshape Daniel Espinosa Galindo \par}
-  {\large\itshape Jesús A. Fernández Flores \par}
-  {\large\itshape Inés A. Almanza Román \par}
-  \vfill
-  dirigido por\par
-  {Dr.~Jorge L. \textsc{Rosas Trigueros} \par}
-  {Dra.~Rosaura \textsc{Palma Orozco} \par}
-  \vfill
-  {\today\par}
-  \end{center}
+\begin{document}
+$if(title)$
+\maketitle
+$endif$
+\begin{abstract}
+El presente trabajo propone una nueva aproximación al problema de acoplamiento molecular. Este consiste en determinar la manera en que dos biomoléculas se unen de acuerdo a su estructura. Se conseguirá utilizando un enfoque que contemplará el uso de algoritmos evolutivos. Resolver este problema es uno de los intereses centrales de la Bioinformática y es de suma importancia en el campo de la farmacología, ya que es esencial encontrar el acoplamiento entre moléculas. Estas herramientas resultan esenciales para reducir sensiblemente costos y tiempos en investigación y desarrollo.
+\end{abstract}
 
-  \newpage\null\thispagestyle{empty}\newpage
 
-  \begin{abstract}
-  El presente trabajo propone una nueva aproximación al problema de acoplamiento molecular. Este consiste en determinar la manera en que dos biomoléculas se unen de acuerdo a su estructura. Se conseguirá utilizando un enfoque que contemplará el uso de algoritmos evolutivos. Resolver este problema es uno de los intereses centrales de la bioinformática y es de suma importancia en el campo de la farmacología, ya que es esencial encontrar el acoplamiento entre moléculas. Estas herramientas resultan esenciales para reducir sensiblemente costos y tiempos en investigación y desarrollo.
-  \end{abstract}
-\end{titlepage}
+$for(include-before)$
+$include-before$
 
+$endfor$
+$if(toc)$
 {
 \hypersetup{linkcolor=black}
 \setcounter{tocdepth}{$toc-depth$}
 \tableofcontents
 }
+$endif$
 $if(lot)$
 \listoftables
 $endif$
 $if(lof)$
 \listoffigures
 $endif$
-
-$for(include-before)$
-$include-before$
-$endfor$
-
 $body$
 
 $if(natbib)$

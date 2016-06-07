@@ -55,15 +55,15 @@ En esta selección los mejores individuos tienen mayor probabilidad de ser elegi
 
 El funcionamiento de este método consiste en que, dado un conjunto de individuos diferentes y el valor de la función objetivo para cada uno, la probabilidad de cada uno de ser escogido sea:
 
-$$P(\textrm{ind}_i) = \frac{\textrm{obj}(\textrm{ind}_i)}{\sum_{j=1}^{n_\textrm{ind}} \textrm{obj}(\textrm{ind}_j}$$
+$$P(\textrm{ind}_i) = \frac{\textrm{obj}(\textrm{ind}_i)}{\sum_{j=1}^{n_\textrm{ind}} \textrm{obj}(\textrm{ind}_j})$$
 
 Esto se puede conseguir de diferentes formas. Para el caso en que la función objetivo es fácilmente integrable, basta sustituir la sumatoria por una integral y proveer así de una aproximación contínua.
 
 En caso contrario, se deben evaluar todos los individuos y, en la implementación típica, construir un arreglo de la sumatoria de los valores resultantes ordenados de forma ascendente. Entonces, dado un valor aleatorio dentro de los límites de la suma, para elegir un individuo se requiere buscar la posición en el arreglo en que se insertaría conservando el orden. El individuo en esa posición sería el elegido.
 
-El tiempo de _takeover_ para este caso también varía según la forma de la función objetivo, pero es de orden $O(n \ln n)$. La complejidad en tiempo de la implementación discreta con búsqueda binaria es $O(n \log n)$. [[@goldberg91]]
+El tiempo de _takeover_ para este caso también varía según la forma de la función objetivo, pero es de orden $O(n \log n)$. La complejidad en tiempo de la implementación discreta con búsqueda binaria es $O(n \log_2 n)$. [[@goldberg91]]
 
-#### Reproducción o Cruza
+#### Cruza
 Una vez seleccionados los padres se procede a hacer la cruza de estos, esto consiste en el intercambio de material genético entre 2 cromosomas, esperando que el descendiente mejore la aptitud de sus padres. [[@arranz07]]
 
 ##### Cruza en un punto

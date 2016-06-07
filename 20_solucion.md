@@ -1,1 +1,0 @@
-\part{Propuesta de solución}

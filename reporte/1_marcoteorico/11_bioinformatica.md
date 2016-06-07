@@ -1,13 +1,13 @@
 # Bioinformática
-La bioinformática es una rama interdisciplinaria que nació como respuesta a la necesidad de interpretar y almacenar la enorme cantidad de información obtenida por los biólogos. El enfoque principal que se ha tenido es sobre la forma, composición e interacciones entre biomoléculas. [[@cohen04]]
+La Bioinformática es una rama interdisciplinaria que nació como respuesta a la necesidad de interpretar y almacenar la enorme cantidad de información obtenida por los biólogos. El enfoque principal que se ha tenido es sobre la forma, composición e interacciones entre biomoléculas. [[@cohen04]]
 
-La bioinformática se ha notado por su uso generalizado de la web. Actualmente se encuentran disponibles en el intenet tanto inmensas bases de datos de secuencias y estructuras de péptidos como aplicaciónes de distintos ámbitos, algunos de estos programas con años de trabajo y refinamiento. [[@cohen04]]
+La Bioinformática se ha notado por su uso generalizado de la web. Actualmente se encuentran disponibles en el intenet tanto inmensas bases de datos de secuencias y estructuras de péptidos como aplicaciónes de distintos ámbitos, algunos de estos programas con años de trabajo y refinamiento. [[@cohen04]]
 
 ## Gestión de la información
-Un reto importante para la comunidad de la bioinformática ha sido la adquisición, mantenimiento y actualización de bases de datos de información biofísica esencial para el avance de la rama.
+Un reto importante para la comunidad de la Bioinformática ha sido la adquisición, mantenimiento y actualización de bases de datos de información biofísica esencial para el avance de la rama.
 
 ### Estructuras tridimensionales
-En bioinformática es común que se requiera ubicar precisamente la posición de cada uno de los átomos de las biomoléculas estudiadas. Esta información es usualmente la que determina la función de la proteína, lo que implica que comprende la mayor parte del conocimiento que se tiene sobre una molécula. Existen dos principales maneras de realizar esto:
+En Bioinformática es común que se requiera ubicar precisamente la posición de cada uno de los átomos de las biomoléculas estudiadas. Esta información es usualmente la que determina la función de la proteína, lo que implica que comprende la mayor parte del conocimiento que se tiene sobre una molécula. Existen dos principales maneras de realizar esto:
 
 1. Coordenadas cartesianas $(x, y, z)$: Definir las coordenadas cartesianas de todos los átomos presentes (figura \ref{etano-xyz}).
 
@@ -25,7 +25,7 @@ En la primera línea de la matriz-Z se define el átomo 1, que es un átomo de c
 + El ángulo formado por el átomo con los dos átomos anteriores.
 + El ángulo de torsión definido entre el átomo con los tres átomos anteriores.
 
-En la figura \ref{folging} se puede observar cómo se define el ángulo de torsión para 4 moléculas A, B, C y D, que es el que ángulo formado entre los planos A-B-C y B-C-D.
+En la figura \ref{folding} se puede observar cómo se define el ángulo de torsión para 4 moléculas A, B, C y D, que es el que ángulo formado entre los planos A-B-C y B-C-D.
 
 ![Estructura y plegamiento de proteínas [[@leach01]]. \label{folding}](img/folding.png)
 
@@ -35,7 +35,7 @@ El archivo del Banco de Datos de Proteínas (PDB) es el único repositorio mundi
 Almacena la información de la estructura molecular en archivos independientes de texto plano, con extensión `.pdb`. En ellos se describen las posiciones de cada átomo de forma similar a como se analizó anteriormente, además de anotaciones respecto al residuo del que forma parte y la estructura secundaria que presenta.
 
 #### ITP
-Include Topology file es un archivo de descripción de topología usado por GROMACS (sección \ref{gromacs}). Este archivo incluye una completa descripción de las interacciones internas de la proteína. [[@itp15]]
+Include Topology file es un archivo de descripción de topología usado por GROMACS (apartado \vref{gromacs}). Este archivo incluye una completa descripción de las interacciones internas de la proteína. [[@itp15]]
 
 
 ### Secuencias de aminoácidos
@@ -43,7 +43,7 @@ Las proteínas pertenecen al tipo de moléculas llamadas "polímeros" es decir, 
 
 
 ## Recepción
-La bioinformática ha sido bien recibida en la comunidad científica dedicada al estudio de moléculas biológicamente relevantes. Esta comunidad comprende diversas disciplinas, desde las ciencias de la computación hasta ramas de la física, química y biología.
+La Bioinformática ha sido bien recibida en la comunidad científica dedicada al estudio de moléculas biológicamente relevantes. Esta comunidad comprende diversas disciplinas, desde las ciencias de la computación hasta ramas de la física, química y biología.
 
 Los investigadores interesados no siempre tienen conocimiento del uso de software especializado. Para este público son particularmente útiles herramientas con interfaz de usuario intuitiva y usable.
 

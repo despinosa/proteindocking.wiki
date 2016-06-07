@@ -1,5 +1,5 @@
 # Herramientas auxiliares
-Existen importantes proyectos con años de presencia en el campo de la bioinformática que resultan útiles para el desarrollo de este trabajo. Con base en la investigación documental previa, se seleccionaron siguientes sistemas para integrarse en el proyecto como módulos externos o etapas previas de preprocesamiento. Cada uno de ellos fue probado a fin de asegurar el 
+Existen importantes proyectos con años de presencia en el campo de la Bioinformática que resultan útiles para el desarrollo de este trabajo. Con base en la investigación documental previa, se seleccionaron siguientes sistemas para integrarse en el proyecto como módulos externos o etapas previas de preprocesamiento. Cada uno de ellos fue probado a fin de asegurar el 
 correcto funcionamiento y comprensión de los mismos. 
 
 ## Actores secundarios
@@ -50,9 +50,9 @@ Partiendo de esta representación, es posible realizar diversas simulaciones de 
 
 
 ### Biopython
-Biopython es un conjunto de herramientas para bioinformática escritas en python por un grupo internacional de desarrolladores.
+Biopython es un conjunto de herramientas para Bioinformática escritas en Python por un grupo internacional de desarrolladores.
 
-Es un esfuerzo de colaboración para desarrollar librerías para el lunguaje python que se enfoca en las necesidades actuales y futuras de la bioinformática. Contiene clases que representan secuencias biológicas y secuencias de anotaciones. Es capaz de leer y escribir varios formatos. [[@cock09]]
+Es un esfuerzo de colaboración para desarrollar librerías para el lenguaje Python que se enfoca en las necesidades actuales y futuras de la Bioinformática. Contiene clases que representan secuencias biológicas y secuencias de anotaciones. Es capaz de leer y escribir varios formatos. [[@cock09]]
 
 
 
@@ -66,9 +66,11 @@ La eficacia de LISE fue comparada como parte de su presentación con varios otro
 Este software se ejecutará como una etapa previa al acoplamiento para determinar los puntos más probables de unión en la macromolécula y obtener el archivo PDB que los describa.
 
 #### Pruebas
-En su versión de aplicación web, LISE recibe la molécula a analizar ya sea como un archivo de estructura en formato PDB o mediante una búsqueda usando el identificador de la molécula. Los resultados los devuelve en dos versiones: en tres cavidades como conjuntos de puntos y como una serie de 10 puntos representativos de las cavidades. Tras realizar el análisis, se muestran ambas representaciones en 3D en un applet JMol. Se ofrece también la opción de descargar el archivo PDB con los resultados añadidos como pseudoátomos (figura \ref{liseimg} ) .
+En su versión de aplicación web, LISE recibe la molécula a analizar ya sea como un archivo de estructura en formato PDB o mediante una búsqueda usando el identificador de la molécula. Los resultados los devuelve en dos versiones: en tres cavidades como conjuntos de puntos y como una serie de 10 puntos representativos de las cavidades. Tras realizar el análisis, se muestran ambas representaciones en 3D en un applet JMol. Se ofrece también la opción de descargar el archivo PDB con los resultados añadidos como pseudoátomos
 
-![Visualización de las cavidades predecidas. A la izquierda se muestra el resultado como tres clústeres. A la derecha se limita a 10 puntos representativos. El coloreado de los resultados está en función de una valoración de cada posible cavidad \label{liseimg} .](img/lise.png)
+En la figura \ref{liseimg}) se muestra a la izquierda el resultado como tres clústeres. A la derecha se limita a 10 puntos representativos. El coloreado de los resultados está en función de una valoración de cada posible cavidad.
+
+![Visualización de las cavidades predecidas. \label{liseimg}](img/lise.png)
 
 Para verificar el funcionamiento y la utilidad de la herramienta, se probó con la molécula de la ubiquitina, identificador '1UBQ'. Debido a que la intención es automatizar la prueba de sitios de unión, se considera más útil la representación como 10 puntos representativos, ya que evita la necesidad de un algoritmo de agrupación para delimitar cada cavidad o la exhaustiva tarea de probar cada punto de los clústeres como sitio posible de unión. Para el caso de esta proteína, la sección de anotaciones aportada por la herramienta queda como sigue.
 

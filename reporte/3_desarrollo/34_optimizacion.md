@@ -409,15 +409,15 @@ Figura \ref{compdiag_it2}.
 Descripción:
 
 1. Nombre del componente: DockingProblem
-  - Descripción: Son las clases DockingProblem, DockedPair y gmx. Son la mayoría de clases que se encargan de la parte bioinformática de la solución propuesta.
+  - Descripción: Son las clases DockingProblem, DockedPair y gmx. Son la mayoría de clases que se encargan de la parte Bioinformática de la solución propuesta.
   - Puertos:
     * Entrada de usuario: Los archivos que fueron elegidos por el usuario.
     * Preprocesamiento de dinámica molecular: A partir de la información obtenida del procesamiento se obtendrá información adicional de dinámica molecular.
     * Entrada de dinámica molecular.
   - Interfaces:
     * Parseo de archivos de entrada: Se obtendrá la información más relevante de los archivos de entrada mediante un procesamiento usando PDBParser.
-    * Agregar hidrógenos: Mediante el programa externo gromacs se van a agregar hidrógenos que fueron pasados por alto en el archivo PDB.
-    * Generación de topología: El programa gromacs generará la topología necesaria para la solución.
+    * Agregar hidrógenos: Mediante el programa externo GROMACS se van a agregar hidrógenos que fueron pasados por alto en el archivo PDB.
+    * Generación de topología: El programa GROMACS generará la topología necesaria para la solución.
     * Preprocesamiento de dinámica molecular.
     * Análisis de dinámica molecular.
     * ALPSDocking: Interfaz entre DockingProblem y ALPS.
@@ -433,10 +433,10 @@ Descripción:
     * Parseo de archivos de entrada: Se obtendrá la información más relevante de los archivos de entrada mediante un procesamiento usando PDBParser.
 
 4. Nombre del componente: GROMACS
-  - Descripción: Programa externo usado para funciones de bioinformática.
+  - Descripción: Programa externo usado para funciones de Bioinformática.
   - Interfaces: 
-    * Agregar hidrógenos: Mediante el programa externo gromacs se van a agregar hidrógenos que fueron pasados por alto en el archivo PDB.
-    * Generación de topología: El programa gromacs generará la topología necesaria para la solución.
+    * Agregar hidrógenos: Mediante el programa externo GROMACS se van a agregar hidrógenos que fueron pasados por alto en el archivo PDB.
+    * Generación de topología: El programa GROMACS generará la topología necesaria para la solución.
     * Preprocesamiento de dinámica molecular.
     * Análisis de dinámica molecular.
 
@@ -459,11 +459,11 @@ El problema de minimización está dado por:
 $$f(x) = -cos(x_1)cos(x_2) exp(-(x_1 - \pi)^2 - (x_2 - \pi)^2)$$
 $$\text{mínimo en} f(\pi, \pi) = -1$$
 
-Y en la imagen \ref{graf_easom} se grafica la función.
+Y en la figura \ref{graf_easom} se grafica la función.
 
 ![Gráfica de la función de Easom [[@easom15]] \label{graf_easom} .](img/easom.png)
 
-En la imagen \ref{easom_prueba} se muestran los mejores individuos obtenidos por capa y al final el mejor individuo tiene una aptitud de -0.98. Se nota claramente cómo las soluciones van convergiendo hacia el óptimo global a pesar de que el espacio de búsqueda es amplio.
+En la figura \ref{easom_prueba} se muestran los mejores individuos obtenidos por capa y al final el mejor individuo tiene una aptitud de -0.98. Se nota claramente cómo las soluciones van convergiendo hacia el óptimo global a pesar de que el espacio de búsqueda es amplio.
 
 ![Gráfica de los mejores individuos por iteración de la ejecución del algoritmo para la función de Easom \label{easom_prueba}.](img/pruebas/easom.jpg)
 
@@ -478,10 +478,82 @@ $$f(x_1 \cdots x_n) = 10n + \sum_{i=1}^n (x_i^2 -10cos(2\pi x_i))$$
 $$-5.12 \leq x_i \leq 5.12$$
 $$\text{mínimo en }f(0, \cdots, 0) = 0$$ 
 
-Y en la imagen \ref{graf_rastr} se grafica la función.
+Y en la figura \ref{graf_rastr} se grafica la función.
 
 ![Gráfica de la función de Rastrigin para dos variables [[@rastrigin15]]. \label{graf_rastr} ](img/rastrigin.png) 
 
-En la imagen \ref{rastrigin_prueba} se aprecian los mejores individuos de cada iteración. Se aprecia claramente cómo las soluciones van convergiendo rapidamente hacia el óptimo global y al final de la ejecución el mejor individuo tiene una aptitud de 0.79.
+En la figura \ref{rastrigin_prueba} se aprecian los mejores individuos de cada iteración. Se aprecia claramente cómo las soluciones van convergiendo rapidamente hacia el óptimo global y al final de la ejecución el mejor individuo tiene una aptitud de 0.79.
 
 ![Gráfica de los mejores individuos por iteración de la ejecución del algoritmo para la función de Rastrigin.\label{rastrigin_prueba}](img/pruebas/rastrigin.jpg)
+
+
+
+## Notas de implementación
+El algoritmo genético se implementó en un módulo totalmente independiente `alps`. Contiene toda la lógica del algoritmo, pero sin función objetivo a evaluar. Esta parte del proyecto es multihilos; como se observó en el apartado \vref{iteraciuxf3n-2-valoraciuxf3n-y-optimizaciuxf3n-de-soluciones-1}, cada capa de población ejecuta el algoritmo genético en un hilo sincronizado con los demás.
+
+Como se revisó en el apartado \vref{algoritmo-genuxe9tico}, en la ejecución del algoritmo genético existen diversos parámetros que deben ser variados según el problema para la obtención eficiente de los resultados deseados. Los parámetros principales considerados en la implementación son los siguientes.
+
+$\mu$
+  ~ Número de individuos en la población.
+
+$\mathrm{tasa}_\mathrm{muta}$
+  ~ Tasa con la que se presentan mutaciones en la creación de una población nueva.
+
+$\mathrm{tasa}_\mathrm{cruza}$
+  ~ Proporción de la población que se genera a partir de la cruza de individuos.
+
+$\mathrm{cond}_\mathrm{paro}$
+  ~ Condición de paro del sistema.
+
+$\mathrm{reemp}$
+  ~ Función de reemplazo de la población al final de una iteración.
+
+$\mathrm{cruza}$
+  ~ Función de cruza.
+
+$\mathrm{gen}_\mathrm{max}$
+  ~ Límite de generaciones del algoritmo.
+
+$n_\mathrm{capas}$
+  ~ Numero de capas ALPS a ejecutar.
+
+De los anteriores, a continuación se explican a mayor detalle los que, al parecer del equipo, constituyen una aportación más importante a la resolución del problema y la innovación en el ámbito de algoritmos evolutivos.
+
+### Esquemas de edad
+Se proponen, de acuerdo a la literatura [[@hornby09]], diversos esquemas para los límites de edad en cada capa. La importancia de estos es doble: según el esquema indicado se darán las migraciones entre capas; además, el valor del límite de cada capa se emplea para calcular el tamaño del torneo en cada capa y así, tener una presión variante como se menciona en el apartado \vref{selecciuxf3n-1}. Las siguientes funciones se implementaron como generadores de Python; todas reciben un factor que multiplica a cada término de la sucesión.
+
++ Fibonacci
++ Lineal
++ Polinomial
++ Exponencial
+
+
+### Selección
+El método de selección implementado es el de torneo. Se eligió este métdodo por ser el de menor costo computacional y por la facilidad de ajustar la presión con sólo variar el tamaño del torneo.
+
+Se optó por una presión diferente en cada capa, para generar mayor variedad en las primeras capas y una selección más elitista conforme se acerca a la útlima. Esto se consigue proponiendo un tiempo de _takeover_ (apartado \vref{selecciuxf3n-por-torneo}) deseado en cada capa de edad de acuerdo a:
+
+$$t_\mathit{takeover} = (\frac{\mathrm{gen}_\mathrm{max}}{\mathrm{edad}_\mathrm{max}})^2$$
+
+Donde:
+
+$t_\mathit{takeover}$
+  ~ Tiempo deseado de _takeover_.
+
+$\mathrm{edad}_\mathrm{max}$
+  ~ Límite de edad en la capa.
+
+Se propone el cociente para causar que haya una selección más elitista tanto en las capas con límites de edad altos, como para ejecuciones del algoritmo con pocas generaciones. El exponente al cuadrado busca conseguir una diferencia más marcada en la presión entre diferentes capas.
+
+Y, a partir de esto, se obtiene el tamaño del torneo necesario como:
+
+$$\mathrm{n}_\mathrm{torneo} = \mu \ln \mu \cdot \exp{t_\mathit{takeover}^{-1}}$$
+
+Con:
+
+$n_\mathrm{torneo}$
+  ~ Número de individos a seleccionar en cada torneo.
+
+
+### Reemplazo
+De los métodos de reemplazo definidos en el apartado \vref{reemplazo}, se optó por el propuesto, $\lambda + q \mu$. Se ocupa el parámetro del algoritmo genético $\mathrm{taza}_\mathrm{cruza}$, que define la taza de cruza al crear una población nueva. Se toma que $q = 1 - \mathrm{taza}_\mathrm{cruza}$.

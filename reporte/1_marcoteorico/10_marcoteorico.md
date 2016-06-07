@@ -1,3 +1,5 @@
+\part{Marco teórico}
+
 # Fundamento científico
 La vida en sí puede visualizarse en el comportamiento y relaciones de las células, bloques elementales que conforman a los organismos vivos. Estas, a su vez, contienen una infinidad de biomoléculas que interactúan unas con otras. Interacción puede significar que varias moléculas se unan para formar una nueva o que una molécula se desarme en fragmentos pequeños. Las interacciones se deben a atracciones y repulsiones entre ellas que suceden a un nivel atómico. [[@cohen04]]
 
@@ -12,9 +14,9 @@ Las proteínas se encuentran presentes en todas las estructuras de la célula y 
 
 Así como las proteínas forman parte de todas las estructuras celulares participan también como agentes activos en todas las funciones de la célula y del organismo. Así por ejemplo las proteínas funcionan en los diferentes tipos de trabajo de las células: químico, mecánico, osmótico y eléctrico. Por ejemplo: el trabajo químico de todas las reacciones celulares; el trabajo mecánico de la contracción muscular; el trabajo osmótico que mediante el transporte activo permite la entrada y salida de metabolitos en la célula viva; y el trabajo eléctrico que es muy evidente en la conducción nerviosa y en los fenómenos de persepción y sensibilidad como el dolor, la temperatura, la luz, el equilibrio corporal y los fenómenos eléctricos del pensamiento. [[@laguna06]]
 
-A nivel del organismo las proteínas tienen también una importante función nutricional, formando el principal ingreso nitrogenado del organismo. [[@laguna06]] 
+A nivel del organismo las proteínas tienen también una importante función nutricional, formando el principal ingreso nitrogenado del mismo. [[@laguna06]] 
 
-Las proteínas membranales se ocupan además de servir como marcadores de la individualidad celular, se ocupan de realizar  los principales tipos de transporte activo y pasivo de la célula: difusión facilitada, uniporte, simporte y antiporte. [[@laguna06]]
+Por otro lado, las proteínas membranales se ocupan además de servir como marcadores de la individualidad celular, se ocupan de realizar  los principales tipos de transporte activo y pasivo de la célula: difusión facilitada, uniporte, simporte y antiporte. [[@laguna06]]
 
 También funcionan prominentemente como acarreadores de diferentes tipos de sustancias: el oxígeno es llevado por la hemoglobina, el cobre por la ceruroplasmina, el fierro por la siderofilina, los ácidos grasos por la albúmina que también lleva los pigmentos biliares, los lípidos por las lipoproteínas, etcétera.
 

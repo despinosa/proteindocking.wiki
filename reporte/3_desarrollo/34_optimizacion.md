@@ -520,7 +520,7 @@ $n_\mathrm{capas}$
 De los anteriores, a continuación se explican a mayor detalle los que, al parecer del equipo, constituyen una aportación más importante a la resolución del problema y la innovación en el ámbito de algoritmos evolutivos.
 
 ### Esquemas de edad
-Se proponen, de acuerdo a la literatura [[@hornby09]], diversos esquemas para los límites de edad en cada capa. La importancia de estos es doble: según el esquema indicado se darán las migraciones entre capas; además, el valor del límite de cada capa se emplea para calcular el tamaño del torneo en cada capa y así, tener una presión variante como se menciona en el apartado \vref{selecciuxf3n-1}. Las siguientes funciones se implementaron como generadores de Python; todas reciben un factor que multiplica a cada término de la sucesión.
+Se proponen, de acuerdo a la literatura [[@hornby09]], diversos esquemas para los límites de edad en cada capa. La importancia de estos es doble: según el esquema indicado se darán las migraciones entre capas; además, el valor del límite de cada capa se emplea para calcular el tamaño del torneo en cada capa y así, tener una presión variante como se menciona en el apartado \vref{selecciuxf3n-1}. Las siguientes funciones se implementaron como generadores de Python.
 
 + Fibonacci
 + Lineal

@@ -510,5 +510,22 @@ references:
       - 08
   title: 'The Truly Staggering Cost Of Inventing New Drugs'
 
+- id: self16
+  type: article-journal
+  author:
+  - family: Espinosa
+    given: D.
+  - family: Fernández
+    given: J.A.
+  - family: Almanza
+    given: I.A.
+  issued:
+    date-parts:
+    - - 2016
+      - 6
+  title: 'Sistema de acoplamiento molecular (reporte técnico)'
+  publisher: Escuela Superior de Cómputo - IPN
+  publisher-place: Ciudad de México, México.
+  language: es-MX
 
 ...

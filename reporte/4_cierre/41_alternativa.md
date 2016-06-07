@@ -14,6 +14,6 @@ $n_\mathrm{capas}$
 Esquema de edad
   ~ Polinomial (apartado \vref{esquemas-de-edad}).
 
-En la figura \ref{plot-libre} se puede ver la evolución del mejor individuo a lo largo de 20 generaciones, alrededor de la generación 13, llegamos al resultado deseado, ya que converge llegando a la estructura que ocurre en la naturaleza..
+En la figura \ref{plot-libre} se puede ver la evolución del mejor individuo a lo largo de las 250 generaciones. A partir de la iteración 113 parece estancarse, pero vuelve a haber una variación en la iteración 204. Esto refleja el hecho de que durante toda la ejecución va variando, pero no le son suficientes las 250 iteraciones para alcanzar el resultado esperado, marcado en la línea verde. En esta ejecución el sistema tardó aproximadamente 5 horas y media.
 
 !(Gráfica de convergencia para el caso de prueba 3PTB con un esquema de búsqueda libre.\label{plot-libre})[img/pruebas/busqlibre_3ptb.jpg]

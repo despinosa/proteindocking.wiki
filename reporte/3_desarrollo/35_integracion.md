@@ -396,7 +396,7 @@ Para probar la versión final del proyecto se utilizaron casos de estudio conoci
 
 ### Tripsina en complejo con inhibidor (3PTB)
 Tripsina
-  ~ La tripsina es una enzima peptidasa que rompe enlaces peptídicos de las proteínas mediante hidrólisis para formar péptidos de menor tamaño y aminoácidos. Se produce en el páncreas y se secreta en el duodeno, donde es esencial para la digestión. La activación de la tripsina puede dar lugar a una serie de acontencimientos que causan autodigestión pancreatíca, lo que resulta en pancreatitis.
+  ~ La tripsina es una enzima peptidasa que rompe enlaces peptídicos de las proteínas mediante hidrólisis para formar péptidos de menor tamaño y aminoácidos. Se produce en el páncreas y se secreta en el duodeno, donde es esencial para la digestión. La activación excesiva de la tripsina puede dar lugar a una serie de acontencimientos que causan autodigestión pancreatíca, lo que resulta en pancreatitis.
 
 Benzamidina
   ~ La benzamidina es un inhibidor reversible de la tripsina, y también es usado como ligando en la cristalografía de proteínas para evitar la degradación de la proteína de interés.
@@ -428,14 +428,14 @@ Ciclooxigenasa
   ~ La Ciclooxigenasa (COX) o prostaglandina-endoperóxido sintasa, es una enzima que permite al organismo producir unas sustancias llamadas prostaglandinas a partir del ácido araquidónico. Tiene como función mediar en los procesos de inflamación y en la señalización por prostanoides. La COX-2 se expresa tras inducción inflamatoria, aunque es constitutiva en SNC y riñón.
 
 Ibuprofeno
-  ~ El ibuprofeno es un antiinflamatorio no esteroideo (AINE), utilizado frecuentemente como antipirético y para el alivio sintomático del dolor de cabeza (cefalea), dolor dental (odontalgia), dolor muscular o mialgia, molestias de la menstruación (dismenorrea), dolor neurológico de carácter leve y dolor postquirúrgico. También se usa para tratar cuadros inflamatorios, como los que se presentan en artritis, artritis reumatoide (AR) y artritis gotosa.
+  ~ El ibuprofeno es un antiinflamatorio no esteroideo (AINE), utilizado frecuentemente como antipirético y para el alivio sintomático del dolor de cabeza (cefalea), dolor dental (odontalgia), dolor muscular o mialgia, molestias de la menstruación (dismenorrea), dolor neurológico de carácter leve y dolor postquirúrgico. También se usa para tratar cuadros inflamatorios, como los que se presentan en artritis, artritis reumatoide (AR) y artritis gotosa.
 
 ![Gráfica de convergencia para el caso de prueba 4PH9.\label{plot-4ph9}](img/grafica4ph9.png)
 
 
 ### Proteasa del VIH en complejo con inhibidor (1EC3)
 Proteasa
-  ~ Una proteasa es cualquier enzima que comienza el catabolismo por hidrólisis de los enlaces péptidos que unen a los aminoácidos en una cadena. Algunos viruses expresan su genoma completo en una proteína y usan una proteasa para unirla a unidades funcionales del huésped.
+  ~ Una proteasa es cualquier enzima que comienza el catabolismo por hidrólisis de los enlaces péptidos que unen a los aminoácidos en una cadena. Algunos viruses expresan su genoma completo en una proteína y usan una proteasa para unirla a unidades funcionales del huésped.
 
 Inhibidor
   ~ Un inhibidor de enzimas es una molécula que se une a una enzima y decrementa su actividad. Como esta acción puede matar un patógeno o corregir un desequilibrio metabólico, muchas drogas son inhibidores.

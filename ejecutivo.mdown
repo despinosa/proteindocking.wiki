@@ -1,19 +1,27 @@
 % Sistema de acoplamiento molecular
-% D. Espinosa \and J.A. Fernández \and I.A. Almanza
+% D. Espinosa \and J.A. Fernández \and I.A. Almanza \and Dr. Jorge Luis Rosas Trigueros \and Dra. Rosaura Palma Orozco
 % Escuela Superior de Cómputo I.P.N. México D.F
+% Tel. 57-29-6000 ext. 52000 y 52021. E-mail: jfernandez@ipn.mx, despinosa@ipn.mx, almanza@ipn.mx
 
-## Introducción
-El acoplamiento molecular de estructuras de ligandos con proteínas es un paso clave en el desarrollo de nuevos fármacos, ya que al unir una molécula, comunmente un ligando pequeño, a otra más grande se realizan cambios fisiológicos, las uniones conformadas muestran una complementaridad en energía y geometría [[@teodoro01]]. Este problema se define como el proceso de buscar ligandos que se unan a una proteína de manera geométrica y energética aceptable para las dos moléculas. Ha sido formulado en un problema de optimización de energía en las diferentes posibles uniones ligando con proteína.
+I. Introducción
+El acoplamiento molecular de estructuras de ligandos con proteínas es un paso clave en el desarrollo de nuevos fármacos, ya que al unir una molécula, comúnmente un ligando pequeño, a otra más grande se realizan cambios fisiológicos, las uniones conformadas muestran una complementaridad en energía y geometría [[@teodoro01]]. Este problema se define como el proceso de buscar ligandos que se unan a una proteína de manera geométrica y energética aceptable para las dos moléculas. Ha sido formulado en un problema de optimización de energía en las diferentes posibles uniones ligando con proteína.
 
 Esto se puede atacar utilizando algoritmos de acoplamiento. Los problemas clave que se atacan en dichos algoritmos son obtener la menor cantidad de energía libre posible entre las uniones del ligando con la proteína y realizarlo en un tiempo computacional razonable, es decir, el menor posible. Esto último es relevante porque al experimentar con la conformación de las dos moléculas resulta una infinidad de posibilidades de acoplamientos resultantes.
 
 Entonces se necesita por un lado una función de valoración que pueda distinguir con alta selectividad y eficiencia entre estructuras acopladas correctamente e incorrectamente, según su energía total. Por otro lado, se requiere un algoritmo de búsqueda que pueda realizar robusta y eficientemente la minimización global de dicha función de valoración. Es importante destacar que para este problema es particularmente importante encontrar la conformación óptima global y no localmente.
 
+Los primeros sistemas realizados para el docking utilizaban la transformada rápida de Fourier para lograr un acercamiento eficiente a los posibles espacios acoplables [[@bajaj11]]. Por otro lado, otros han empleado el conocimiento bioquímico del proceso de acoplamiento para predecirlo; estos incluyen sistemas que implementaban algoritmos que utilizan la forma de las moléculas e información fisicoquímica [[@geppert10]].
+
+El acoplamiento de biomoléculas actualmente se suele atacar como un problema de optimización. Se tienen dos estructuras, proteína y ligando, de las que busca la conformación más estable. Esto implica que su energía libre sea mínima. Así, se tiene una heurística intuitiva para la búsqueda de la configuración más estable. Hay que resaltar que el acoplamiento molecular es una herramienta de suma importancia en el diseño racional de fármacos.
+
+El problema que se plantea aún no ha sido completamente resuelto; ni en la metodología de predicción, ni en la manera de valorar la calidad del resultado obtenido.
+
 El presente trabajo se enfoca a dar una solución aproximada al acoplamiento en el caso en que ni la proteína ni el ligando son flexibles. Este caso se da, por ejemplo, cuando se acoplan neurotransmisores o proteínas de transporte vitales.
+Dicha solución se presente como un sistema computacional para simular el acoplamiento molecular de un ligando a una proteína considerando restricciones geométricas y energéticas usando técnicas evolutivas.
 
 
 
-## Método
+II. Metodología
 La solución propuesta consiste en un sistema modular multiplataforma implementado en el lenguaje Python. Se distribuye como complemento para el popular software de visualización de estructuras moleculares PyMOL [[@pymol16]]. Además, se ocupa el software GROMACS [[@szilard15]], estándar en la simulación de dinámica molecular, para obtener la energía libre en alguna conformación propuesta y así tener una heurística qué optimizar.
 
 ### Problema de acoplamiento
@@ -135,20 +143,34 @@ $n_\mathrm{torneo}$
 De los métodos de reemplazo definidos en la sección \ref{reemplazo}, se optó por el propuesto, $\lambda + q \mu$. Se ocupa el parámetro del algoritmo genético $\mathrm{taza}_\mathrm{cruza}$, que define la taza de cruza al crear una población nueva. Se toma que $q = 1 - \mathrm{taza}_\mathrm{cruza}$.
 
 
+III. Resultados
+### Pruebas
+Se realizaron diversas pruebas, de las cuales graficamos la evolución del mejor individuo en un promedio de 10 ejecuciones cada una, utilizando entre 20 a 25 generaciones y 35 individuos. Al probar con el par proteasa del VIH en complejo con inhibidor obtuvimos un resultado diferente al que se debió de obtener basándonos en el caso estudiado. Debido a que en este caso en particular el tamaño del ligando excede las dimensiones de las cavidades propuestas. Se puede adaptar el sistema a que realize una búsqueda libre sin necesidad de tener cavidades para resolver este problema.
 
-## Resultados
-### Caso de prueba: 3PTB
+#### Caso de prueba: Tripsina en complejo con inhibidor
 En la figura \ref{plot-3ptb} se aprecia el resultado del promedio de 10 ejecuciones del algoritmo, con un máximo de 25 generaciones cada una. Se puede ver como va evolucionando el mejor individuo de la población, hasta converger en la generación 21, donde deja de evolucionar.
 
 ![Gráfica de convergencia para el caso de estudio 3PTB.\label{plot-3ptb}](img/grafica3ptb.png)
 
+#### Caso de prueba: Transferasa con riboflavina
+
+En la figura \ref{plot-1nb9} se puede ver la evolución del mejor individuo a lo largo de 20 generaciones, alrededor de la generación 13, se llega al resultado deseado, ya que converge llegando a la estructura que ocurre en la naturaleza.
+
+![Gráfica de convergencia para el caso de prueba 1NB9.\label{plot-1nb9}](img/grafica1nb9.png)
+
+#### Caso de prueba: Ciclooxigenasa con ibuprofeno
+
+El algoritmo llegó al resultado deseado para este caso de prueba en ejecuciones de 25 generaciones, como se puede ver en la figura \ref{plot-4ph9}.
+
+![Gráfica de convergencia para el caso de prueba 4PH9.\label{plot-4ph9}](img/grafica4ph9.png)
 
 
-## Conclusiones
-El presente trabajo muestra el resultado de combinar las ramas de biología y química con la ingeniería en sistemas computacionales. Al hacer una abstracción de un problema muy estudiado en la biología como lo es el acoplamiento molecular es posible modelar una solución haciendo uso de sistemas computacionales. Se incorporó conocimiento de diversas ramas entre las que destacan el cómputo evolutivo, sistemas operativos, cómputo paralelo, gráficos por computadora y Bioinformática se ha dado una solución eficiente a dicho problema. Esto se sostiene en los resultados de pruebas sobre los casos de estudio, a los cuales el sistema dio soluciones cercanas a las esperadas.
+IV. Conclusiones
+El presente trabajo muestra el resultado de combinar las ramas de biología y química con la ingeniería en sistemas computacionales. Al hacer una abstracción de un problema muy estudiado en la biología como lo es el acoplamiento molecular es posible modelar una solución haciendo uso de sistemas computacionales. Se incorporó conocimiento de diversas ramas entre las que destacan el cómputo evolutivo, sistemas operativos, cómputo paralelo, gráficos por computadora y Bioinformática se ha dado una solución eficiente a dicho problema. Esto se sostiene en los resultados de pruebas sobre los casos de estudio, a los cuales el sistema dio soluciones sumamente cercanas a las esperadas. Teniendo un porcentaje de efectividad del setenta y cinco por ciento, lo cual, al ser un sistema auxiliar es de gran ayuda al usuario para complementar sus conocimientos.
 
-El algoritmo implementado muestra una rápida convergencia para los casos probados, y, además, devuelve una solución consistente en las diferentes ejecuciones, gracias a la exhastiva búsqueda lográda con los métodos que se expusieron anteriormente (sección \ref{notas-de-implementaciuxf3n}). Se considera que es una aportación valiosa sobre la que seguramente se podrá seguir trabajando gracias al diseño modular y escalable, aunado a la accesibilidad de la plataforma elegida, Python.
+El algoritmo implementado muestra una rápida convergencia para los casos probados, y, además, devuelve una solución consistente en las diferentes ejecuciones, gracias a la exhastiva búsqueda lográda con los métodos que se expusieron en la tesis [[@self16]]. Se considera que es una aportación valiosa sobre la que seguramente se podrá seguir trabajando gracias al diseño modular y escalable, aunado a la accesibilidad de la plataforma elegida, Python.
 
-
+## Reconocimiento
+Los  autores  agradecen  a  la  Escuela  Superior  de  Cómputo  del Instituto Politécnico Nacional por el apoyo recibido y las facilidades otorgadas para el  desarrollo del presente trabajo terminal.
 
 ## Referencias

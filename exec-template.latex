@@ -2,12 +2,13 @@
 $if(fontfamily)$
 \usepackage{$fontfamily$}
 $else$
-\usepackage{helvetica} %lmodern}
+\usepackage{palatino}%helvetica} %lmodern}
 $endif$
 $if(linestretch)$
 \usepackage{setspace}
 \setstretch{$linestretch$}
 $endif$
+\def\tightlist{}
 \usepackage{amssymb,amsmath}
 \usepackage{ifxetex,ifluatex}
 \usepackage{fixltx2e} % provides \textsubscript

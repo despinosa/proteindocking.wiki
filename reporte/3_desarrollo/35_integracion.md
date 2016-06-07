@@ -385,14 +385,7 @@ Descripción(Escenario):
 ![Diagrama de componentes del sistema.](img/DiagramasUML3/ComponentDiagram1.png)
 
 ## Pruebas
-Para probar la versión final del proyecto se utilizaron casos de estudio conocidos y publicados por expertos en el área. Se ejecutó el algoritmo 10 veces y se tomó el promedio de las ejecuciones para cada uno los casos con una misma configuración del algoritmo, la cual sigue.
-
-- 4 capas de ALPS.
-- Esquema de edad de Fibonacci (apartado \vref{esquemas-de-edad})
-- Tamaño de población de 35 individuos
-- Factor de mutación de 0.1
-- Tasa de cruza de 0.8
-- Número máximo de 25 generaciones.
+Para probar la versión final del proyecto se utilizaron casos de estudio conocidos y publicados por expertos en el área. Se ejecutó el algoritmo 10 veces y se tomó el promedio de las ejecuciones para cada uno los casos con una misma configuración del algoritmo, como se especifica en el apartado \vref{notas-de-implementaciuxf3n-2}.
 
 ### Tripsina en complejo con inhibidor (3PTB)
 Tripsina
@@ -418,7 +411,7 @@ Transferasa
 Riboflavina
   ~ La riboflavina es una vitamina B. Se puede encontrar en ciertos alimentos como la leche, la carne, los huevos, las nueces, la harina enriquecida y las verduras de color verde. La riboflavina es utilizada para la prevención de bajos niveles de riboflavina (deficiencia de riboflavina), para el cáncer cervical y los dolores de cabeza de migraña.
 
-En la figura \ref{plot-1nb9} se puede ver la evolución del mejor individuo a lo largo de 20 generaciones, alrededor de la generación 13, llegamos al resultado deseado, ya que converge llegando a la estructura que ocurre en la naturaleza. También se puede ver la convergencia para el caso de prueba 4PH9 llegando al resultado deseado en ejecuciones de 25 generaciones, como se puede ver en la figura \ref{plot-4ph9}.
+En la figura \ref{plot-1nb9} se puede ver la evolución del mejor individuo a lo largo de 20 generaciones, alrededor de la generación 13, se llega al resultado deseado, ya que converge llegando a la estructura que ocurre en la naturaleza.
 
 ![Gráfica de convergencia para el caso de prueba 1NB9.\label{plot-1nb9}](img/grafica1nb9.png)
 
@@ -429,6 +422,8 @@ Ciclooxigenasa
 
 Ibuprofeno
   ~ El ibuprofeno es un antiinflamatorio no esteroideo (AINE), utilizado frecuentemente como antipirético y para el alivio sintomático del dolor de cabeza (cefalea), dolor dental (odontalgia), dolor muscular o mialgia, molestias de la menstruación (dismenorrea), dolor neurológico de carácter leve y dolor postquirúrgico. También se usa para tratar cuadros inflamatorios, como los que se presentan en artritis, artritis reumatoide (AR) y artritis gotosa.
+
+El algoritmo llegó al resultado deseado para este caso de prueba en ejecuciones de 25 generaciones, como se puede ver en la figura \ref{plot-4ph9}.
 
 ![Gráfica de convergencia para el caso de prueba 4PH9.\label{plot-4ph9}](img/grafica4ph9.png)
 
@@ -448,6 +443,32 @@ El par acoplado devuelto por el sistema se observa en color verde en la figura \
 
 ## Notas de implementación
 Como se detalló anteriormente, el sistema realiza la evaluación de propuestas de solución a través de la herramienta auxiliar GROMACS. Por ello se hace uso intensivo de operaciones de entrada y salida para comunicarse con dicha herramienta. Se trabaja en el directorio temporal del sistema operativo, que puede ser modificado facilmente por el usuario. Se recomienda encarecidamente considerar el uso de un disco virtual en memoria RAM, como `tmpfs` en Linux/GNU o su equivalente. En el manual de usuario se detallan instrucciones de cómo configurar esto. Se aseguró que existen alternativas para los sistemas operativos Windows, OS X y Linux/GNU.
+
+Se fijaron los parámetros del algoritmo genético (apartado \vref{notas-de-implementaciuxf3n-1}) de la manera que se encontró óptima para el problema, la cual sigue.
+
+$\mu$
+  ~ 35.
+
+$\mathrm{tasa}_\mathrm{muta}$
+  ~ 0.1.
+
+$\mathrm{tasa}_\mathrm{cruza}$
+  ~ 0.8.
+
+$\mathrm{reemp}$
+  ~ $\lambda + \mu$.
+
+$\mathrm{cruza}$
+  ~ Cruza en un punto (apartado \vref{cruza-en-un-punto}).
+
+$\mathrm{gen}_\mathrm{max}$
+  ~ 25.
+
+$n_\mathrm{capas}$
+  ~ 4.
+
+Esquema de edad
+  ~ Fibonacci (apartado \vref{esquemas-de-edad}).
 
 El sistema se distribuirá como un archivo _zip_, el cual contiene los archivos de código fuente, así como ciertos archivos necesarios para el correcto funcionamiento del mismo. Dicho archivo se instalará como un plugin, haciendo uso de la herramienta auxiliar PyMOL. Los archivos necesarios son los siguientes:
 

@@ -48,7 +48,7 @@ Posteriormente se pasa a una etapa de preprocesado con `grompp`, donde se obtien
 
 Partiendo de esta representación, es posible realizar diversas simulaciones de dinámica molecular. Para el presente trabajo es de paricular interés la simulación de minimización de energía.
 
-##### ITP
+#### ITP
 _Include Topology_ es un archivo de descripción de topología usado por GROMACS. Este archivo incluye una completa descripción de las interacciones internas de la proteína y es requerido para realizar simulaciones de dinámica molecular. [[@itp15]]
 
 

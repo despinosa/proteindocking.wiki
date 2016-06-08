@@ -7,9 +7,9 @@ Se recomienda verificar la validez de los resultados entregados por el sistema, 
 
 
 ## Redescubrimiento de cavidades
-Durante la etapa de pruebas destacó un caso (apartado \vref{proteasa-del-vih-en-complejo-con-inhibidor}) en que el sistema no fue capaz de encontrar el acoplamiento esperado. Para éste y posiblemente otros problemas de acoplamiento, las cavidades identificadas por la herramienta auxiliar LISE no puedan ser las suficientes para resolver el problema. Por lo tanto, alternativamente a la sugerencia en el apartado \vref{validaciuxf3n-de-la-implementaciuxf3n-con-buxfasqueda-libre}), se recomienda adaptar el sistema para que pueda reconocer nuevas posibles cavidades de acuerdo al tamaño del ligando.
+Durante la etapa de pruebas destacó un caso (apartado \vref{proteasa-del-vih-en-complejo-con-inhibidor-1ec3}) en que el sistema no fue capaz de encontrar el acoplamiento esperado. Para éste y posiblemente otros problemas de acoplamiento, las cavidades identificadas por la herramienta auxiliar LISE no puedan ser las suficientes para resolver el problema. Por lo tanto, alternativamente a la sugerencia en el apartado \vref{validaciuxf3n-de-la-implementaciuxf3n-con-buxfasqueda-libre}), se recomienda adaptar el sistema para que pueda reconocer nuevas posibles cavidades de acuerdo al tamaño del ligando.
 
-Se propone el siguiente algoritmo para la búsqueda de cavidades adicionales en casos como el probado en el apartado \vref{proteasa-del-vih-en-complejo-con-inhibidor}.
+Se propone el siguiente algoritmo para la búsqueda de cavidades adicionales en casos como el antes mencionado.
 
 1. _Trazar_ todas las rectas posibles uniendo las cavidades.
 2. Detectar si hay paso libre entre ellas, i.e. no hay ningún átomo a una distancia por definir de la recta.

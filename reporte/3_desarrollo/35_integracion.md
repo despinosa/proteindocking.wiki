@@ -16,205 +16,205 @@ Biopython es un módulo que usamos para acceder a métodos ya desarrollados por 
 #### Clase `DockingProblem`
 Es una clase abstracta que define el problema de acoplamiento y, tras la ejecución del algoritmo de predicción, su solución.
 
-##### Atributo `ligand_model`
-Modelo del ligando.
+Atributo `ligand_model`
+  ~ Modelo del ligando.
 
-##### Atributo `ligand_chain`
-Contiene la cadena del ligando.
+Atributo `ligand_chain`
+  ~ Contiene la cadena del ligando.
 
-##### Atributo `protein_struct`
-Contiene la estructura de la proteína.
+Atributo `protein_struct`
+  ~ Contiene la estructura de la proteína.
 
-##### Atributo `cavities_chain`
-Contiene las cadenas de las cavidades.
+Atributo `cavities_chain`
+  ~ Contiene las cadenas de las cavidades.
 
-##### Método  `load_ligand`
-Carga el ligando.
+Método  `load_ligand`
+  ~ Carga el ligando.
 
-##### Método `load_protein` 
-Carga la proteína. 
+Método `load_protein` 
+  ~ Carga la proteína. 
 
-##### Método `load_cavities` 
-Carga las cavidades. 
+Método `load_cavities` 
+  ~ Carga las cavidades. 
 
-##### Método `encode` 
-Codifica el problema en un arreglo de longitud 6, se construye una _ruleta_ de selección para determinar la cavidad a probar en una solución propuesta. También se definen los límites superior e inferior de cada posición del arreglo.
+Método `encode` 
+  ~ Codifica el problema en un arreglo de longitud 6, se construye una _ruleta_ de selección para determinar la cavidad a probar en una solución propuesta. También se definen los límites superior e inferior de cada posición del arreglo.
 
-##### Método `fitness`
-Se encarga de calificar al complejo acoplado en función de cuánta energía libre resultante. 
+Método `fitness`
+  ~ Se encarga de calificar al complejo acoplado en función de cuánta energía libre resultante. 
 
-##### Método `estimate_progress` 
-Devuelve el ratio del avance de la solución al problema de acoplamiento. 
+Método `estimate_progress` 
+  ~ Devuelve el ratio del avance de la solución al problema de acoplamiento. 
 
-##### Método `solve` 
-Inicia la solución del problema.
+Método `solve` 
+  ~ Inicia la solución del problema.
 
 #### Clase `DockedPair`
 Representa una posible solución al problema de acoplamiento. Contiene la información de un par acoplado.
 
-##### Atributo `structure`
-Estructura del complejo ligado.
+Atributo `structure`
+  ~ Estructura del complejo ligado.
 
-##### Atributo `ligand`
-Cadena del ligando.
+Atributo `ligand`
+  ~ Cadena del ligando.
 
-##### Atributo `protein`
-Cadena de la proteina.
+Atributo `protein`
+  ~ Cadena de la proteina.
 
-##### Atributo `cavities`
-Cadena de las cavidades de la proteína.
+Atributo `cavities`
+  ~ Cadena de las cavidades de la proteína.
 
-##### Método `decode`
-Transforma el objeto `DockedPair` a la solución correspondiente al arreglo de 6 numeros reales dado.
+Método `decode`
+  ~ Transforma el objeto `DockedPair` a la solución correspondiente al arreglo de 6 numeros reales dado.
 
-##### Método `free_energy`
-Devuelve la energía libre del complejo acoplado.
+Método `free_energy`
+  ~ Devuelve la energía libre del complejo acoplado.
 
 #### Clase `ALPSDocking`
 Implementación de la clase ALPS para el problema de acoplamiento.
 
-##### Método `estimate_progress` 
-Estima el avance del algoritmo. 
+Método `estimate_progress` 
+  ~ Estima el avance del algoritmo. 
 
-##### Método `solve` 
-Inicia el proceso de solución.
+Método `solve` 
+  ~ Inicia el proceso de solución.
 
-##### Método `ALPS.setup`
-Constructor de la clase ALPS, configura los parámetros con los que correrá el algoritmo, y con los que se iniciará cada capa.
+Método `ALPS.setup`
+  ~ Constructor de la clase ALPS, configura los parámetros con los que correrá el algoritmo, y con los que se iniciará cada capa.
 
 #### Clase `Chromosome`
 Los objetos `Chromosome` son los individuos solución; es la abstracción en un arreglo de las propuestas de solución al problema. 
 
-##### Atributo `birth` 
-Define en cuándo se creó el individuo. 
+Atributo `birth` 
+  ~ Define en cuándo se creó el individuo. 
 
-##### Atributo `score` 
-Es la calificación otorgada al individuo. 
+Atributo `score` 
+  ~ Es la calificación otorgada al individuo. 
 
-##### Método `fitness` 
-Define la función con la cual asigna el score.
+Método `fitness` 
+  ~ Define la función con la cual asigna el score.
 
-##### Método `mutate` 
-Define como muta el individuo.
+Método `mutate` 
+  ~ Define como muta el individuo.
 
 #### Clase `ALPS`
 ALPS es una clase abstracta. ALPS es el algoritmo genético que se dedicará a explorar el espacio de soluciones en busca de la mejor.
 
-##### Atributo `pop_size` 
-Es el tamaño de la población.
+Atributo `pop_size` 
+  ~ Es el tamaño de la población.
 
-##### Atributo `tourn_size` 
-Es el tamaño del torneo.
+Atributo `tourn_size` 
+  ~ Es el tamaño del torneo.
 
-##### Atributo `mutate_cycles` 
-Es el número de ciclos de mutación.
+Atributo `mutate_cycles` 
+  ~ Es el número de ciclos de mutación.
 
-##### Atributo `preservar` 
-Son los individuos que se preservan en el elitismo (cuando aplica).
+Atributo `preservar` 
+  ~ Son los individuos que se preservan en el elitismo (cuando aplica).
 
-##### Atributo `reprod_cycles` 
-Son los ciclos de reproducción.
+Atributo `reprod_cycles` 
+  ~ Son los ciclos de reproducción.
 
-##### Atributo `n_parents` 
-Es en número de padres requerido para el método de cruza.
+Atributo `n_parents` 
+  ~ Es en número de padres requerido para el método de cruza.
 
-##### Atributo `max_generations` 
-Es el límite de generaciones.
+Atributo `max_generations` 
+  ~ Es el límite de generaciones.
 
-##### Atributo `generation` 
-Es el número de generación actual.
+Atributo `generation` 
+  ~ Es el número de generación actual.
 
-##### Atributo  `limits` 
-Son los límites superior e inferior para los individuos.
+Atributo  `limits` 
+  ~ Son los límites superior e inferior para los individuos.
 
-##### Atributo `layers` 
-Son las capas del algoritmo.
+Atributo `layers` 
+  ~ Son las capas del algoritmo.
 
-##### Método `stop_condition` 
-Describe la condición de paro para el algoritmo.
+Método `stop_condition` 
+  ~ Describe la condición de paro para el algoritmo.
 
-##### Método `crossover` 
-Define la cruza para dar a luz a un nuevo individuo.
+Método `crossover` 
+  ~ Define la cruza para dar a luz a un nuevo individuo.
 
-##### Método `elitismo` 
-Es el método de selección del elitismo
+Método `elitismo` 
+  ~ Es el método de selección del elitismo
 
-##### Método `fitness` 
-Es el método que califica al individuo.
+Método `fitness` 
+  ~ Es el método que califica al individuo.
 
-##### Método `start_layers` 
-Inicializa las capas.
+Método `start_layers` 
+  ~ Inicializa las capas.
 
-##### Método `join_layers` 
-Envía la señal de join actual a los hilos.
+Método `join_layers` 
+  ~ Envía la señal de join actual a los hilos.
 
-##### Método `setup`
-Establece los valores para el algoritmo genético.
+Método `setup`
+  ~ Establece los valores para el algoritmo genético.
 
 #### Clase `ALPSTest`
 Es una clase que implementa ALPS para una función de prueba.
 
-##### Atributo `lower`
-Límite inferior.
+Atributo `lower`
+  ~ Límite inferior.
 
-##### Atributo `upper`
-Límite superior.
+Atributo `upper`
+  ~ Límite superior.
 
-##### Método ``decode`
-Decodifica el cromosoma
+Método ``decode`
+  ~ Decodifica el cromosoma
 
-##### Método `levi`
-Establece como función fitness a la funcion Levi.
+Método `levi`
+  ~ Establece como función fitness a la funcion Levi.
 
-##### Método `easom`
-Estabelce como función de fitness a la función Easom.
+Método `easom`
+  ~ Estabelce como función de fitness a la función Easom.
 
-##### Método `rastrigin`
-Establece como función fitness a la función Rastrigin.
+Método `rastrigin`
+  ~ Establece como función fitness a la función Rastrigin.
 
-##### Método `random_fitness`
-Le otorga un número random al fitness.
+Método `random_fitness`
+  ~ Le otorga un número random al fitness.
 
-##### Método `run`
-Método run de la clase.
+Método `run`
+  ~ Método run de la clase.
 
-##### Método `fitnesss`
-Calcula el fitness del individuo.
+Método `fitnesss`
+  ~ Calcula el fitness del individuo.
 
 
 #### Clase `ALPSLayer`
-##### Atributo `name` 
-En el nombre del hilo sobre el que se ejecuta la capa.
+Atributo `name` 
+  ~ En el nombre del hilo sobre el que se ejecuta la capa.
 
-##### Atributo `max_age` 
-El límite superior de edad que puede tener un individuo en esa capa
+Atributo `max_age` 
+  ~ El límite superior de edad que puede tener un individuo en esa capa
 
-##### Atributo `prev_layer`
-Es la capa anterior a la capa en la que se está trabajando.
+Atributo `prev_layer`
+  ~ Es la capa anterior a la capa en la que se está trabajando.
 
-##### Atributo `next_layer` 
-Es la capa siguiente en la que se está trabajando.
+Atributo `next_layer` 
+  ~ Es la capa siguiente en la que se está trabajando.
 
-##### Atributo `population` 
-Es la población de la capa. 
+Atributo `population` 
+  ~ Es la población de la capa. 
 
-##### Método `rand_pop` 
-Genera población aleatoriamente y sólo se ocupa para la capa 0.
+Método `rand_pop` 
+  ~ Genera población aleatoriamente y sólo se ocupa para la capa 0.
 
-##### Método `redistribute` 
-Redistribuye la población en las capas según su edad.
+Método `redistribute` 
+  ~ Redistribuye la población en las capas según su edad.
 
-##### Método `iterate` 
-Corre una iteración del algoritmo genético.
+Método `iterate` 
+  ~ Corre una iteración del algoritmo genético.
 
-##### Método `reproduce` 
-Hace que reproduzca la población.
+Método `reproduce` 
+  ~ Hace que reproduzca la población.
 
-##### Método `mutate` 
-Hace que la población mute.
+Método `mutate` 
+  ~ Hace que la población mute.
 
-##### Atributo `run` 
-Inicia la ejecución del hilo de la capa.
+Atributo `run` 
+  ~ Inicia la ejecución del hilo de la capa.
 
 #### Clase `Thread`
 Función de librería, es la implementación de un hilo en python.
@@ -222,53 +222,53 @@ Función de librería, es la implementación de un hilo en python.
 #### Clase `gmx`
 Es una interfaz a la herramienta auxiliar GROMACS.
 
-##### Atributo `protein_file` 
-Es el archivo de la proteína.
+Atributo `protein_file` 
+  ~ Es el archivo de la proteína.
 
-##### Atributo `forcefield` 
-Es el campo de fuerza.
+Atributo `forcefield` 
+  ~ Es el campo de fuerza.
 
-##### Atributo `ligand_name` 
-El identificador del ligando. 
+Atributo `ligand_name` 
+  ~ El identificador del ligando. 
 
-##### Atributo `protein_ligand_box_file` 
-Es el archivo del par acoplado.
+Atributo `protein_ligand_box_file` 
+  ~ Es el archivo del par acoplado.
  
-##### Atributo `em_file` 
-Es un archivo de configuración.
+Atributo `em_file` 
+  ~ Es un archivo de configuración.
 
-##### Atributo `files_route` 
-La raiz del directorio de trabajo.
+Atributo `files_route` 
+  ~ La raiz del directorio de trabajo.
 
-##### Atributo `docked_files_route` 
-La raiz de los archivos de acoplamiento.
+Atributo `docked_files_route` 
+  ~ La raiz de los archivos de acoplamiento.
 
-##### Atributo `docked_pair`
-El par acoplado
+Atributo `docked_pair`
+  ~ El par acoplado
 
-##### Atributo `protein_topology` 
-Archivo de topología que describe a la proteína.
+Atributo `protein_topology` 
+  ~ Archivo de topología que describe a la proteína.
 
-##### Atributo `cmd_hydrogens` 
-Comando que agrega los hidrógenos a una estructura PDB.
+Atributo `cmd_hydrogens` 
+  ~ Comando que agrega los hidrógenos a una estructura PDB.
 
-##### Atributo `cmd_fitness`
-Comando que devuelve el fitness.
+Atributo `cmd_fitness`
+  ~ Comando que devuelve el fitness.
 
-##### Método `nspaces` 
-Función que agrega n espacios a una cadena.
+Método `nspaces` 
+  ~ Función que agrega n espacios a una cadena.
 
-##### Método `add_molecule` 
-Agrega una molécula al sistema.
+Método `add_molecule` 
+  ~ Agrega una molécula al sistema.
 
-##### Método `generate_protein_topology` 
-Genera la topología de la proteína.
+Método `generate_protein_topology` 
+  ~ Genera la topología de la proteína.
 
-##### Método `add_hydrogens`
-Agrega hidrógenos a una estructura.
+Método `add_hydrogens`
+  ~ Agrega hidrógenos a una estructura.
 
-##### Método `calculate_fitness` 
-Devuelve la energía libre del sistema.
+Método `calculate_fitness` 
+  ~ Devuelve la energía libre del sistema.
 
 #### Clase `GUI`
 Es la clase que instanciará el software PyMOL, la cual se encargará de mandar señales a algunos módulos del sistema para que se ejecuten. Contiene varios widgets como Labels, Texts, Buttons y Progress bar característicos de Tkinter, hereda de la clase Toplevel, y se le pasa un parámetro master.root, el cual será la ventana principal de PyMOL, contiene un método para sincronizar el módulo de acoplamiento con la barra de progreso del sistema, ya que se correran en diferentes hilos, de esta manera mostramos cuánto a avanzado el proceso de acoplamiento. 
@@ -442,9 +442,8 @@ El par acoplado devuelto por el sistema se observa en color verde en la figura \
 
 
 ## Notas de implementación
-Como se detalló anteriormente, el sistema realiza la evaluación de propuestas de solución a través de la herramienta auxiliar GROMACS. Por ello se hace uso intensivo de operaciones de entrada y salida para comunicarse con dicha herramienta. Se trabaja en el directorio temporal del sistema operativo, que puede ser modificado facilmente por el usuario. Se recomienda encarecidamente considerar el uso de un disco virtual en memoria RAM, como `tmpfs` en Linux/GNU o su equivalente. En el manual de usuario se detallan instrucciones de cómo configurar esto. Se aseguró que existen alternativas para los sistemas operativos Windows, OS X y Linux/GNU.
-
-Se fijaron los parámetros del algoritmo genético (apartado \vref{notas-de-implementaciuxf3n-1}) de la manera que se encontró óptima para el problema, la cual sigue.
+### Adecuación del algoritmo al problema
+De acuerdo a la aproximación dada al problema de acoplamiento (apartado apartado \vref{notas-de-implementaciuxf3n}), se fijaron los parámetros del algoritmo genético (apartado \vref{notas-de-implementaciuxf3n-1}) de la manera que se encontró óptima durante las pruebas. Los valores de cada parámetro siguen.
 
 $\mu$
   ~ 35.
@@ -459,7 +458,7 @@ $\mathrm{reemp}$
   ~ $\lambda + \mu$.
 
 $\mathrm{cruza}$
-  ~ Cruza en un punto (apartado \vref{cruza-en-un-punto}).
+  ~ Cruza en un punto (apartado \vref{cruza}).
 
 $\mathrm{gen}_\mathrm{max}$
   ~ 25.
@@ -467,8 +466,12 @@ $\mathrm{gen}_\mathrm{max}$
 $n_\mathrm{capas}$
   ~ 4.
 
-Esquema de edad
-  ~ Fibonacci (apartado \vref{esquemas-de-edad}).
+$\mathrm{esq}_\mathrm{edad}$
+  ~ Fibonacci.
+
+
+### Detalles técnicos
+Como se ha mencionado desde el apartado \vref{vista-general}, el sistema realiza la evaluación de propuestas de solución a través de la herramienta auxiliar GROMACS. Por ello se hace uso intensivo de operaciones de entrada y salida para comunicarse con dicha herramienta. Se trabaja en el directorio temporal del sistema operativo, que puede ser modificado facilmente por el usuario. Se recomienda encarecidamente considerar el uso de un disco virtual en memoria RAM, como `tmpfs` en Linux/GNU o su equivalente; se aseguró que existen y funcionan alternativas para plataformas Windows y OS X.
 
 El sistema se distribuirá como un archivo _zip_, el cual contiene los archivos de código fuente, así como ciertos archivos necesarios para el correcto funcionamiento del mismo. Dicho archivo se instalará como un plugin, haciendo uso de la herramienta auxiliar PyMOL. Los archivos necesarios son los siguientes:
 

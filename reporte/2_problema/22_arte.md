@@ -1,5 +1,5 @@
 # Estado del arte
-Los primeros sistemas realizados para el docking utilizaban la transformada rápida de Fourier para lograr un acercamiento eficiente a los posibles espacios acoplables [[@bajaj11]]. Por otro lado, otros han empleado el conocimiento bioquímico del proceso de acoplamiento para predecirlo; estos incluyen sistemas que implementaban algoritmos que utilizan la forma de las moléculas e información fisicoquímica [[@geppert10]].
+Los primeros sistemas realizados para el acoplamiento utilizaban la transformada rápida de Fourier para lograr un acercamiento eficiente a los posibles espacios acoplables [[@bajaj11]]. Por otro lado, otros han empleado el conocimiento bioquímico del proceso de acoplamiento para predecirlo; estos incluyen sistemas que implementaban algoritmos que utilizan la forma de las moléculas e información fisicoquímica [[@geppert10]].
 
 El acoplamiento de biomoleculas actualmente se suele atacar como un problema de optimización. Se tienen dos estructuras, proteína y ligando, de las que busca la conformación más estable. Esto implica que su energía libre sea mínima. Así, se tiene una heurística intuitiva para la búsqueda de la configuración más estable.
 
@@ -45,39 +45,39 @@ Para algunos métodos de selección es posible variar la presión. [[@goldberg91
 
 De la literatura se conoce un análisis formal comparativo de los principales métodos de selección. A continuación se detallan los dos empleados en el presente trabajo.
 
-##### Selección por torneo
-Esta selección se efectúa mediante una comparación entre un pequeño subconjunto de individuos elegidos al azar de la población. Con este método de selección se previene, en cierto grado, la convergencia prematura y es rápido debido a que no se evalúa la población en su totalidad, pero la principal desventaja es que se debe establecer el parámetro correspondiente al tamaño del subconjunto a evaluar.
+Selección por torneo
+  ~ Esta selección se efectúa mediante una comparación entre un pequeño subconjunto de individuos elegidos al azar de la población. Con este método de selección se previene, en cierto grado, la convergencia prematura y es rápido debido a que no se evalúa la población en su totalidad, pero la principal desventaja es que se debe establecer el parámetro correspondiente al tamaño del subconjunto a evaluar.
 
-Para este método de selección el tiempo de _takeover_ para un torneo de tamaño $s$ sobre una población de tamaño $n$ es $\frac{1}{\ln s} (\ln n + \ln (\ln n))$. En cuanto a la complejidad en tiempo es $O(n)$. [[@goldberg91]]
+    Para este método de selección el tiempo de _takeover_ para un torneo de tamaño $s$ sobre una población de tamaño $n$ es $\frac{1}{\ln s} (\ln n + \ln (\ln n))$. En cuanto a la complejidad en tiempo es $O(n)$. [[@goldberg91]]
 
-##### Selección de ruleta
-En esta selección los mejores individuos tienen mayor probabilidad de ser elegidos, pero al mismo tiempo no descarta a los peores individuos ser elegidos, por lo que permite que haya diversidad. El mayor problema de este método es que si hay un grupo de individuos o uno solo con una aptitud mucho mayor que la del resto, se provoca un sesgo en la probabilidad de la selección, que se traduce en una pérdida de diversidad, que a su vez puede llevar a una convergencia prematura.
+Selección de ruleta
+  ~ En esta selección los mejores individuos tienen mayor probabilidad de ser elegidos, pero al mismo tiempo no descarta a los peores individuos ser elegidos, por lo que permite que haya diversidad. El mayor problema de este método es que si hay un grupo de individuos o uno solo con una aptitud mucho mayor que la del resto, se provoca un sesgo en la probabilidad de la selección, que se traduce en una pérdida de diversidad, que a su vez puede llevar a una convergencia prematura.
 
-El funcionamiento de este método consiste en que, dado un conjunto de individuos diferentes y el valor de la función objetivo para cada uno, la probabilidad de cada uno de ser escogido sea:
+    El funcionamiento de este método consiste en que, dado un conjunto de individuos diferentes y el valor de la función objetivo para cada uno, la probabilidad de cada uno de ser escogido sea:
 
-$$P(\textrm{ind}_i) = \frac{\textrm{obj}(\textrm{ind}_i)}{\sum_{j=1}^{n_\textrm{ind}} \textrm{obj}(\textrm{ind}_j})$$
+    $$P(\textrm{ind}_i) = \frac{\textrm{obj}(\textrm{ind}_i)}{\sum_{j=1}^{n_\textrm{ind}} \textrm{obj}(\textrm{ind}_j})$$
 
-Esto se puede conseguir de diferentes formas. Para el caso en que la función objetivo es fácilmente integrable, basta sustituir la sumatoria por una integral y proveer así de una aproximación contínua.
+    Esto se puede conseguir de diferentes formas. Para el caso en que la función objetivo es fácilmente integrable, basta sustituir la sumatoria por una integral y proveer así de una aproximación contínua.
 
-En caso contrario, se deben evaluar todos los individuos y, en la implementación típica, construir un arreglo de la sumatoria de los valores resultantes ordenados de forma ascendente. Entonces, dado un valor aleatorio dentro de los límites de la suma, para elegir un individuo se requiere buscar la posición en el arreglo en que se insertaría conservando el orden. El individuo en esa posición sería el elegido.
+    En caso contrario, se deben evaluar todos los individuos y, en la implementación típica, construir un arreglo de la sumatoria de los valores resultantes ordenados de forma ascendente. Entonces, dado un valor aleatorio dentro de los límites de la suma, para elegir un individuo se requiere buscar la posición en el arreglo en que se insertaría conservando el orden. El individuo en esa posición sería el elegido.
 
-El tiempo de _takeover_ para este caso también varía según la forma de la función objetivo, pero es de orden $O(n \log n)$. La complejidad en tiempo de la implementación discreta con búsqueda binaria es $O(n \log_2 n)$. [[@goldberg91]]
+    El tiempo de _takeover_ para este caso también varía según la forma de la función objetivo, pero es de orden $O(n \log n)$. La complejidad en tiempo de la implementación discreta con búsqueda binaria es $O(n \log_2 n)$. [[@goldberg91]]
 
 #### Cruza
 Una vez seleccionados los padres se procede a hacer la cruza de estos, esto consiste en el intercambio de material genético entre 2 cromosomas, esperando que el descendiente mejore la aptitud de sus padres. [[@arranz07]]
 
-##### Cruza en un punto
-Los 2 cromosomas se cortan en un punto (como se puede ver en la figura \ref{cruza1}) y se copia la información genética de uno de los padres desde el inicio hasta el punto de cruce y el resto se copia del otro progenitor.
+Cruza en un punto
+  ~ Los 2 cromosomas se cortan en un punto (como se puede ver en la figura \ref{cruza1}) y se copia la información genética de uno de los padres desde el inicio hasta el punto de cruce y el resto se copia del otro progenitor.
 
 ![Cruza en un punto [[@arranz07]]. \label{cruza1}](img/cruza1.PNG)
 
-##### Cruza en 2 puntos
-En este caso los padres se cortan en dos puntos. Como se muestra en la figura \ref{cruza2} se copiará al descendiente los genes de un cromosoma progenitor desde el principio hasta el primer punto de cruce, los genes del otro padre desde el primer punto de cruce hasta el segundo y del segundo punto de cruce hasta el final se copiará del primer progenitor.
+Cruza en 2 puntos
+  ~ En este caso los padres se cortan en dos puntos. Como se muestra en la figura \ref{cruza2} se copiará al descendiente los genes de un cromosoma progenitor desde el principio hasta el primer punto de cruce, los genes del otro padre desde el primer punto de cruce hasta el segundo y del segundo punto de cruce hasta el final se copiará del primer progenitor.
 
 ![Cruza en dos puntos [[@arranz07]]. \label{cruza2} ](img/cruza2.PNG)
 
-##### Cruza uniforme
-Cada gen descendiente se obtiene de cualquiera de los padres de forma aleatoria (figura \ref{cruzauni} ). Una opción es generar un número aleatorio. Si este número supera cierto umbral se elegirá un padre determinado y si no lo supera se elige a otro. Otra opción es seleccionar una máscara. En caso de que el bit correspondiente a la máscara esté en uno, se copia el gen de un progenitor y en caso de que esté en cero se copia el gen de otro progenitor.
+Cruza uniforme
+  ~ Cada gen descendiente se obtiene de cualquiera de los padres de forma aleatoria (figura \ref{cruzauni} ). Una opción es generar un número aleatorio. Si este número supera cierto umbral se elegirá un padre determinado y si no lo supera se elige a otro. Otra opción es seleccionar una máscara. En caso de que el bit correspondiente a la máscara esté en uno, se copia el gen de un progenitor y en caso de que esté en cero se copia el gen de otro progenitor.
 
 ![Cruza uniforme [[@arranz07]]. \label{cruzauni} ](img/cruzauni.PNG)
 
@@ -97,20 +97,21 @@ $\mu$
 
 A continuación se detallan dichos esquemas además de uno propuesto por el equipo de trabajo.
 
-##### $\lambda + \mu$
-Selecciona los mejores $\mu$ individuos de la unión de la población original con la recién creada en tiempo $O((\lambda+\mu) \log(\lambda+\mu))$. Esta estrategia es inherentemente elitista, ya que se garantiza que el mejor individuo se conserve, a costa de permitir la posibilidad que la nueva población sea igual a la original.
+$\lambda + \mu$
+  ~ Selecciona los mejores $\mu$ individuos de la unión de la población original con la recién creada en tiempo $O((\lambda+\mu) \log(\lambda+\mu))$. Esta estrategia es inherentemente elitista, ya que se garantiza que el mejor individuo se conserve, a costa de permitir la posibilidad que la nueva población sea igual a la original.
 
-##### $\lambda, \mu$
-Selecciona los mejores $\mu$ individuos de la población recién creada en tiempo $O(\lambda \log \lambda)$. Con esta estrategia es posible perder al mejor individuo si es que sólo existía en la población original, con la ventaja de asegurar un cambio en la población.
+$\lambda, \mu$
+  ~ Selecciona los mejores $\mu$ individuos de la población recién creada en tiempo $O(\lambda \log \lambda)$. Con esta estrategia es posible perder al mejor individuo si es que sólo existía en la población original, con la ventaja de asegurar un cambio en la población.
 
-##### $\lambda + q \mu$
-Selecciona una fracción $q \mu$ (con $0 < q < 1$) de los mejores individuos de la población original y el resto $(1-q) \mu$ de los mejores individuos de la población recién creada en tiempo $O(\lambda \log \lambda + \mu \log \mu)$. Esta estrategia propuesta conjunta las ventajas de las anteriores.
+$\lambda + q \mu$
+  ~ Selecciona una fracción $q \mu$ (con $0 < q < 1$) de los mejores individuos de la población original y el resto $(1-q) \mu$ de los mejores individuos de la población recién creada en tiempo $O(\lambda \log \lambda + \mu \log \mu)$. Esta estrategia propuesta conjunta las ventajas de las anteriores.
 
 ### Algoritmos genéticos Lamarckianos
 Se llama así en honor a Jean-Baptiste de Lamarck y define que las características fenotípicas que se adquieren en la vida de un individuo pueden ser hereditarias. En términos de la implementación esto se traduce en introducir un método adicional de búsqueda local. En la vida de un individuo en la población puede haber movimientos que pueden ser transmitidos a sus descendientes; esta búsqueda local altera la codificación fenotípica del individuo.
 
 ### Marco de trabajo de competición jerárquica justa (HFC)
 Es un marco de trabajo utilizado en algoritmos genéticos, programación genética y otras formas de cómputo evolutivo, fue inspirado en principios de competición justa tomando en cuenta la organización jerárquica de la competición con diferentes niveles en sistemas biológicos y sociales, este modelo está compuesto por tres diferentes componentes interdependientes:
+
 1. La organización jerárquica de individuos en relación a valores de aptitud establecidos, esto quiere decir que se establecen niveles de jerarquía acordes al valor de aptitud (fitness), en cada nivel de aptitudes puede haber una o más sub-poblaciones y estos niveles pueden forzar la migración entre individuos de las poblaciones dependiendo de su nivel de aptitud.
 2. Fuente de material genético. En el nivel de aptitud menor se generará aleatoriamente nuevo material genético aleatoriamente.
 3. Política de migración entre poblaciones. Este modelo requiere un flujo continuo del material genético entre los diferentes niveles de aptitud en la población, para eso hay que establecer métodos para poder migrar individuos a niveles superiores acorde a su nivel de aptitud.

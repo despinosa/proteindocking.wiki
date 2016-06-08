@@ -511,7 +511,7 @@ references:
   title: 'The Truly Staggering Cost Of Inventing New Drugs'
 
 - id: self16
-  type: article-journal
+  type: thesis
   author:
   - family: Espinosa
     given: D.
@@ -523,7 +523,7 @@ references:
     date-parts:
     - - 2016
       - 6
-  title: 'Sistema de acoplamiento molecular (reporte técnico)'
+  title: 'Sistema de acoplamiento molecular'
   publisher: Escuela Superior de Cómputo - IPN
   publisher-place: Ciudad de México, México.
   language: es-MX

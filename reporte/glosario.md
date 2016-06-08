@@ -1,3 +1,4 @@
+\chapter*{Glosario de términos}
 Acoplamiento 
   ~ Método que predice la conformación preferida de una molécula, al estar unida a otra, con el fin de formar un complejo estable.
 
@@ -8,7 +9,7 @@ Canónico
   ~ Indica que algo es natural, como debe ser e independiente de elecciones arbitrarias, que es absoluto y no relativo a un observador, que es intrínseco y no depende de un sistema de referencia o de un sistema de coordenadas, que pertenece a la estructura propia de lo que estudiamos.
 
 Capa
-  ~ En el modelo paralelo de algoritmos genéticos, _maestro-esclavo_ [[@luque11]], es cada uno de los procesos esclavos.
+  ~ En el modelo paralelo de algoritmos genéticos _maestro-esclavo_ [[@luque11]], es cada uno de los procesos esclavos para el algoritmo implementado ALPS.
 
 Catalizador
   ~ Sustancia que aumenta la velocidad de una reacción química.

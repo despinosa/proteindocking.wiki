@@ -2,7 +2,7 @@
 ## Validación de la implementación con búsqueda libre
 En el apartado \vref{implementaciuxf3n-alternativa-buxfasqueda-libre} se presenta una implementación alternativa que no restringe la búsqueda a un conjunto de cavidades dadas y en su lugar explora todo el espacio de soluciones. Debido a que éste no era el enfoque original del proyecto, esta implementación se realizó como prueba de concepto y no está refinada.
 
-Se recomienda verificar la validez de los resultados entregados por el sistema, así como definir si en general los tiempos de cálculo son aceptables. De no serlo, se sugiere ajustar los parámetros del algoritmo genético (apartados \vref{notas-de-implementaciuxf3n-1} y \vref{notas-de-implementaciuxf3n-1}) de acuerdo a la mayor difícultad del nuevo enfoque al problema. También puede ser necesario revisar la función objetivo como se sugiere en la sección \vref{optimizaciuxf3n-de-la-funciuxf3n-objetivo}.
+Se sugiere ajustar los parámetros del algoritmo genético (apartados \vref{implementaciuxf3n-alternativa-buxfasqueda-libre} y \vref{notas-de-implementaciuxf3n-1}) y, posteriormente, verificar la validez de los resultados entregados por el sistema, así como definir si en general los tiempos de cálculo son aceptables. También puede ser necesario revisar la función objetivo como se sugiere en el apartado \vref{optimizaciuxf3n-de-la-funciuxf3n-objetivo}.
 
 
 

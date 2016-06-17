@@ -189,7 +189,7 @@ Figura \ref{componentes_it1}.
 5. Nombre del componente: ALPS
   * Descripción: En este componente se crearán todos los atributos y métodos necesarios para ejecutar el algoritmo de acoplamiento molecular.
   * Puertos:
-    + numpy: Se empleará un paquete de Python comúnmente usado en cómputo científico llamado numpy. El cual ofrece un gran número de funciones matemáticas y mayor soporte para arreglos multi-dimensionales.
+    + `numpy`: Se empleará un paquete de Python comúnmente usado en cómputo científico llamado `numpy`. El cual ofrece un gran número de funciones matemáticas y mayor soporte para arreglos multi-dimensionales.
 
 ![Diagrama de componentes del sistema. \label{componentes_it1}](img/DiagramasUML/ComponentDiagram/ComponentDiagram_v1.png)
 

@@ -40,7 +40,7 @@ Las proteínas pertenecen al tipo de moléculas llamadas "polímeros" es decir, 
 
 
 ## Recepción
-La Bioinformática ha sido bien recibida en la comunidad científica dedicada al estudio de moléculas biológicamente relevantes. Esta comunidad comprende diversas disciplinas, desde las ciencias de la computación hasta ramas de la física, química y biología.
+La Bioinformática ha sido bien recibida en la comunidad científica dedicada al estudio de moléculas biológicamente relevantes. Esta comunidad comprende diversas disciplinas, desde las ciencias de la computación hasta ramas de la Física, Química y Biología.
 
 Los investigadores interesados no siempre tienen conocimiento del uso de software especializado. Para este público son particularmente útiles herramientas con interfaz de usuario intuitiva y usable.
 

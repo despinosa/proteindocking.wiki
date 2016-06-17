@@ -10,6 +10,8 @@
 
 ## Modelos de diseño
 ### Diagrama de clases
+Figura \ref{clases-it3}.
+
 #### Módulo `Bio`
 Biopython es un módulo que usamos para acceder a métodos ya desarrollados por expertos usados en el tratamiento y procesamiento de informacíón especializada obtenida en los archivos PDB. Se usa la clase `Structure` que está compuesta por la clase `Model` que se compone de `Chain` que se compone de `Residue` que a su vez está formada de `Atom`. Se usa la clase `PDBparser` que produce un objeto `Structure`, que puede ser usado para acceder a la información atómica del archivo PDB de manera conveniente.
 
@@ -160,7 +162,7 @@ Límite inferior.
 ##### Atributo `upper`
 Límite superior.
 
-##### Método ``decode`
+##### Método `decode`
 Decodifica el cromosoma
 
 ##### Método `levi`
@@ -276,7 +278,7 @@ Es la clase que instanciará el software PyMOL, la cual se encargará de mandar 
 #### Clase `ALPSMain`
 Es la clase que se correrá en un hilo por separado, al recibir la señal de la interfaz gráfica de usuario, únicamente se encargará de instanciar a la clase ALPSDocking y correr el método correspondiente para iniciar el acoplamiento, recibirá la ruta absoluta de los archivos necesarios para acoplar, la ruta donde se escribirá el archivo de salida y el campo de fuerza que se utilizará. También recibirá la cola para sincronizar el proceso de acoplamiento con la barra de progreso de la interfaz gráfica.
 
-![Diagrama de clases del sistema.](img/DiagramasUML/ClassDiagram/clases_tercerait.png)
+![Diagrama de clases del sistema. \label{clases-it3}](img/DiagramasUML/ClassDiagram/clases_tercerait.png)
 
 ### Diagramas de secuencia
 

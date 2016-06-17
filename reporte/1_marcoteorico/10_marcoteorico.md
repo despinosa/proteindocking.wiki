@@ -29,9 +29,9 @@ Las proteínas muestran un desplegamiento característico y usualmente reversibl
 ### Estructura
 La estructura primaria de las proteínas consiste en su composición atómica y los vínculos químicos que los unen. Usualmente esto es equivalente a la secuencia de aminoácidos que la conforman, ya que casi todas son cadenas lineales de aminoácidos vinculados mediante enlaces peptídicos. [[@tramontano06]]
 
-Se ha observado que ocurren subestructuras locales muy regulares en la cadena péptidica central. Los dos tipos principales de esta estructura secundaria son las hélices alfa y las hebras beta (_$\alpha$-helix_ y _$\beta$-strands_) [[@pauling51]]. Están definidas por ciertos patrones entre los puentes de hidrógeno, que generan una importante fuerza intermolecular [[@tramontano06]].
+Se ha observado que ocurren subestructuras locales muy regulares en la cadena péptidica central. Los dos tipos principales de esta estructura secundaria son las hélices alfa y las hebras beta (_$\alpha$-helix_ y _$\beta$-strands_) [[@pauling51]]. Están definidas por ciertos patrones entre los puentes de hidrógeno, que generan una importante fuerza intermolecular, como se ilustran en líneas punteadas en la figura \ref{helix-sheet} [[@tramontano06]].
 
-![$\alpha$-helix (izquierda), $\beta$-strand (derecha) [[@tramontano06]].](img/primary.png)
+![$\alpha$-helix (izquierda), $\beta$-strand (derecha) [[@tramontano06]]. \label{helix-sheet}](img/primary.png)
 
 La estructura terciaria de una proteína se refiere a un plegamiento que muestran ciertos conjuntos de hélices alfa y hebras beta. Este plegamiento se da por interacciones hidrofóbicas, el ocultamiento de residuos no polares ante el agua. La estructura sólo es estable cuando partes del dominio de la proteína están bloqueados en su lugar por interacciones específicas entre estructuras terciarias. [[@tramontano06]]
 
@@ -42,11 +42,11 @@ Conforme se han investigado las proteínas se ha observado que algunas contienen
 ## Aminoácidos
 Los aminoácidos son moleculas biológicamente relevantes que contienen un grupo amino ($\mathrm{-N H}_2$) y un grupo carboxilo ($\mathrm{-COOH}$).  Dos aminoácidos se combinan en una reacción de condensación entre el grupo amino de uno y el carboxilo del otro, liberándose una molécula de agua y formando un enlace amida que se denomina enlace peptídico; estos dos "residuos" de aminoácido forman un dipéptido. Si se une un tercer aminoácido se forma un tripéptido y así, sucesivamente, hasta formar un polipéptido. Esta reacción tiene lugar de manera natural dentro de las células, en los ribosomas.
 
-Todos los aminoácidos componentes de las proteínas son L-alfa-aminoácidos. Esto significa que el grupo amino está unido al carbono contiguo al grupo carboxilo (carbono $\alpha$) o, dicho de otro modo, que tanto el carboxilo como el amino están unidos al mismo carbono; además, a este carbono alfa se unen un hidrógeno y una cadena (habitualmente denominada cadena lateral o radical R) de estructura variable, que determina la identidad y las propiedades de cada uno de los diferentes aminoácidos. Existen cientos de radicales por lo que se conocen cientos de aminoácidos diferentes, pero sólo 22 forman parte de las proteínas y tienen codones específicos en el código genético.
-
-La unión de varios aminoácidos da lugar a cadenas llamadas péptidos o polipéptidos, que se denominan proteínas cuando la cadena polipeptídica supera una cierta longitud (entre 50 y 100 residuos aminoácidos, dependiendo de los autores) o la masa molecular total supera las 5000 uma y, especialmente, cuando tienen una estructura tridimensional estable definida.
+Todos los aminoácidos componentes de las proteínas son L-alfa-aminoácidos. Esto significa que el grupo amino está unido al carbono contiguo al grupo carboxilo (carbono $\alpha$) o, dicho de otro modo, que tanto el carboxilo como el amino están unidos al mismo carbono. Además, a este carbono alfa se unen un hidrógeno y una cadena (habitualmente denominada cadena lateral o radical R) de estructura variable como se muestra en la figura \ref{amino}; esta cadena determina la identidad y las propiedades de cada uno de los diferentes aminoácidos. Existen cientos de radicales por lo que se conocen cientos de aminoácidos diferentes, pero sólo 22 forman parte de las proteínas y tienen codones específicos en el código genético.
 
 ![Estructura básica de un aminoácido [[@tramontano06]].](img/aminoacido.jpg)
+
+La unión de varios aminoácidos da lugar a cadenas llamadas péptidos o polipéptidos, que se denominan proteínas cuando la cadena polipeptídica supera una cierta longitud (entre 50 y 100 residuos aminoácidos, dependiendo de los autores) o la masa molecular total supera las 5000 uma y, especialmente, cuando tienen una estructura tridimensional estable definida.
 
 
 

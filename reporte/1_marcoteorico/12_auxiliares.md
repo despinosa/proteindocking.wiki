@@ -8,14 +8,14 @@ PyMOL es un visor molecular de código abierto y auspiciado por usuarios, creado
 
 PyMOL cuenta con una licencia libre y gratuita para estudiantes y maestros.
 
-PyMOL es una de las pocas herramientas de visualización de fuente abierta disponibles para biología estructural. La parte Py de su nombre alude al hecho de que extiende a, y es extensible mediante el lenguaje de programación Python, debido a lo cual puede ser extendido para realizar análisis complejos de estructuras moleculares utilizando bibliotecas disponibles para Python como NumPy o pylab. PyMOL es un software ampliamente usado y difundido en el ámbito científico y es facilmente escalable. [[@pymol16]]
+PyMOL es una de las pocas herramientas de visualización de fuente abierta disponibles para biología estructural. La parte Py de su nombre alude al hecho de que extiende a, y es extensible mediante el lenguaje de programación Python, debido a lo cual puede ser extendido para realizar análisis complejos de estructuras moleculares utilizando bibliotecas disponibles para Python como NumPy o pylab. PyMOL es un software ampliamente usado y difundido en el ámbito científico y es fácilmente escalable. [[@pymol16]]
 
 Se usará como _front end_ del sistema de predicción de acoplamiento debido a su accesibilidad, tanto para el usuario final, como para el equipo de desarrollo, al ser software libre.
 
 #### Pruebas
 La utilidad de PyMOL es muy amplia. Su principal aplicación es la visualización de una biomolécula en 3D (figura \ref{pymol1}).
 
-![Visualización simple de una proteina. \label{pymol1}](img/PyMOL1.png)
+![Visualización simple de una proteína. \label{pymol1}](img/PyMOL1.png)
 
 Como se puede ver en la figura \ref{pymol2} e puede resaltar por colores el inicio y fin de una cadena.
 
@@ -29,13 +29,13 @@ También existe una opción para tomar una imagen de una molécula de alta resol
 
 ![Molécula en alta resolución. \label{pymol4} ](img/PyMOL4.png)
 
-Es fácil añadir aminoácidos para su visualización, como en el caso del ejemplo se añadieron la Isoleucina (`ile`) y el triptófano (`trp`) (figura  \ref{pymol5}) .
+Es fácil añadir aminoácidos para su visualización; en el caso del ejemplo se añadieron la isoleucina (`ile`) y el triptófano (`trp`) (figura \ref{pymol5}) .
 
-![Aminoacidos. \label{pymol5} ](img/PyMOL5.png)
+![Aminoácidos. \label{pymol5} ](img/PyMOL5.png)
 
 
 ### GROMACS
-GROMACS simula dinámica molecular y ecuaciones Newtonianas para sistemas de cientos de millones de partículas. Está diseñado principalmente para moléculas como proteínas, lípidos y ácidos nucléicos que tienen muchas interacciones de uniones. 
+GROMACS simula dinámica molecular y ecuaciones newtonianas para sistemas de cientos de millones de partículas. Está diseñado principalmente para moléculas como proteínas, lípidos y ácidos nucléicos que tienen muchas interacciones de uniones. 
 
 GROMACS tiene un rendimiento extremadamente alto comparado con otros programas gracias a las muchas optimizaciones que se han agregado al código, incluyendo la aceleración por hardware mediante OpenCL. [[@szilard15]]
 
@@ -62,7 +62,7 @@ Es un esfuerzo de colaboración para desarrollar librerías para el lenguaje Pyt
 
 ## Externos
 ### LISE
-LISE es un servidor web y aplicación de escritorio con un nuevo método para la predicción de sitios de unión en proteínas. Se diferencia de un número de servidores disponibles actualmente para tales predicciones en dos aspectos. En primer lugar, en lugar de basarse en el conocimiento de estructuras de proteínas similares, la identificación de cavidades superficiales o estimación de la energía de enlace, LISE calcula una puntuación contando motivos geométricos extraídos de subestructuras de las redes de interacción de conexión átomos de la proteína y el ligando. Estos motivos de la red tienen en cuenta  propiedades espaciales y fisicoquímicas de los átomos de la proteína de la superficie a interactuar con el ligando. En segundo lugar, LISE ha sido probado más a fondo, con una base de datos no redundante con más de 2000 proteinas. [[@xie12]]
+LISE es un servidor web y aplicación de escritorio con un nuevo método para la predicción de sitios de unión en proteínas. Se diferencia de un número de servidores disponibles actualmente para tales predicciones en dos aspectos. En primer lugar, en lugar de basarse en el conocimiento de estructuras de proteínas similares, la identificación de cavidades superficiales o estimación de la energía de enlace, LISE calcula una puntuación contando motivos geométricos extraídos de subestructuras de las redes de interacción de conexión átomos de la proteína y el ligando. Estos motivos de la red tienen en cuenta  propiedades espaciales y fisicoquímicas de los átomos de la proteína de la superficie a interactuar con el ligando. En segundo lugar, LISE ha sido probado más a fondo, con una base de datos no redundante con más de 2000 proteínas. [[@xie12]]
 
 La eficacia de LISE fue comparada como parte de su presentación con varios otros métodos de predicción de sitios de acoplamiento. Sus resultados se encontraron siempre arriba en la puntuación asignada, particularmente en la predicción del mejor sitio. [[@xie12]]
 
@@ -71,11 +71,11 @@ Este software se ejecutará como una etapa previa al acoplamiento para determina
 #### Pruebas
 En su versión de aplicación web, LISE recibe la molécula a analizar ya sea como un archivo de estructura en formato PDB o mediante una búsqueda usando el identificador de la molécula. Los resultados los devuelve en dos versiones: en tres cavidades como conjuntos de puntos y como una serie de 10 puntos representativos de las cavidades. Tras realizar el análisis, se muestran ambas representaciones en 3D en un applet JMol. Se ofrece también la opción de descargar el archivo PDB con los resultados añadidos como pseudoátomos
 
-En la figura \ref{liseimg}) se muestra a la izquierda el resultado como tres clústeres. A la derecha se limita a 10 puntos representativos. El coloreado de los resultados está en función de una valoración de cada posible cavidad.
+En la figura \ref{liseimg} se muestra a la izquierda el resultado como tres clústeres. A la derecha se limita a 10 puntos representativos. El coloreado de los resultados está en función de una valoración de cada posible cavidad.
 
 ![Visualización de las cavidades predecidas. \label{liseimg}](img/lise.png)
 
-Para verificar el funcionamiento y la utilidad de la herramienta, se probó con la molécula de la ubiquitina, identificador '1UBQ'. Debido a que la intención es automatizar la prueba de sitios de unión, se considera más útil la representación como 10 puntos representativos, ya que evita la necesidad de un algoritmo de agrupación para delimitar cada cavidad o la exhaustiva tarea de probar cada punto de los clústeres como sitio posible de unión. Para el caso de esta proteína, la sección de anotaciones aportada por la herramienta queda como sigue.
+Para verificar el funcionamiento y la utilidad de la herramienta, se probó con la molécula de la ubiquitina, identificador 1UBQ. Debido a que la intención es automatizar la prueba de sitios de unión, se considera más útil la representación como 10 puntos representativos, ya que evita la necesidad de un algoritmo de agrupación para delimitar cada cavidad o la exhaustiva tarea de probar cada punto de los clústeres como sitio posible de unión. Para el caso de esta proteína, la sección de anotaciones aportada por la herramienta queda como sigue.
 
 ~~~
 HETATM    0  R   ClA     0      34.000  26.000  26.000 99.99 14.64

@@ -2,14 +2,14 @@
 ## Validación de la implementación con búsqueda libre
 En el apartado \vref{implementaciuxf3n-alternativa-buxfasqueda-libre} se presenta una implementación alternativa que no restringe la búsqueda a un conjunto de cavidades dadas y en su lugar explora todo el espacio de soluciones. Debido a que éste no era el enfoque original del proyecto, esta implementación se realizó como prueba de concepto y no está refinada, ni se consiguió llegar al resultado esperado en el único caso probado.
 
-Se recomienda verificar la validez de los resultados entregados por el sistema, así como definir si en general los tiempos de cálculo son aceptables. De no serlo, se sugiere ajustar los parámetros del algoritmo genético (apartados \vref{notas-de-implementaciuxf3n-1} y \vref{notas-de-implementaciuxf3n-1}) de acuerdo a la mayor difícultad del nuevo enfoque al problema. También puede ser necesario revisar la función objetivo como se sugiere en la sección \vref{optimizaciuxf3n-de-la-funciuxf3n-objetivo}.
+Se sugiere ajustar los parámetros del algoritmo genético (apartados \vref{implementaciuxf3n-alternativa-buxfasqueda-libre} y \vref{notas-de-implementaciuxf3n-1}) y, posteriormente, verificar la validez de los resultados entregados por el sistema, así como definir si en general los tiempos de cálculo son aceptables. También puede ser necesario revisar la función objetivo como se sugiere en el apartado \vref{optimizaciuxf3n-de-la-funciuxf3n-objetivo}.
 
 
 
 ## Redescubrimiento de cavidades
-Durante la etapa de pruebas destacó un caso (apartado \vref{proteasa-del-vih-en-complejo-con-inhibidor}) en que el sistema no fue capaz de encontrar el acoplamiento esperado. Para éste y posiblemente otros problemas de acoplamiento, las cavidades identificadas por la herramienta auxiliar LISE no puedan ser las suficientes para resolver el problema. Por lo tanto, alternativamente a la sugerencia en el apartado \vref{validaciuxf3n-de-la-implementaciuxf3n-con-buxfasqueda-libre}), se recomienda adaptar el sistema para que pueda reconocer nuevas posibles cavidades de acuerdo al tamaño del ligando.
+Durante la etapa de pruebas destacó un caso (apartado \vref{proteasa-del-vih-en-complejo-con-inhibidor-1ec3}) en que el sistema no fue capaz de encontrar el acoplamiento esperado. Para éste y posiblemente otros problemas de acoplamiento, las cavidades identificadas por la herramienta auxiliar LISE no puedan ser las suficientes para resolver el problema. Por lo tanto, alternativamente a la sugerencia en el apartado \vref{validaciuxf3n-de-la-implementaciuxf3n-con-buxfasqueda-libre}), se recomienda adaptar el sistema para que pueda reconocer nuevas posibles cavidades de acuerdo al tamaño del ligando.
 
-Se propone el siguiente algoritmo para la búsqueda de cavidades adicionales en casos como el probado en el apartado \vref{proteasa-del-vih-en-complejo-con-inhibidor}.
+Se propone el siguiente algoritmo para la búsqueda de cavidades adicionales en casos como el antes mencionado.
 
 1. _Trazar_ todas las rectas posibles uniendo las cavidades.
 2. Detectar si hay paso libre entre ellas, i.e. no hay ningún átomo a una distancia por definir de la recta.

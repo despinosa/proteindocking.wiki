@@ -83,12 +83,14 @@ Se necesitará el archivo de topología del ligando en formato ITP (apartado \vr
 El archivo PDB de la proteína deberá contener únicamente la información de la proteína.
 
 ## Casos de uso
-Con base en los requerimientos funcionales, se identifican tres diferentes casos de uso principales para el sistema. En la siguiente figura se muestran dichos casos de uso englobados en un diagrama general. Posteriormente se describe cada caso de uso más a detalle.
+Con base en los requerimientos funcionales, se identifican tres diferentes casos de uso principales para el sistema. En la figura \ref{cu-general} se muestran dichos casos de uso englobados en un diagrama general. Posteriormente se describe cada caso de uso más a detalle.
 
-![Casos de uso generales del proyecto.](img/DiagramasUML/UseCases/usecase_general.png)
+![Casos de uso generales del proyecto.\label{cu-general}](img/DiagramasUML/UseCases/usecase_general.png)
 
 ### Caso de uso: Carga de moléculas
-![Carga de moléculas.](img/DiagramasUML/UseCases/usecase_1.png)
+Figura \ref{cu-carga}.
+
+![Carga de moléculas.\label{cu-carga}](img/DiagramasUML/UseCases/usecase_1.png)
 
 #### Iteración
 Primera iteración.
@@ -100,7 +102,7 @@ Usuario.
 Utilizando la interfaz gráfica del sistema, cargar archivos PDB e ITP con las configuraciones de la proteína y el ligando para ser validados por el sistema y así poder empezar el proceso de acoplamiento de moléculas.
 
 #### Precondiciones
-Iniciar el sistema y tener los archivos PDB e ITP correspondientes en una ruta válida del ordenador del usuario, es decir que tenga los suficientes priviligios de acceso para lectura y escritura.
+Iniciar el sistema y tener los archivos PDB e ITP correspondientes en una ruta válida de la computadora del usuario, es decir que tenga los suficientes priviligios de acceso para lectura y escritura.
 
 #### Disparador
 El usuario decide realizar el acoplamiento de dos moléculas.
@@ -152,7 +154,9 @@ PyMOL
 
 
 ### Caso de uso: Acoplamiento
-![Realización de acoplamiento.](img/DiagramasUML/UseCases/usecase_2.png)
+Figura \ref{cu-acoplamiento}.
+
+![Realización de acoplamiento. \label{cu-acoplamiento}](img/DiagramasUML/UseCases/usecase_2.png)
 
 #### Iteración
 Primera iteración.
@@ -198,7 +202,9 @@ PyMOL
 
 
 ### Caso de uso: Visualización
-![Visualización de complejo acoplado.](img/DiagramasUML/UseCases/usecase_3.png)
+Figura \ref{cu-visualizacion}.
+
+![Visualización de complejo acoplado. \label{cu-visualizacion}](img/DiagramasUML/UseCases/usecase_3.png)
 
 #### Iteración
 Primera iteración.
@@ -224,7 +230,7 @@ El sistema termina de realizar el acoplamiento de las moléculas previamente car
 
 4. El sistema habilita un botón de guardar configuración del complejo.
 
-5. El usuario puede o no guardar dicha configuración en su ordenador.
+5. El usuario puede o no guardar dicha configuración en su computadora.
 
 #### Excepciones
 1. El sistema mandará un aviso en caso de que el proceso de acoplamiento entre moléculas haya fallado.

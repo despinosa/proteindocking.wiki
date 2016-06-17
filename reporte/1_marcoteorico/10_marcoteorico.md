@@ -52,16 +52,21 @@ La unión de varios aminoácidos da lugar a cadenas llamadas péptidos o polipé
 
 ## Modelado molecular
 Una molécula está caracterizada por un par (A;B), en el que A representa una colección de átomos, y B representa una colección de uniones entre pares de átomos. La información utilizada para calcular la energía en la molécula está asociada con cada átomo y unión. Cada átomo lleva información estándar, como el radio de van der Waals. Tres piezas de información son asociadas con cada unión.
+
 1. El largo de la unión, es la distancia entre los centros de los átomos.
 2. El ángulo de la unión, es el ángulo entre dos uniones consecutivas.
 3. Si la unión es rotable o no.
+
 Los grados de libertad de la molécula vienen de las uniones rotables.
 
-El incrustado tri-dimensional de las moléculas que se define cuando ponemos valores a las uniones rotables se conoce como la conformación de la molécula. Los ligandos normalmente tienen entre 3 a 15 uniones rotables, mientras que los receptores tienen entre 1000 a 2000 uniones.
+En la figura \ref{bonds} se muestra una representación de una molécula con los elementos mencionados. Las esferas representan los átomos y las uniones que los conectan. Las flechas los grados de libertad entre las uniones.
+
+![Representación tridimencional de una molécula. [[@tramontano06]]\label{bonds}](img/rotatablebonds.PNG)
+
+El incrustado tridimensional de las moléculas que se define cuando ponemos valores a las uniones rotables se conoce como la conformación de la molécula. Los ligandos normalmente tienen entre 3 a 15 uniones rotables, mientras que los receptores tienen entre 1000 a 2000 uniones.
 
 Un aspecto clave de el modelado molecular es calcular la energía de las conformaciones e interacciones. Hay numerosos métodos para calcular esto, desde mecánica cuántica hasta funciones empíricas de energía. [[@teodoro01]]
 
-![Esferas representan los átomos y las uniones que los conectan. Las flechas los grados de libertad entre las uniones [[@tramontano06]].](img/rotatablebonds.PNG)
 
 ### Interaciones a nivel atómico
 Aquí se enlistan algunos aspectos importantes de la dinámica de las proteínas. [[@sternberg01]]

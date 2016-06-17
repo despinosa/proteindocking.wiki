@@ -54,14 +54,14 @@ references:
   type: book
   author:  
   - family: Sternberg
-    given: Michael J. E.
+    given: Michael J.E.
   issued:
     date-parts:
     - - 1997
   title: 'Protein Structure Prediction : A Practical Approach:'
   edition: 1
   publisher: Oxford
-  publisher-place:  London, UK
+  publisher-place:  London, U.K.
   language: en-GB
 
 - id: berman00
@@ -154,7 +154,7 @@ references:
   title: 'Molecular Modelling, Principles and Applications'
   edition: 2
   publisher: Pearson Education
-  publisher-place: Harlow, UK
+  publisher-place: Harlow, U.K.
   language: en-GB
 
 - id: bajaj11
@@ -485,7 +485,7 @@ references:
   issued:
     date-parts:
     - - 2011
-  title: 'Protein Structure Prediction, Concepts and Applications'
+  title: 'Systems analysis and design'
   publisher: Pearson Prentice Hall
   publisher-place: Upper Saddle River, N.J., U.S.
   language: en-US
@@ -510,5 +510,38 @@ references:
       - 08
   title: 'The Truly Staggering Cost Of Inventing New Drugs'
 
+- id: self16
+  type: thesis
+  author:
+  - family: Espinosa
+    given: D.
+  - family: Fernández
+    given: J.A.
+  - family: Almanza
+    given: I.A.
+  issued:
+    date-parts:
+    - - 2016
+      - 6
+  title: 'Sistema de acoplamiento molecular'
+  publisher: Escuela Superior de Cómputo - IPN
+  publisher-place: Ciudad de México, México.
+  language: es-MX
+
+- id: luque11
+  type: book
+  author:
+  - family: Luque
+    given: Gabriel
+  - family: Alba
+    given: Enrique
+  issued:
+    date-parts:
+    - - 2011
+  title: 'Parallel Genetic Algorithms'
+  subtitle: 'Theory and Real World Applications'
+  publisher: Springer-Verlag
+  publisher-place: Berlin Heidelberg, Germany
+  language: en-UK
 
 ...

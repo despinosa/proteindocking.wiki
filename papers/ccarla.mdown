@@ -1,0 +1,34 @@
+% Sistema de acoplamiento molecular
+% D. Espinosa \and J.A. Fernández \and I.A. Almanza \and J.L. Rosas \and R. Palma
+% Escuela Superior de Cómputo I.P.N., Mexico City, Mexico
+
+
+# Introduction
+The molecular docking of drug to protein structures is a key step in the rational approach to drug development. When binding certain small ligands to some larger biomolecule great physiological changes occur; the bound conformation shows a complementarity in energy and geometry [[@teodoro01]]. The molecular docking problem is defined as the process of searching ligands that bind to a protein in a geometrically and energetically acceptable way to both molecules. It has been formulated as an energy optimization problem through the posible ligand-protein confromations.
+
+Specialized docking prediction algorithms can be used to face this problem. Any such algorithm would focus on finding the protein-ligand bound conformation with a minimum free energy, and do so in a computable time. This is relevant given the nature of the experiment; there is an infinity of posible docked conformations.
+The first molecular docking prediction systems used the Fast Fourier Transform to achieve an efficient representation to the search space [[@bajaj11]]. More recently, other systems have employed biochemical knowledge of the docking process to assess the predictions; these systems include representations of the molecules' shape and physiochemical information [[@geppert10]].
+
+In the present day molecular docking is usually approached as an optimization problem. Parting from the molecular structure of two biomolecules, the protein and the ligand, the most stable bound conformation is to be found. This implies that its free energy is miminum. So an intuitive heuristic naturally presents to find such conformation.
+
+Then it is firstly required a scoring function that can highly selectively discriminate valid from invalid conformations, according to their total free energy. On the other hand an exploratory algorithm is required to robust and efficiently obtain the global minimization of such scoring function. It's important to remark that for the molecular docking problem it's particularly important to find the global optimum.
+
+The presented work aims to propose a solution to the docking problem from an approach in which both the protein and the ligand are considered rigid. This case presents in the organism, for example, in transport protein or neurotransmitters [[@klotz74]]. The project is a software to predict the ligand to protein molecular docking, considering geometrical and energetical restrictions through the use of evolutionary techniques.
+
+
+# Methodology
+The proposed solution consists in a modular multiplatform system implemented in the Python platform. It is distributed as an add-on to the popular molecular structure visualization program PyMOL [[@pymol16]]. As an auxiliary tool, the de-facto molecular dynamics simulation package, GROMACS [[@szilard15]], is used to obtain the free energy in any proposed conformations, so to have an heuristic to optimize.
+
+The problem is then optimized by a Genetic Algorithm following the Age Layered Population Structure (ALPS) paradigm [[@hornby09]]. This approach is highly robust and easy to parallelize, besides introducing a way to 
+
+## Docking problem representation
+The molecular docking problem is commonlly seen as an exploratory optimization problem in a five dimensional real-valued space. Three of the variables correspond to the traslation of a molecule in respect of the other, while the remaining two represent the relative rotation of the molecules in respect to a reference. [[@garzon09]]
+
+The system recieves as a descricption of the problem the atomic structures of the molecules to be docked, along with a topology file required by the auxiliary tool GROMACS to compute the free energy.
+
+The problem is encoded then as a five-value floating precision array, as mentioned before. A typical Python installation uses floating precision of 53 bits, which would give a total of $(2^{53})^6 \approx 5.34 \cdot 10^{95} \approx ^1/_{20000} \textrm{gogol} $ posible combinations. This high precision permits to explore practically all of the search space, although it implies the imposibility to exhaustively search for the best one.
+
+On the other hand, the scoring function to be minimized is the potential energy in the proposed state, as mentioned earlier, given that the bound conformation with a minimum energy is the one that appears in nature. This energy is calculated by GROMACS after generating the atomic structure corresponding to the proposed conformation.
+
+
+## Optimization algorithm: ALPS GA

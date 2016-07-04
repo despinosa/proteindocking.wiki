@@ -13,22 +13,52 @@ In the present day molecular docking is usually approached as an optimization pr
 
 Then it is firstly required a scoring function that can highly selectively discriminate valid from invalid conformations, according to their total free energy. On the other hand an exploratory algorithm is required to robust and efficiently obtain the global minimization of such scoring function. It's important to remark that for the molecular docking problem it's particularly important to find the global optimum.
 
-The presented work aims to propose a solution to the docking problem from an approach in which both the protein and the ligand are considered rigid. This case presents in the organism, for example, in transport protein or neurotransmitters [[@klotz74]]. The project is a software to predict the ligand to protein molecular docking, considering geometrical and energetical restrictions through the use of evolutionary techniques.
+The presented work aims to propose a solution to the docking problem from an approach in which both the protein and the ligand are considered rigid. This case presents in the organism, for example, in transport protein or neurotransmitters [[@klotz74]]. The project is a software to predict the ligand to protein molecular docking, considering geometrical and energetical restrictions through the use of evolutionary and parallelizing techniques.
 
 
 # Methodology
-The proposed solution consists in a modular multiplatform system implemented in the Python platform. It is distributed as an add-on to the popular molecular structure visualization program PyMOL [[@pymol16]]. As an auxiliary tool, the de-facto molecular dynamics simulation package, GROMACS [[@szilard15]], is used to obtain the free energy in any proposed conformations, so to have an heuristic to optimize.
-
-The problem is then optimized by a Genetic Algorithm following the Age Layered Population Structure (ALPS) paradigm [[@hornby09]]. This approach is highly robust and easy to parallelize, besides introducing a way to 
+The proposed solution consists in a modular multiplatform system implemented in the Python platform. It is distributed as an add-on to the popular molecular structure visualization program PyMOL [[@pymol16]]. As an auxiliary tool, the de-facto molecular dynamics simulation package, GROMACS [[@szilard15]], is used to obtain the free energy in any proposed conformations, so to have an heuristic to optimize. The problem is then optimized by a Genetic Algorithm following the Age Layered Population Structure (ALPS) paradigm [[@hornby09]], which presents a parallel nature and accomodates the requirements of the problem.
 
 ## Docking problem representation
 The molecular docking problem is commonlly seen as an exploratory optimization problem in a five dimensional real-valued space. Three of the variables correspond to the traslation of a molecule in respect of the other, while the remaining two represent the relative rotation of the molecules in respect to a reference. [[@garzon09]]
 
 The system recieves as a descricption of the problem the atomic structures of the molecules to be docked, along with a topology file required by the auxiliary tool GROMACS to compute the free energy.
 
-The problem is encoded then as a five-value floating precision array, as mentioned before. A typical Python installation uses floating precision of 53 bits, which would give a total of $(2^{53})^6 \approx 5.34 \cdot 10^{95} \approx ^1/_{20000} \textrm{gogol} $ posible combinations. This high precision permits to explore practically all of the search space, although it implies the imposibility to exhaustively search for the best one.
+The problem is encoded then as a five-value floating precision array, as mentioned before. A typical Python installation uses floating precision of 53 bits, which would give a total of $(2^{53})^6 \approx 5.34 \cdot 10^{95} \approx ^1/_{20000} \textrm{gogol} $ posible combinations. This high precision permits to explore practically all of the search space, and makes evident the impossiblility to exhaustively search for the best solution.
 
-On the other hand, the scoring function to be minimized is the potential energy in the proposed state, as mentioned earlier, given that the bound conformation with a minimum energy is the one that appears in nature. This energy is calculated by GROMACS after generating the atomic structure corresponding to the proposed conformation.
+On the other hand, the scoring function to be minimized is the potential energy in the proposed state, as mentioned earlier, given that the bound conformation with a minimum energy is the one that appears in nature. This energy is obtained by generating the atomic structure corresponding to the proposed conformation and then perform the potential energy calculation with pipe IPC to GROMACS executables.
 
 
 ## Optimization algorithm: ALPS GA
+Given the nature of the problem and the importance of finding consistently the global optimum, the algorithm selected to find the best conformation was the Age Layered Population Structure Genetic Algorithm. This paradigm was designed with the goal of reducing premature convergence and has shown to achieve better results than other techniques [[@hornby09]].
+
+The ALPS paradigm proposes to execute a population-based optimization technique in several semi-independent _layers_, each with its own population. An _age_ concept is introduced, describing the number of iterations for which the information of each solution has been present. The layers are then arranged according to age limits; each layer holds solutions up to a certain age in its population and when a solution reaches the limit, it is sent to the next layer. During the population recombination phase of each iteration in a layer, the candidate solutions to be combined are taken from the union of the populations of the current layer and the previous one.
+
+The genetic algorithm, on the other hand, is a canonical GA. The algorithm parts from a randomly generated population of individuals which encode a candidate solution in an array-like manner. Each iteration begins with the selection of individuals to be used as parents then on the recombination stage. Lastly the population is replaced from the original parents population and the newly created one and used as a starting point for the next generation.
+
+The following parameters were set as they were found to be performing best during testing. They can also be manually reset through a configuration file.
+
+$\mu$
+  ~ Number of individuals in each population.
+
+$\mathrm{rate}_\mathrm{mutation}$
+  ~ Rate at which mutations occur in the recombination stage.
+
+$\mathrm{ratio}_\mathrm{crossover}$
+  ~ Ratio of the members of the population obtained from crossover. 
+
+$\mathrm{iter}_\textrm{max}$
+  ~ Iteration hard limit for the algorithm.
+
+$n_{layers}$
+  $ Number of ALPS layers to be parallelly executed.
+
+### Selection
+
+### Replacement
+From the replacement methods reviewed [[@self16]], the selected version was the proposed one, $\lambda + q \mu$. The previously mentioned parameter $\mathrm{ratio}_\mathrm{crossover}$ is used to define the proportion of individuals to be taken from the original population as $q = 1 - \mathrm{ratio}_{crossover}$.
+
+# Conclusion
+The present work incorporates knowledge from very diverse disciplines, mainly Evolutionary Computing, Operating Systems, Parallel Computing, Computer Graphics and Bioinformatics to propose an efficient solution to this well defined problem within molecular biology. The effectiveness for the test cases presented is mainly close to the known conformations, with a percentage of 75%, which, being an auxiliary system is quite acceptable and can be a great aid to assess the viability of a proposed drug.
+
+The performance on the other hand is better than expected even when running on suboptimal hardware. On the test cases the algorithm shows a fast convergence and returns consistently the best solution throughout several executions, thanks to the ample search achieved with the methods presented.

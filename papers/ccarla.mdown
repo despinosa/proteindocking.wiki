@@ -54,6 +54,28 @@ $n_{layers}$
   $ Number of ALPS layers to be parallelly executed.
 
 ### Selection
+The selection method used is thee tournament selection, selected due to its low computational complexity and the ease to adjust the selecting pressure or elitism by simply varying the tournament size. A varying pressure is used in each layer to generate greater variety in the first layers and a more elitist selection as approaching to the last one.
+
+From the literature ([[@goldberg91]]), once the best possible solution exists in the population of a GA with tournament selection, a method for calculating the takeover time exists. This is the number of iterations needed for the best solution to take over the entire population, i.e. the population consists solely of clones of the best individual. So, the variable pression is achieved by proposing a desired takeover time as follows.
+
+$$t_\mathit{takeover} = \frac{\mathrm{iter}_\mathrm{max}}{\mathrm{age}_\mathrm{max}}^2$$
+
+Donde:
+
+$t_\mathit{takeover}$
+  ~ Desired takeover time.
+
+$\mathrm{age}_\mathrm{max}$
+  ~ Age limit in the layer.
+
+And, from this, the tournament size required:
+
+$$\mathrm{n}_\mathrm{tournament} = exp(\frac{\ln \mu + \ln(\ln \mu)}{t_\mathit{takeover}})$$
+
+With:
+
+$n_\mathrm{tournament}$
+  ~ Number of individuals to participate in each tournament.
 
 ### Replacement
 From the replacement methods reviewed [[@self16]], the selected version was the proposed one, $\lambda + q \mu$. The previously mentioned parameter $\mathrm{ratio}_\mathrm{crossover}$ is used to define the proportion of individuals to be taken from the original population as $q = 1 - \mathrm{ratio}_{crossover}$.

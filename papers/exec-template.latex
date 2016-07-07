@@ -1,8 +1,8 @@
-\documentclass[$if(fontsize)$$fontsize$,$endif$$if(lang)$$lang$,$endif$$if(papersize)$$papersize$,$endif$$for(classoption)$$classoption$$sep$,$endfor$]{$documentclass$}
+\documentclass[$if(fontsize)$$fontsize$,$endif$$if(lang)$$lang$,$endif$$if(papersize)$$papersize$,$endif$$for(classoption)$$classoption$$sep$,$endfor$]{IEEEtran}
 $if(fontfamily)$
 \usepackage{$fontfamily$}
 $else$
-\usepackage{palatino}%helvetica} %lmodern}
+\usepackage{times}%helvetica} %lmodern}
 $endif$
 $if(linestretch)$
 \usepackage{setspace}
@@ -47,7 +47,7 @@ $endif$
 \usepackage{microtype}
 \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
 }{}
-\usepackage[twocolumn]{geometry}
+% \usepackage[twocolumn]{geometry}
 $if(natbib)$
 \usepackage{natbib}
 \bibliographystyle{$if(biblio-style)$$biblio-style$$else$plainnat$endif$}
@@ -137,9 +137,11 @@ $if(title)$
 \title{$title$$if(subtitle)$\\\vspace{0.5em}{\large $subtitle$}$endif$}
 $endif$
 $if(author)$
-\author{$for(author)$$author$$sep$ \and $endfor$}
+\author{$for(author)$$author$$sep$ \and $endfor$ \\
+Escuela Superior de Cómputo I.P.N. México D.F \\
+Tel. 57-29-6000 ext. 52000 y 52021. E-mail: jfernandezf1101@alumno.ipn.mx, despinosag1100@alumno.ipn.mx, ialmanzar1100@alumno.ipn.mx}
 $endif$
-\date{$date$}
+\date{}
 $for(header-includes)$
 $header-includes$
 $endfor$
@@ -150,6 +152,8 @@ $if(title)$
 $endif$
 \begin{abstract}
 El presente trabajo propone una nueva aproximación al problema de acoplamiento molecular. Este consiste en determinar la manera en que dos biomoléculas se unen de acuerdo a su estructura. Se conseguirá utilizando un enfoque que contemplará el uso de algoritmos evolutivos. Resolver este problema es uno de los intereses centrales de la Bioinformática y es de suma importancia en el campo de la farmacología, ya que es esencial encontrar el acoplamiento entre moléculas. Estas herramientas resultan esenciales para reducir sensiblemente costos y tiempos en investigación y desarrollo.
+
+\emph{Palabras clave}---Bioinformática, Cómputo Evolutivo, Cómputo Paralelo
 \end{abstract}
 
 

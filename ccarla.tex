@@ -1,0 +1,375 @@
+\documentclass[oribibl]{llncs}
+\def\tightlist{}
+\usepackage{amssymb,amsmath}
+\usepackage{ifxetex,ifluatex}
+\usepackage{fixltx2e} % provides \textsubscript
+\ifnum 0\ifxetex 1\fi\ifluatex 1\fi=0 % if pdftex
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\else % if luatex or xelatex
+  \ifxetex
+    \usepackage{mathspec}
+    \usepackage{xltxtra,xunicode}
+  \else
+    \usepackage{fontspec}
+  \fi
+  \defaultfontfeatures{Mapping=tex-text,Scale=MatchLowercase}
+  \newcommand{\euro}{€}
+\fi
+% use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+% use microtype if available
+\IfFileExists{microtype.sty}{%
+\usepackage{microtype}
+\UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+% \usepackage[twocolumn]{geometry}
+\usepackage{listings}
+\usepackage{caption}
+
+\newcounter{nalg} % defines algorithm counter for chapter-level
+% \renewcommand{\thenalg}{\arabic{nalg}} %defines appearance of the algorithm counter
+\DeclareCaptionLabelFormat{algocaption}{Algorithm \thenalg} % defines a new caption label as Algorithm x.y
+
+\lstnewenvironment{algorithm}[1][] %defines the algorithm listing environment
+{   
+    \refstepcounter{nalg} %increments algorithm number
+    \captionsetup{labelformat=algocaption,labelsep=colon} %defines the caption setup for: it ises label format as the declared caption label above and makes label and caption text to be separated by a ':'
+    \lstset{ %this is the stype
+        frame=tB,
+        numbers=left, 
+        numberstyle=\tiny,
+        basicstyle=\scriptsize, 
+        keywordstyle=\color{black}\bfseries,
+        keywords={,input, output, return, datatype, function, in, if, else, foreach, while, begin, end, wait, set, signal, do, from,}
+        numbers=left,
+        xleftmargin=.04\textwidth,
+        #1 % this is to add specific settings to an usage of this environment (for instnce, the caption and referable label)
+    }
+}
+{}
+\usepackage{longtable,booktabs}
+\ifxetex
+  \usepackage[setpagesize=false, % page size defined by xetex
+              unicode=false, % unicode breaks when used with xetex
+              xetex]{hyperref}
+\else
+  \usepackage[unicode=true]{hyperref}
+\fi
+\hypersetup{breaklinks=true,
+            bookmarks=true,
+            pdfauthor={Daniel Espinosa-Galindo Jesus A. Fernández-Flores Inés A. Almanza-Román Jorge L. Rosas-Trigueros Rosaura Palma-Orozco},
+            pdftitle={A Parallel Evolutionary Approach to the Molecular Docking Problem},
+            colorlinks=true,
+            citecolor=blue,
+            urlcolor=blue,
+            linkcolor=magenta,
+            pdfborder={0 0 0}}
+\urlstyle{same}  % don't use monospace font for urls
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{3em}  % prevent overfull lines
+\setcounter{secnumdepth}{5}
+
+\title{A Parallel Evolutionary Approach to the Molecular Docking Problem}
+  \author{Daniel Espinosa-Galindo \and Jesus A. Fernández-Flores \and Inés A.
+Almanza-Román \and Jorge L. Rosas-Trigueros \and Rosaura Palma-Orozco}
+\institute{Laboratorio Transdisciplinario de Investigación en Sistemas Evolutivos de la Escuela Superior de Cómputo del Instituto Politécnico Nacional, Juan de Dios Bátiz s/n, Ciudad de México, México \linebreak \email{\{jlrosas, rpalma\}@ipn.mx}}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+The ligand-protein molecular docking is a key unsolved problem in Bioinformatics consisting in determining the way in which two such molecules bind in nature, depending on their structure. The solution of this problem is one of the core aims of Bioinformatics and crucial in the rational drug design process. Through the use of evolutionary and parallization techniques, a new approach is presented, consisting of a threaded implementation of an island model Genetic Algorithm. The resulting system achieves quick and acceptable predictions on multiple platforms for average consumer hardware, which added to the ease to use marks a first end-user sofware readily available in the field.
+\\\\
+\textbf{Key words}: Bioinformatics, Evolutionary Computing, Parallel Computing
+
+\end{abstract}
+
+\section{Introduction}\label{introduction}
+
+The molecular docking of drug to protein structures is a key step in the
+rational approach to drug development. When binding certain small
+ligands to some larger biomolecule great physiological changes occur;
+the bound conformation shows a complementarity in energy and geometry
+{[}1{]}. The molecular docking problem is defined as the process of
+searching ligands that bind to a protein in a geometrically and
+energetically acceptable way to both molecules. It has been formulated
+as an energy optimization problem through the posible ligand-protein
+confromations.
+
+Specialized docking prediction algorithms can be used to face this
+problem. Any such algorithm would focus on finding the protein-ligand
+bound conformation with a minimum free energy, and do so in a computable
+time. This is relevant given the nature of the experiment; there is an
+infinity of posible docked conformations.
+
+The first molecular docking prediction systems used the Fast Fourier
+Transform to achieve an efficient representation to the search space
+{[}2{]}. More recently, other systems have employed biochemical
+knowledge of the docking process to assess the predictions; these
+systems include representations of the molecules' shape and
+physiochemical information {[}3{]}.
+
+In the present day, molecular docking is usually approached as an
+optimization problem. Parting from the molecular structure of two
+biomolecules, the protein and the ligand, the most stable bound
+conformation is to be found. This implies that its free energy is
+mininum. So an intuitive heuristic naturally presents to find such
+conformation.
+
+Then it is firstly required a scoring function that can highly
+selectively discriminate valid from invalid conformations, according to
+their total free energy. On the other hand an exploratory algorithm is
+required to robust and efficiently obtain the global minimization of
+such scoring function. It's important to remark that for the molecular
+docking problem it's particularly important to find the global optimum.
+
+The presented work aims to propose a solution to the docking problem
+from an approach in which both the protein and the ligand are considered
+rigid. This case appears in the organism, for example, in transport
+protein or neurotransmitters {[}4{]}. The project is a software to
+predict the ligand to protein molecular docking, considering geometrical
+and energetical restrictions through the use of evolutionary and
+parallelization techniques.
+
+\section{Methodology}\label{methodology}
+
+The proposed solution consists in a modular multiplatform system
+implemented in the Python platform. It is distributed as an add-on to
+the popular molecular structure visualization program PyMOL {[}5{]}. As
+an auxiliary tool, the de-facto molecular dynamics simulation package,
+GROMACS {[}6{]}, is used to obtain the free energy in any proposed
+conformations, so to have an heuristic to optimize. The problem is then
+optimized by a Genetic Algorithm following the Age Layered Population
+Structure (ALPS) paradigm {[}7{]}, which presents a parallel nature and
+accomodates the requirements of the problem.
+
+\subsection{Docking problem
+representation}\label{docking-problem-representation}
+
+The molecular docking problem is commonlly seen as an exploratory
+optimization problem in a five dimensional real-valued space. Three of
+the variables correspond to the traslation of a molecule in respect of
+the other, while the remaining two represent the relative rotation of
+the molecules in respect to a reference. {[}8{]}
+
+The system recieves as a description of the problem the atomic
+structures of the molecules to be docked, along with a topology file
+required by the GROMACS to compute the free energy.
+
+The problem is encoded then as a five-value floating precision array, as
+mentioned before. A typical Python installation uses floating precision
+of 53 bits, which would give a total of
+\((2^{53})^6 \approx 5.34 \cdot 10^{95}\) posible combinations. This
+high precision permits to explore practically all of the search space,
+and makes evident the impossiblility to exhaustively search for the best
+solution since the amount of them approaches a gogol.
+
+On the other hand, the scoring function to be minimized is the potential
+energy in a given proposed state, as mentioned earlier, given that the
+bound conformation that appears in nature has the minimum energy. The
+energy is obtained by generating the atomic structure corresponding to
+the proposed conformation to then perform the potential energy
+calculation with a pipe IPC to GROMACS binaries.
+
+\subsection{Optimization algorithm: ALPS
+GA}\label{optimization-algorithm-alps-ga}
+
+Given the nature of the problem and the importance of finding
+consistently the global optimum, the algorithm selected to find the best
+conformation was the Age Layered Population Structure Genetic Algorithm.
+This paradigm was designed with the goal of reducing premature
+convergence and has shown to achieve better results than other
+techniques {[}7{]}.
+
+The ALPS paradigm proposes to execute a population-based optimization
+technique in several semi-independent \emph{layers}, each with its own
+population. An \emph{age} concept is introduced, describing the number
+of iterations for which the information of each solution has been
+present. The layers are then arranged according to age limits; each
+layer holds solutions up to a certain age in its population and when a
+solution reaches the limit, it is sent to the next layer. During the
+population recombination phase of each iteration in a layer, the
+candidate solutions to be combined are taken from the union of the
+populations of the current layer and the previous one.
+
+The genetic algorithm, on the other hand, is a canonical GA. The
+algorithm parts from a randomly generated population of individuals
+which encode a candidate solution in an array-like manner. Each
+iteration begins with the selection of individuals to be used as parents
+then on the recombination stage. Lastly the population is replaced from
+the original parents population and the newly created one and used as a
+starting point for the next generation.
+
+The following parameters were set as they were found performing best
+during testing. They can also be manually reset through a configuration
+file.
+
+\begin{longtable}[c]{@{}ll@{}}
+\caption{Variable parameters for the GA. \label{params}}\tabularnewline
+\toprule
+\emph{Parameter} & \emph{Description}\tabularnewline
+\midrule
+\endfirsthead
+\toprule
+\emph{Parameter} & \emph{Description}\tabularnewline
+\midrule
+\endhead
+\(\mu\) & Number of individuals in each population.\tabularnewline
+\(\mathrm{rate}_\mathrm{mutation}\) & Rate at which mutations occur in
+the recombination stage.\tabularnewline
+\(\mathrm{ratio}_\mathrm{crossover}\) & Ratio of the members of the
+population obtained from crossover.\tabularnewline
+\(\mathrm{iter}_\textrm{max}\) & Iteration hard limit for the
+algorithm.\tabularnewline
+\(n_{layers}\) & Number of ALPS layers to be parallelly
+executed.\tabularnewline
+\bottomrule
+\end{longtable}
+
+\subsubsection{Selection.}\label{selection.}
+
+The selection method used is the tournament selection, chosen due to its
+low computational complexity and the ease to adjust the selecting
+pressure or elitism by simply varying the tournament size. A varying
+pressure is used in each layer to generate greater variety in the first
+layers and a more elitist selection as approaching to the last one.
+
+From the literature {[}9{]}, once the best possible solution exists in
+the population of a GA with tournament selection, a method for
+calculating the takeover time is known. This is the number of iterations
+needed for the best solution to take over the entire population,
+i.e.~the population consists solely of clones of this best individual.
+
+\begin{equation} \label{known}
+t_\mathrm{takeover} = \frac{1}{\ln n_\mathrm{tourn}} (\ln \mu + \ln (\ln \mu))
+\end{equation}
+
+Where the desired takeover time \(t_\mathrm{takeover}\) is given by
+(\ref{known}) and \(n_\mathrm{tourn}\) is the number of individuals to
+participate in each tournament.
+
+Then the variable pressure is achieved by proposing a desired takeover
+time in funciton of both the age limit in the layer
+\(\mathrm{age}_\mathrm{max}\) and the overall iteration limit
+\(\mathrm{iter}_\mathrm{max}\):
+
+\begin{equation} \label{proposed}
+t_\mathrm{takeover} = \frac{\mathrm{iter}_\mathrm{max}}{\mathrm{age}_\mathrm{max}}
+\end{equation}
+
+And, from (\ref{known}), the required tournament size for each layer:
+
+\begin{equation} \label{result}
+n_\mathrm{tourn} = (\mu \ln \mu) ^ {t_\mathrm{takeover}^{-1}} = (\mu \ln \mu) ^ {\frac{\mathrm{age}_\mathrm{max}}{\mathrm{iter}_\mathrm{max}}}
+\end{equation}
+
+\subsubsection{Replacement.}\label{replacement.}
+
+From the reviewed replacement methods {[}10{]}, the proposed version,
+\(\lambda + q \mu\), was selected. The parameter
+\(\mathrm{ratio}_\mathrm{crossover}\) (Tab. \ref{params}) is used to
+define the proportion of individuals to be taken in an elitist manner
+from the original population as \(q = 1 - \mathrm{ratio}_{crossover}\),
+while the rest are obtained from crossover.
+
+\subsubsection{Implementation.}\label{implementation.}
+
+Being an island model paradigm, ALPS is of a parallel nature. Each
+population layer executes a semi-independent version of a GA with
+eventual migrations between layers. In this work, the layers were
+implemented as threads.
+
+After the initialization, each layer iterates the standard selection,
+reproduction and replacement phases of a GA. There are only two kinds of
+interaction between layers: when taking the pool of individuals from
+which selection occurs; and when redistributing the layer population
+according to its age limit. To maintain consistency, thread
+synchronization at this points had to be added. This was achieved
+through an event-oriented approach, as shown in Alg. \ref{pseudo}.
+
+\begin{algorithm}[caption={Per layer ALPS GA parallel execution.}, label={pseudo}]
+begin
+ while not finished do
+  set pool := this_layer.population + copy(prev_layer.population)
+  signal event::copied
+  set offspring := reproduce(pool)
+  set offspring := mutate(offspring)
+  do sort(offspring) // calculate and sort individuals according to score
+  wait event::copied from next_layer
+  wait event::replaced from prev_layer
+  set this_layer.population := elitism(offspring, this_layer.population)
+  do redistribute(this_layer.population)
+  signal event::replaced
+end
+\end{algorithm}
+
+By far, the most computationally costly stage of the algorithm happens
+at line 7, since the score of each individual is calculated just in time
+it is required during the sorting. The proposed synchronization ensures
+that this step is executed parallelly besides making all threads run
+uniformly.
+
+\section{Results}\label{results}
+
+\section{Conclusion}\label{conclusion}
+
+The present work incorporates knowledge from diverse disciplines, mainly
+Evolutionary Computing, Operating Systems, Parallel Computing, Computer
+Graphics and Bioinformatics to propose an efficient solution to this
+well defined problem within molecular biology. The effectiveness for the
+test cases presented is mainly close to the known conformations, with a
+percentage of 75\%, which, being an auxiliary system is quite acceptable
+and can be a great aid to assess the viability of a proposed drug.
+
+The performance on the other hand is better than expected even when
+running on suboptimal hardware. On the test cases the algorithm shows a
+fast convergence and returns consistently the best solution throughout
+several executions, thanks to the ample search achieved with the methods
+presented.
+
+\section*{References}\label{references}
+\addcontentsline{toc}{section}{References}
+
+{[}1{]}M. L. Teodoro, G. N. Philips, and L. E. Kavraki, ``Molecular
+docking: A problem with thousands of degrees of freedom,'' \emph{IEEE
+International Conference on Robotics and Automation}, vol. 8, no. 1, pp.
+960--966, 2001.
+
+{[}2{]}C. Bajaj, R. Chowdhury, and V. Siddavanahalli, ``F2Dock: fast
+Fourier protein-protein docking,'' in \emph{IEEE/ACM. Trans. Comput.
+Biol. Bioinform.}, 2011, vol. 8, no. 1, pp. 45--58.
+
+{[}3{]}T. Geppert, E. Proschak, and G. Schneider, ``Protein-protein
+docking by shape-complementarity and property matching,'' in
+\emph{Journal of Computational Chemistry}, 2010, vol. 31, no. 9, pp.
+1919--1928.
+
+{[}4{]}I. M. Klotz, ``Protein Interactions with Small Molecules,''
+\emph{Accounts of Chemical Research}, vol. 7, pp. 162--168, Dec. 1974.
+
+{[}5{]}``PyMOL.'' {[}Online{]}. Available:
+\url{http://www.pymol.org/pymol}. {[}Accessed: 2016{]}.
+
+{[}6{]}P. Szilárd, M. J. Abraham, C. Kutzner, B. Hess, and E. Lindahl,
+``Tackling Exascale Software Challenges in Molecular Dynamics
+Simulations with GROMACS,'' presented at the International Conference on
+Exascale Applications and Software, Stockholm, Sweden, 2015, pp. 3--27.
+
+{[}7{]}G. S. Hornby, ``The Age-Layered Population Structure (ALPS)
+Evolutionary Algorithm,'' Jul. 2009.
+
+{[}8{]}J. I. Garzon, J. R. Lopéz-Blanco, C. Pons, J. Kovacs, R. Abagyan,
+J. Fernandez-Recio, and P. Chancon, ``FRODOCK: a new approach for fast
+rotational protein--protein docking,'' \emph{Structural bioinformatics},
+vol. 25, no. 19, pp. 2544--2551, Jul. 2009.
+
+{[}9{]}D. E. Goldberg and K. Deb, ``A Comparative Analysis of Selection
+Schemes Used in Genetic Algorithms,'' 1991.
+
+{[}10{]}D. Espinosa, J. Fernández, and I. Almanza, ``Sistema de
+acoplamiento molecular,'' Escuela Superior de Cómputo - IPN, Ciudad de
+México, México., 2016.
+
+\end{document}

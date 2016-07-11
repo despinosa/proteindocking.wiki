@@ -1,0 +1,4856 @@
+\documentclass[spanish,]{report}
+\usepackage{palatino} %lmodern}
+\def\tightlist{}
+\usepackage{amssymb,amsmath}
+\usepackage{ifxetex,ifluatex}
+\usepackage{fixltx2e} % provides \textsubscript
+\ifnum 0\ifxetex 1\fi\ifluatex 1\fi=0 % if pdftex
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\else % if luatex or xelatex
+  \ifxetex
+    \usepackage{mathspec}
+    \usepackage{xltxtra,xunicode}
+  \else
+    \usepackage{fontspec}
+  \fi
+  \defaultfontfeatures{Mapping=tex-text,Scale=MatchLowercase}  
+  \newcommand{\euro}{€}
+\fi
+% use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+% use microtype if available
+\IfFileExists{microtype.sty}{%
+\usepackage{microtype}
+\UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\usepackage[letterpaper,bindingoffset=1cm,%
+            left=3.33cm,right=3.33cm,top=3.33cm,bottom=3.33cm,%
+            footskip=0.667cm]{geometry}
+\usepackage{pdfpages}
+\usepackage{longtable,booktabs}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\usepackage[spanish]{babel}
+\usepackage{varioref}
+\ifxetex
+  \usepackage[setpagesize=false, % page size defined by xetex
+              unicode=false, % unicode breaks when used with xetex
+              xetex]{hyperref}
+\else
+  \usepackage[unicode=true]{hyperref}
+\fi
+% \makeatletter\@addtoreset{chapter}{part}\makeatother%
+\hypersetup{breaklinks=true,
+            bookmarks=true,
+            pdfauthor={},
+            pdftitle={},
+            colorlinks=true,
+            citecolor=blue,
+            urlcolor=blue,
+            linkcolor=magenta,
+            pdfborder={0 0 0}}
+\urlstyle{same}  % don't use monospace font for urls
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{3em}  % prevent overfull lines
+\setcounter{secnumdepth}{5}
+
+\date{}
+
+\begin{document}
+% \begin{titlepage}
+  % \begin{center}
+  % \includegraphics[width=0.33\textwidth]{img/escom}\par\vspace{1cm}
+  % {\scshape\LARGE Escuela Superior de Cómputo \par}
+  % {\scshape\Large Instituto Politécnico Nacional \par}
+  % \vspace{0.5cm}
+  % {\scshape\large TT 2015-A043 \par}
+  % \vspace{1cm}
+  % {\huge\bfseries Sistema de acoplamiento molecular \par}
+  % \vfill
+  % {\large\itshape Daniel Espinosa Galindo \par}
+  % {\large\itshape Jesús A. Fernández Flores \par}
+  % {\large\itshape Inés A. Almanza Román \par}
+  % \vfill
+  % dirigido por\par
+  % {Dr.~Jorge L. \textsc{Rosas Trigueros} \par}
+  % {Dra.~Rosaura \textsc{Palma Orozco} \par}
+  % \vfill
+  % {\today\par}
+  % \end{center}
+  % \newpage\null\thispagestyle{empty}\newpage
+% %   \begin{abstract}
+%   El presente trabajo propone una nueva aproximación al problema de acoplamiento molecular. Este consiste en determinar la manera en que dos biomoléculas se unen de acuerdo a su estructura. Se conseguirá utilizando un enfoque que contempla el uso de algoritmos evolutivos y técnicas de paralelización. Resolver este problema es uno de los intereses centrales de la Bioinformática y es de suma importancia en el campo de la Farmacología, ya que es esencial encontrar el acoplamiento entre moléculas. Estas herramientas resultan esenciales para reducir sensiblemente costos y tiempos en investigación y desarrollo.
+%   \end{abstract}
+% % \end{titlepage}
+
+% \includepdf[pages={1,{},2-last}, noautoscale=false]{portadas.pdf}
+{
+\hypersetup{linkcolor=black}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+{
+\hypersetup{linkcolor=black}
+\listoffigures
+}
+
+
+\part{Marco teórico}
+
+\chapter{Fundamento científico}\label{fundamento-cientuxedfico}
+
+La vida en sí puede visualizarse en el comportamiento y relaciones de
+las células, bloques elementales que conforman a los organismos vivos.
+Estas, a su vez, contienen una infinidad de biomoléculas que interactúan
+unas con otras. Interacción puede significar que varias moléculas se
+unan para formar una nueva o que una molécula se desarme en fragmentos
+pequeños. Las interacciones se deben a atracciones y repulsiones entre
+ellas que suceden a un nivel atómico. {[}1{]}
+
+Vistas más a detalle, las interacciones se reducen a meras reacciones
+químicas que cambian el nivel de energía de la célula. Gracias a estos
+cambios la célula mantiene su ciclo de vida y toma energía proveída por
+la luz o a partir nutrientes cercanos. También se comunica con otras
+células mediante interacciones entre sustancias llamadas transmisores.
+Todas los fenómenos biológicas son resultado de estas interacciones
+entre moléculas que conforman las células. La vida existe sólo cuando
+las interacciones suceden. {[}1{]}
+
+Esta es la razón por el particular interés en el estudio de ciertas
+moléculas orgánicas relevantes. Las moléculas más importantes y
+abundantes en la conformación vida están compuestas por aminoácidos y
+son construidas por los genes en los seres vivos, incluso el mismo ADN
+es una de ellas. Las proteínas son unas de las formas más grandes y
+recurrentes de estas peculiares moléculas.
+
+\section{Proteínas}\label{proteuxednas}
+
+Las proteínas son biomoléculas complejas formadas necesariamente por los
+elementos carbono, hidrógeno, oxígeno, nitrógeno, azufre y en algunos
+casos fósforo. Son de alto peso molecular, están compuestas por
+L-alfa-aminoácidos en enlace peptídico, arreglados en secuencia lineal
+que se arrolla después para constituir cuatro niveles estructurales.
+{[}2{]}
+
+Las proteínas se encuentran presentes en todas las estructuras de la
+célula y son las moléculas más activas en la vida celular. {[}2{]}
+
+Así como las proteínas forman parte de todas las estructuras celulares
+participan también como agentes activos en todas las funciones de la
+célula y del organismo. Así por ejemplo las proteínas funcionan en los
+diferentes tipos de trabajo de las células: químico, mecánico, osmótico
+y eléctrico. Por ejemplo: el trabajo químico de todas las reacciones
+celulares; el trabajo mecánico de la contracción muscular; el trabajo
+osmótico que mediante el transporte activo permite la entrada y salida
+de metabolitos en la célula viva; y el trabajo eléctrico que es muy
+evidente en la conducción nerviosa y en los fenómenos de persepción y
+sensibilidad como el dolor, la temperatura, la luz, el equilibrio
+corporal y los fenómenos eléctricos del pensamiento. {[}2{]}
+
+A nivel del organismo las proteínas tienen también una importante
+función nutricional, formando el principal ingreso nitrogenado del
+mismo. {[}2{]}
+
+Por otro lado, las proteínas membranales se ocupan además de servir como
+marcadores de la individualidad celular, se ocupan de realizar los
+principales tipos de transporte activo y pasivo de la célula: difusión
+facilitada, uniporte, simporte y antiporte. {[}2{]}
+
+También funcionan prominentemente como acarreadores de diferentes tipos
+de sustancias: el oxígeno es llevado por la hemoglobina, el cobre por la
+ceruroplasmina, el fierro por la siderofilina, los ácidos grasos por la
+albúmina que también lleva los pigmentos biliares, los lípidos por las
+lipoproteínas, etcétera.
+
+Su función biológica es normalmente dependiente de la o las
+conformaciones que la molécula puede tomar. Estos estados nativos son
+encontrados en condiciones que se encuentran en células vivientes, por
+ejemplo en disolventes acuosos. {[}3{]}
+
+Las proteínas muestran un desplegamiento característico y usualmente
+reversible estando a altas temperaturas, pH ácido o básico, y con
+algunos disolventes no-acuosos. Para obtener información detallada
+acerca de la estructura de las proteínas se utilizan comúnmente métodos
+como cristalografía de rayos X y la resonancia magnética nuclear (NMR
+por sus siglas en inglés). Desafortunadamente estos métodos son un tanto
+lentos y muy costosos; es mayor la cantidad de secuencias de proteínas
+que se descubren a las que se pueden ir analizando mediante dichos
+experimentos. {[}3{]}
+
+\subsection{Estructura}\label{estructura}
+
+La estructura primaria de las proteínas consiste en su composición
+atómica y los vínculos químicos que los unen. Usualmente esto es
+equivalente a la secuencia de aminoácidos que la conforman, ya que casi
+todas son cadenas lineales de aminoácidos vinculados mediante enlaces
+peptídicos. {[}3{]}
+
+Se ha observado que ocurren subestructuras locales muy regulares en la
+cadena péptidica central. Los dos tipos principales de esta estructura
+secundaria son las hélices alfa y las hebras beta
+(\emph{\(\alpha\)-helix} y \emph{\(\beta\)-strands}) {[}4{]}. Están
+definidas por ciertos patrones entre los puentes de hidrógeno, que
+generan una importante fuerza intermolecular, como se ilustran en líneas
+punteadas en la figura \ref{helix-sheet} {[}3{]}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/primary.png}
+\caption{\(\alpha\)-helix (izquierda), \(\beta\)-strand (derecha)
+{[}3{]}. \label{helix-sheet}}
+\end{figure}
+
+La estructura terciaria de una proteína se refiere a un plegamiento que
+muestran ciertos conjuntos de hélices alfa y hebras beta. Este
+plegamiento se da por interacciones hidrofóbicas, el ocultamiento de
+residuos no polares ante el agua. La estructura sólo es estable cuando
+partes del dominio de la proteína están bloqueados en su lugar por
+interacciones específicas entre estructuras terciarias. {[}3{]}
+
+Conforme se han investigado las proteínas se ha observado que algunas
+contienen más de una región distinta, cada región teniendo una función
+diferente, llamadas dominio; se les refiere también como estructuras
+cuaternarias. Este dominio se puede definir como una cadena peptídica
+que puede plegarse independientemente en una estructura tridimensional
+particular. {[}3{]}
+
+\section{Aminoácidos}\label{aminouxe1cidos}
+
+Los aminoácidos son moleculas biológicamente relevantes que contienen un
+grupo amino (\(\mathrm{-N H}_2\)) y un grupo carboxilo
+(\(\mathrm{-COOH}\)). Dos aminoácidos se combinan en una reacción de
+condensación entre el grupo amino de uno y el carboxilo del otro,
+liberándose una molécula de agua y formando un enlace amida que se
+denomina enlace peptídico; estos dos ``residuos'' de aminoácido forman
+un dipéptido. Si se une un tercer aminoácido se forma un tripéptido y
+así, sucesivamente, hasta formar un polipéptido. Esta reacción tiene
+lugar de manera natural dentro de las células, en los ribosomas.
+
+Todos los aminoácidos componentes de las proteínas son
+L-alfa-aminoácidos. Esto significa que el grupo amino está unido al
+carbono contiguo al grupo carboxilo (carbono \(\alpha\)) o, dicho de
+otro modo, que tanto el carboxilo como el amino están unidos al mismo
+carbono. Además, a este carbono alfa se unen un hidrógeno y una cadena
+(habitualmente denominada cadena lateral o radical R) de estructura
+variable como se muestra en la figura \ref{amino}; esta cadena determina
+la identidad y las propiedades de cada uno de los diferentes
+aminoácidos. Existen cientos de radicales por lo que se conocen cientos
+de aminoácidos diferentes, pero sólo 22 forman parte de las proteínas y
+tienen codones específicos en el código genético.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/aminoacido.jpg}
+\caption{Estructura básica de un aminoácido {[}3{]}.}
+\end{figure}
+
+La unión de varios aminoácidos da lugar a cadenas llamadas péptidos o
+polipéptidos, que se denominan proteínas cuando la cadena polipeptídica
+supera una cierta longitud (entre 50 y 100 residuos aminoácidos,
+dependiendo de los autores) o la masa molecular total supera las 5000
+uma y, especialmente, cuando tienen una estructura tridimensional
+estable definida.
+
+\section{Modelado molecular}\label{modelado-molecular}
+
+Una molécula está caracterizada por un par (A;B), en el que A representa
+una colección de átomos, y B representa una colección de uniones entre
+pares de átomos. La información utilizada para calcular la energía en la
+molécula está asociada con cada átomo y unión. Cada átomo lleva
+información estándar, como el radio de van der Waals. Tres piezas de
+información son asociadas con cada unión.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  El largo de la unión, es la distancia entre los centros de los átomos.
+\item
+  El ángulo de la unión, es el ángulo entre dos uniones consecutivas.
+\item
+  Si la unión es rotable o no.
+\end{enumerate}
+
+Los grados de libertad de la molécula vienen de las uniones rotables.
+
+En la figura \ref{bonds} se muestra una representación de una molécula
+con los elementos mencionados. Las esferas representan los átomos y las
+uniones que los conectan. Las flechas los grados de libertad entre las
+uniones.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/rotatablebonds.PNG}
+\caption{Representación tridimencional de una molécula.
+{[}3{]}\label{bonds}}
+\end{figure}
+
+El incrustado tridimensional de las moléculas que se define cuando
+ponemos valores a las uniones rotables se conoce como la conformación de
+la molécula. Los ligandos normalmente tienen entre 3 a 15 uniones
+rotables, mientras que los receptores tienen entre 1000 a 2000 uniones.
+
+Un aspecto clave de el modelado molecular es calcular la energía de las
+conformaciones e interacciones. Hay numerosos métodos para calcular
+esto, desde mecánica cuántica hasta funciones empíricas de energía.
+{[}5{]}
+
+\subsection{Interaciones a nivel
+atómico}\label{interaciones-a-nivel-atuxf3mico}
+
+Aquí se enlistan algunos aspectos importantes de la dinámica de las
+proteínas. {[}6{]}
+
+\begin{itemize}
+\item
+  El estiramiento de las uniones es movimiento con mayor frecuencia en
+  las proteínas, toma lugar en escalas de tiempo de femtosegundos en
+  temperatura ambiente. Otros movimientos incluyen la flexión de los
+  ángulos de las uniones y el movimiento de los ángulos dihedrales
+  asociados con la unión péptida.
+\item
+  Los ángulos dihedrales de la columna vertebral relativamente no tienen
+  restricciones y se llaman grados de libertad `suaves'. Movimientos en
+  éstos ángulos (en la superficie de la proteína) son de alta amplitud y
+  relativamente baja frecuencia.
+\end{itemize}
+
+Formalmente, las interacciones equivalen a un conjunto de campos de
+fuerza física. Se tiene un modelo general que conjunta la física clásica
+con la mecánica cuántica para determinar la energía potencial en un
+cierto estado de las moléculas, dado por las posiciones de cada átomo.
+{[}7{]}
+
+\[U = \sum_{\text{enlaces} b} \frac{1}{2} k_b (b - b_0)^2 + \sum_{\text{ángulos} \Theta} \frac{1}{2} k_\Theta (\Theta - \Theta_0)^2 + \sum_{\text{torsión} \Phi} k_\Phi(1 - cos(n \Phi + \delta))\]
+\[+ \sum_{\text{pares no enlazados} r} \epsilon (\frac{r_0}{r}^{12} - 2 \frac{r_0}{r}^6) + \sum_{\text{cargas} i, j} 332 \frac{q_i q_j}{r}\]
+
+Los primeros dos términos reflejan el elongamiento y doblez de los
+enlaces entre atomos, descritos mediante la ley de Hooke. El tercer
+término representa la torsion de los ángulos obtenida de cálculos de
+física cuántica. El último término es producto de la fuerza
+electrostática entre las cargas elementales en las moléculas modeladas.
+Diversos autores proponen más o menos términos, pero en general, se
+reconoce la validez del modelo. {[}7{]}
+
+\chapter{Bioinformática}\label{bioinformuxe1tica}
+
+La Bioinformática es una rama interdisciplinaria que nació como
+respuesta a la necesidad de interpretar y almacenar la enorme cantidad
+de información obtenida por los biólogos. El enfoque principal que se ha
+tenido es sobre la forma, composición e interacciones entre
+biomoléculas. {[}1{]}
+
+La Bioinformática se ha notado por su uso generalizado de la web.
+Actualmente se encuentran disponibles en el intenet tanto inmensas bases
+de datos de secuencias y estructuras de péptidos como aplicaciónes de
+distintos ámbitos, algunos de estos programas con años de trabajo y
+refinamiento. {[}1{]}
+
+\section{Gestión de la
+información}\label{gestiuxf3n-de-la-informaciuxf3n}
+
+Un reto importante para la comunidad de la Bioinformática ha sido la
+adquisición, mantenimiento y actualización de bases de datos de
+información biofísica esencial para el avance de la rama.
+
+\subsection{Estructuras
+tridimensionales}\label{estructuras-tridimensionales}
+
+En Bioinformática es común que se requiera ubicar precisamente la
+posición de cada uno de los átomos de las biomoléculas estudiadas. Esta
+información es usualmente la que determina la función de la proteína, lo
+que implica que comprende la mayor parte del conocimiento que se tiene
+sobre una molécula. Existen dos principales maneras de realizar esto:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Coordenadas cartesianas \((x, y, z)\): Definir las coordenadas
+  cartesianas de todos los átomos presentes (figura \ref{etano-xyz}).
+\item
+  Coordenadas internas: En estas la posición del átomo es descrita de
+  manera relativa en cómo está posicionada a los demás átomos. Dichas
+  coordenadas usualmente son escritas como una matriz-Z
+  (\emph{Z-matrix}). La matriz-Z contiene una línea por cada átomo en el
+  sistema (figura \ref{etanol-matriz}).
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/etano.png}
+\caption{Conformación alternada del etano {[}7{]}. \label{etano-xyz}}
+\end{figure}
+
+Las coordenadas internas quedarían de la siguiente manera.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/matriz.png}
+\caption{Matriz-Z para la molécula de etano {[}7{]}.
+\label{etanol-matriz}}
+\end{figure}
+
+En la primera línea de la matriz-Z se define el átomo 1, que es un átomo
+de carbono. El átomo número 2 es también un átomo de carbono, el cual se
+encuentra a \(1.54 \dot{A}\), donde \(1 \dot{A} = 10^{-10} m = 100 pm\)
+(ésta unidad es muy conveniente ya que la mayoría de los enlaces son de
+orden \(1-2 \dot{A}\)), del primer átomo (esto se puede ver en las
+columnas 3 y 4). El tercer átomo es un átomo de hidrógeno que está unido
+al primer átomo con una distancia de enlace de \(1 \dot{A}\). El ángulo
+formado por los átomos 2-1-3 es de \(109.5º\), esta información se puede
+ver en la quinta y sexta columna. El cuarto átomo es uno de hidrógeno y
+está a una distancia de \(1 \dot{A}\) del segundo átomo, el ángulo que
+se forma entre los átomos 4-2-1-3 es de \(180º\). Todos los átomos en
+este caso, excepto por los primeros 3 tienen 3 coordenadas internas, las
+cuales son:
+
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  La distancia del átomo a alguno de los átomos previamente definidos.
+\item
+  El ángulo formado por el átomo con los dos átomos anteriores.
+\item
+  El ángulo de torsión definido entre el átomo con los tres átomos
+  anteriores.
+\end{itemize}
+
+En la figura \ref{folding} se puede observar cómo se define el ángulo de
+torsión para 4 moléculas A, B, C y D, que es el que ángulo formado entre
+los planos A-B-C y B-C-D.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/folding.png}
+\caption{Estructura y plegamiento de proteínas {[}7{]}. \label{folding}}
+\end{figure}
+
+\subsubsection{PDB}\label{pdb}
+
+El archivo del Banco de Datos de Proteínas (PDB) es el único repositorio
+mundial de información acerca de la estructura tridimensional de
+macromoléculas biológicas, incluyendo proteínas y ácidos nucléicos. Las
+estructuras en el archivo varían de proteínas diminutas y segmentos de
+ADN a complejas máquinas moleculares como el ribosoma. Se encuentra
+disponible sin costo a los usuarios y se actualiza semanalmente. {[}8{]}
+
+Almacena la información de la estructura molecular en archivos
+independientes de texto plano, con extensión \texttt{.pdb}. En ellos se
+describen las posiciones de cada átomo de forma similar a como se
+analizó anteriormente, además de anotaciones respecto al residuo del que
+forma parte y la estructura secundaria que presenta.
+
+\subsection{Secuencias de
+aminoácidos}\label{secuencias-de-aminouxe1cidos}
+
+Las proteínas pertenecen al tipo de moléculas llamadas \emph{polímeros}
+es decir, están compuestas de una sucesión de \emph{ladrillos} menores.
+Mas específicamente son polímeros lineales es decir, se componen de una
+secuencia lineal de \emph{ladrillos} que son, en el caso de las
+proteínas, aminoácidos. Los aminoácidos son pequeñas moléculas que
+comparten algunas características y que pueden unirse entre sí para
+formar largas cadenas, las proteínas. Como existen veinte aminoácidos
+distintos, y una proteína puede tener fácilmente varios cientos de
+aminoácidos, resulta que la forma en que se ordenan los aminoácidos en
+una proteína es única para ella y determina las características de esta.
+A este ordenamiento de aminoácidos se le llama secuencia aminoacídica de
+una proteína. Las proteínas, pese a ser cadenas lineales, no se
+mantienen como un hilo estirado; sino que se pliegan sobre si mismas
+para adquirir una estructura tridimencional que condiciona su estructura
+y función (estructura secundaria y terciaria) la forma de plegarse de
+cada proteína; también depende de la secuencia aminoacídica que tenga,
+llamandose también a esta secuencia la \emph{estructura primaria} de la
+proteína. Aunque hasta ahora actualmente no se ha logrado, debiera ser
+posible predecir la estructura tridimencional de una proteína conociendo
+su estructura primaria (salvo en algunos casos especiales). La secuencia
+de aminoácidos de una proteína viene determinada por la secuencia de
+nucleótidos del ADN del gen que la codifica.
+
+\section{Recepción}\label{recepciuxf3n}
+
+La Bioinformática ha sido bien recibida en la comunidad científica
+dedicada al estudio de moléculas biológicamente relevantes. Esta
+comunidad comprende diversas disciplinas, desde las ciencias de la
+computación hasta ramas de la Física, Química y Biología.
+
+Los investigadores interesados no siempre tienen conocimiento del uso de
+software especializado. Para este público son particularmente útiles
+herramientas con interfaz de usuario intuitiva y usable.
+
+\chapter{Herramientas auxiliares}\label{herramientas-auxiliares}
+
+Existen importantes proyectos con años de presencia en el campo de la
+Bioinformática que resultan útiles para el desarrollo de este trabajo.
+Con base en la investigación documental previa, se seleccionaron
+siguientes sistemas para integrarse en el proyecto como módulos externos
+o etapas previas de preprocesamiento. Cada uno de ellos fue probado a
+fin de asegurar el correcto funcionamiento y comprensión de los mismos.
+
+\section{Actores secundarios}\label{actores-secundarios}
+
+\subsection{PyMOL}\label{pymol}
+
+PyMOL es un visor molecular de código abierto y auspiciado por usuarios,
+creado por Warren Lyford Delano y comercializado por Delano Scientific
+LLC, una compañía dedicada a la creación de herramientas accesibles
+universalmente para las comunidades científicas y educacionales. PyMOL
+es apropiado para producir imágenes 3D de alta calidad de moléculas
+pequeñas y de macromoléculas biológicas, como las proteínas.
+
+PyMOL cuenta con una licencia libre y gratuita para estudiantes y
+maestros.
+
+PyMOL es una de las pocas herramientas de visualización de fuente
+abierta disponibles para biología estructural. La parte Py de su nombre
+alude al hecho de que extiende a, y es extensible mediante el lenguaje
+de programación Python, debido a lo cual puede ser extendido para
+realizar análisis complejos de estructuras moleculares utilizando
+bibliotecas disponibles para Python como NumPy o pylab. PyMOL es un
+software ampliamente usado y difundido en el ámbito científico y es
+fácilmente escalable. {[}9{]}
+
+Se usará como \emph{front end} del sistema de predicción de acoplamiento
+debido a su accesibilidad, tanto para el usuario final, como para el
+equipo de desarrollo, al ser software libre.
+
+\subsubsection{Pruebas}\label{pruebas}
+
+La utilidad de PyMOL es muy amplia. Su principal aplicación es la
+visualización de una biomolécula en 3D (figura \ref{pymol1}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/PyMOL1.png}
+\caption{Visualización simple de una proteína. \label{pymol1}}
+\end{figure}
+
+Como se puede ver en la figura \ref{pymol2} e puede resaltar por colores
+el inicio y fin de una cadena.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/PyMOL2.png}
+\caption{Inicio y fin de una cadena. \label{pymol2}}
+\end{figure}
+
+O ver cada cadena de un diferente color, como se ve en la figura
+\ref{pymol3} .
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/PyMOL3.png}
+\caption{Resaltar por color las cadenas. \label{pymol3}}
+\end{figure}
+
+También existe una opción para tomar una imagen de una molécula de alta
+resolución (figura \ref{pymol4}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/PyMOL4.png}
+\caption{Molécula en alta resolución. \label{pymol4}}
+\end{figure}
+
+Es fácil añadir aminoácidos para su visualización; en el caso del
+ejemplo se añadieron la isoleucina (\texttt{ile}) y el triptófano
+(\texttt{trp}) (figura \ref{pymol5}) .
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/PyMOL5.png}
+\caption{Aminoácidos. \label{pymol5}}
+\end{figure}
+
+\subsection{GROMACS}\label{gromacs}
+
+GROMACS simula dinámica molecular y ecuaciones newtonianas para sistemas
+de cientos de millones de partículas. Está diseñado principalmente para
+moléculas como proteínas, lípidos y ácidos nucléicos que tienen muchas
+interacciones de uniones.
+
+GROMACS tiene un rendimiento extremadamente alto comparado con otros
+programas gracias a las muchas optimizaciones que se han agregado al
+código, incluyendo la aceleración por hardware mediante OpenCL. {[}10{]}
+
+Este sistema se empleará para las simulaciones de dinámica molecular que
+se requieran en el desarrollo del proyecto. Será útil, una vez obtenida
+una propuesta de solución, para conocer la energía libre del complejo
+acoplado.
+
+\subsubsection{Flujo de trabajo}\label{flujo-de-trabajo}
+
+Como se ha mencionado previamente, el formato estándar para estructuras
+moleculares en tres dimensiones es PDB. GROMACS maneja diversos tipos de
+información en formatos tanto propios como comunes. El primer paso
+entonces en el flujo de trabajo es extraer la topología de la molécula
+de un archivo PDB mediante la herramienta \texttt{pdb2gmx}.
+
+Posteriormente se pasa a una etapa de preprocesado con \texttt{grompp},
+donde se obtiene la representación interna de GROMACS a partir de la
+descripción de estructura y topología, además de una serie criterios
+como los límites geométricos, el esquema de corte y el tipo de campos de
+fuerza a manejar. Todas estas características se eligen caso a caso, ya
+que cada opción tiene sus ventajas y desventajas.
+
+Partiendo de esta representación, es posible realizar diversas
+simulaciones de dinámica molecular. Para el presente trabajo es de
+paricular interés la simulación de minimización de energía.
+
+\subsubsection{ITP}\label{itp}
+
+\emph{Include Topology} es un archivo de descripción de topología usado
+por GROMACS. Este archivo incluye una completa descripción de las
+interacciones internas de la proteína y es requerido para realizar
+simulaciones de dinámica molecular. {[}11{]}
+
+\subsection{Biopython}\label{biopython}
+
+Biopython es un conjunto de herramientas para Bioinformática escritas en
+Python por un grupo internacional de desarrolladores.
+
+Es un esfuerzo de colaboración para desarrollar librerías para el
+lenguaje Python que se enfoca en las necesidades actuales y futuras de
+la Bioinformática. Contiene clases que representan secuencias biológicas
+y secuencias de anotaciones. Es capaz de leer y escribir varios
+formatos. {[}12{]}
+
+\section{Externos}\label{externos}
+
+\subsection{LISE}\label{lise}
+
+LISE es un servidor web y aplicación de escritorio con un nuevo método
+para la predicción de sitios de unión en proteínas. Se diferencia de un
+número de servidores disponibles actualmente para tales predicciones en
+dos aspectos. En primer lugar, en lugar de basarse en el conocimiento de
+estructuras de proteínas similares, la identificación de cavidades
+superficiales o estimación de la energía de enlace, LISE calcula una
+puntuación contando motivos geométricos extraídos de subestructuras de
+las redes de interacción de conexión átomos de la proteína y el ligando.
+Estos motivos de la red tienen en cuenta propiedades espaciales y
+fisicoquímicas de los átomos de la proteína de la superficie a
+interactuar con el ligando. En segundo lugar, LISE ha sido probado más a
+fondo, con una base de datos no redundante con más de 2000 proteínas.
+{[}13{]}
+
+La eficacia de LISE fue comparada como parte de su presentación con
+varios otros métodos de predicción de sitios de acoplamiento. Sus
+resultados se encontraron siempre arriba en la puntuación asignada,
+particularmente en la predicción del mejor sitio. {[}13{]}
+
+Este software se ejecutará como una etapa previa al acoplamiento para
+determinar los puntos más probables de unión en la macromolécula y
+obtener el archivo PDB que los describa.
+
+\subsubsection{Pruebas}\label{pruebas-1}
+
+En su versión de aplicación web, LISE recibe la molécula a analizar ya
+sea como un archivo de estructura en formato PDB o mediante una búsqueda
+usando el identificador de la molécula. Los resultados los devuelve en
+dos versiones: en tres cavidades como conjuntos de puntos y como una
+serie de 10 puntos representativos de las cavidades. Tras realizar el
+análisis, se muestran ambas representaciones en 3D en un applet JMol. Se
+ofrece también la opción de descargar el archivo PDB con los resultados
+añadidos como pseudoátomos
+
+En la figura \ref{liseimg} se muestra a la izquierda el resultado como
+tres clústeres. A la derecha se limita a 10 puntos representativos. El
+coloreado de los resultados está en función de una valoración de cada
+posible cavidad.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/lise.png}
+\caption{Visualización de las cavidades predecidas. \label{liseimg}}
+\end{figure}
+
+Para verificar el funcionamiento y la utilidad de la herramienta, se
+probó con la molécula de la ubiquitina, identificador 1UBQ. Debido a que
+la intención es automatizar la prueba de sitios de unión, se considera
+más útil la representación como 10 puntos representativos, ya que evita
+la necesidad de un algoritmo de agrupación para delimitar cada cavidad o
+la exhaustiva tarea de probar cada punto de los clústeres como sitio
+posible de unión. Para el caso de esta proteína, la sección de
+anotaciones aportada por la herramienta queda como sigue.
+
+\begin{verbatim}
+HETATM    0  R   ClA     0      34.000  26.000  26.000 99.99 14.64
+HETATM    0  R   ClB     1      22.000  36.000  20.000 99.99 14.02
+HETATM    0  R   ClC     2      35.000  27.000   4.000 99.99 14.01
+HETATM    0  R   ClD     3      42.000  32.000  27.000 99.99 13.97
+HETATM    0  R   ClE     4      24.000  19.000  23.000 99.99 13.93
+HETATM    0  R   ClF     5      18.000  30.000  14.000 99.99 13.91
+HETATM    0  R   ClG     6      41.000  24.000  22.000 99.99 13.91
+HETATM    0  R   ClH     7      34.000  33.000  31.000 99.99 13.86
+HETATM    0  R   ClI     8      21.000  20.000   5.000 99.99 13.65
+HETATM    0  R   ClJ     9      33.000  18.000  23.000 99.99 13.46
+\end{verbatim}
+
+La designación \texttt{HETATM} corresponde una categoría de coordenadas
+químicas no estándar de acuerdo a la especificación del formato PDB. La
+segunda columna indica si se encuentra a hasta \(4 \dot{A}\) del átomo
+más cercano de la molécula. La cuarta columna corresponde al clúster al
+que pertenece el punto característico. En la quinta columna se define un
+identificador para cada predicción. Las siguientes tres columnas son las
+coordenadas X, Y y Z, respectivamente, del punto. La novena columna es
+la distacia al átomo más cercano de la molécula. La última columna es la
+valoración de la predicción, siendo mejor valorada a mayor valor.
+
+\subsection{ATB}\label{atb}
+
+Automated Topolody Builder (ATB) es un software web que facilita la
+construcción de archivos que describen la topología de una biomolécula.
+Las aplicaciones pueden ser el estudio de ligandos y el cálculo de
+energía libre en complejos. Genera un archivo de topología ITP que es
+compatible con GROMACS, razón por la cuál se eligió.
+
+Requiere como entrada un archivo PDB que incluya todos los hidrógenos.
+{[}14{]}
+
+\part{Planteamiento del problema}
+
+\chapter{Definición}\label{definiciuxf3n}
+
+El acoplamiento molecular de estructuras de ligandos con proteínas es un
+paso clave en el desarrollo de nuevos fármacos, ya que al unir una
+molécula, comunmente un ligando pequeño, a otra más grande se realizan
+cambios fisiológicos, las uniones conformadas muestran una
+complementaridad en energía y geometría {[}5{]}. Este problema se define
+como el proceso de buscar ligandos que se unan a una proteína de manera
+geométrica y energética aceptable para las dos moléculas. Ha sido
+formulado en un problema de optimización de energía en las diferentes
+posibles uniones ligando con proteína.
+
+Esto se puede atacar utilizando algoritmos de acoplamiento. Los
+problemas clave que se atacan en dichos algoritmos son obtener la menor
+energía libre posible entre las uniones del ligando con la proteína y
+realizarlo en un tiempo computacional razonable, es decir, el menor
+posible. Esto último es relevante porque al experimentar con la
+conformación de las dos moléculas resulta una infinidad de posibilidades
+de acoplamientos resultantes.
+
+Entonces se necesita por un lado una función de valoración que pueda
+distinguir con alta selectividad y eficiencia entre estructuras
+acopladas correctamente e incorrectamente, según su energía total. Por
+otro lado, se requiere un algoritmo de búsqueda que pueda realizar
+robusta y eficientemente la minimización global de dicha función de
+valoración. Es importante destacar que para este problema es
+particularmente importante encontrar la conformación óptima global y no
+localmente.
+
+El presente trabajo se enfoca a dar una solución aproximada al
+acoplamiento en el caso en que ni la proteína ni el ligando son
+flexibles. Este caso se da, por ejemplo, cuando se acoplan
+neurotransmisores o proteínas de transporte vitales.
+
+\section{Objetivo del proyecto}\label{objetivo-del-proyecto}
+
+Desarrollar un sistema computacional para simular el acoplamiento
+molecular de un ligando a una proteína considerando restricciones
+geométricas y energéticas usando técnicas evolutivas.
+
+\chapter{Justificación}\label{justificaciuxf3n}
+
+El acoplamiento es un método utilizado para predecir cómo dos
+biomoléculas se van a enlazar; esto es de suma importancia para la
+creación de nuevos fármacos. Se realiza el planteamiento del problema y
+el sistema determina una solución tentativa a éste.
+
+El diseño convencional de fármacos suele ser extremedamente costoso. Un
+nuevo fármaco desarrollado por una de las principales empresas en el
+ramo puede tener costos de hasta \$120 mil millones de pesos en
+investigación y desarrollo, convirtiendo la labor en un negocio poco
+viable {[}15{]}. Diversos enfoques multidisciplinarios en su conjunto
+han probado ser un método eficiente para el diseño de fármacos; un
+diseño racional {[}16{]}. Se han alcanzado resultados satisfactorios,
+con costos sensiblemente reducidos y menores tiempos, dos factores que
+sin duda han dificultado en gran manera este aspecto de la industria
+farmacéutica en nuestro país.
+
+El acoplamiento molecular es una herramienta de suma importancia en el
+diseño racional de fármacos. Las dos principales vertientes consisten en
+que el fármaco potencial es desarrollado a partir un rol funcional
+predecido a partir de su estructura o simplemente con características
+deseadas. Ambas se centran en la manera en que se acopla a una
+biomolécula objetivo. {[}16{]}
+
+El problema del acoplamiento molecular computacional aun no ha sido
+completamente resuelto; ni en la metodología de predicción, ni en la
+manera de valorar la calidad del resultado obtenido. Incluso en la
+actualidad la asociación CAPRI, parte del Instituto Europeo de la
+Bioinformática, realiza un evento bianual de comparación de resultados
+en base a casos aun no resueltos, sin poder determinar una aproximación
+ideal para todos los casos.
+
+El presente proyecto explorará una mejor alternativa de realizar el
+acoplamiento molecular incorporando elementos en las ramas de la
+Simulación y Cómputo Evolutivo. La disponibilidad de aplicaciones
+accesibles al usuario no especializado en cómputo es reducida. Por ello,
+se pretende facilitar la interacción con el usuario mediante
+herramientas del diseño web moderno. Es importante destacar que este
+proyecto es único en México, ya que en la actualidad no existen más
+trabajos de investigación de este tipo ni en ningún ámbito educativo.
+
+\section{Critical Assessment of Predicted
+Interactions}\label{critical-assessment-of-predicted-interactions}
+
+Critical Assessment of PRedicted Interactions (CAPRI) (Evaluación
+crítica de la predicción de Interacciones) es un experimento comunitario
+del modelamiento estructural molecular de complejos proteicos, también
+conocidas como acoplamiento proteína-proteína.
+
+CAPRI evalúa la capacidad de los métodos participantes para predecir
+interacciones proteína-proteína, consiste en una serie de eventos en
+donde varios investigadores de la comunidad científica intentan acoplar
+las misma proteínas, dadas por los evaluadores. Las rondas se llevan a
+cabo cada seis meses. Cada ronda contiene al rededor de 7 complejos
+proteína-proteína cuyas estructuras fueron recientemente determinadas de
+forma experimental. Las soluciones son guardadas secretamente por los
+evaluadores, con la co-operación de biólogos estructurales quienes las
+determinaron. El experimento CAPRI es doble ciego, en el sentido que los
+participantes no saben la estructura resuelta, y los evaluadores no
+saben la correspondencia entre el resultado y la identidad del creador
+de este mismo. {[}17{]}
+
+\chapter{Estado del arte}\label{estado-del-arte}
+
+Los primeros sistemas realizados para el acoplamiento utilizaban la
+transformada rápida de Fourier para lograr un acercamiento eficiente a
+los posibles espacios acoplables {[}18{]}. Por otro lado, otros han
+empleado el conocimiento bioquímico del proceso de acoplamiento para
+predecirlo; estos incluyen sistemas que implementaban algoritmos que
+utilizan la forma de las moléculas e información fisicoquímica {[}19{]}.
+
+El acoplamiento de biomoleculas actualmente se suele atacar como un
+problema de optimización. Se tienen dos estructuras, proteína y ligando,
+de las que busca la conformación más estable. Esto implica que su
+energía libre sea mínima. Así, se tiene una heurística intuitiva para la
+búsqueda de la configuración más estable.
+
+\section{Simulación}\label{simulaciuxf3n}
+
+La simulación por computadora consiste en programar las interacciones y
+características físicas que definen al sistema de acoplamiento. Se ha
+realizado tanto desde un enfoque clásico como desde uno cuántico. El más
+común es el primero. Se modelan diferentes potenciales entre las
+partículas y empleando electrostática y dinámica molecular se obtienen
+las posiciones de cada una por pasos de tiempo definido.
+
+\section{Algoritmos evolutivos}\label{algoritmos-evolutivos}
+
+Los algoritmos evolutivos sirven de apoyo en la búsqueda de un valor
+mínimo de una heurística en un espacio inmenso o infinito. Están
+usualmente inspirados en procesos biológicos.
+
+En general se pueden observar dos clases de algoritmos evolutivos: los
+de individuo, que se centran en optimizar una solución única, y los de
+población, que trabajan con un conjunto de soluciones y operan sobre
+ellas hasta encontrar el óptimo deseado.
+
+El uso de estas técnicas ha resultado en un avance significativo en
+sistemas de acoplamiento más rápidos en la obtención de resultados
+deseables.
+
+\subsection{Recocido simulado}\label{recocido-simulado}
+
+Es un método probabilístico utilizado para problemas de optimización
+global. Recocido es el proceso en el que la temperatura de una
+substancia fundida es reducida lentamente hasta que dicha substancia se
+cristaliza para convertirse en un solo cristal más grande. Una parte
+clave del proceso es la utilización de temperatura en la transición de
+líquido a sólido. El cristal perfecto que se obtiene al final
+corresponde al mínimo global de la energía libre. Recocido simulado es
+el proceso computacional que realiza lo mencionado para encontrar la
+óptima solución en problemas que tienen un número vasto de soluciones
+posibles. En este método el costo de la función es el de la energía
+libre y un parámetro de control corresponde a la temperatura.
+
+En el problema de acoplamiento, el algoritmo empieza desde un estado
+aleatorio con una temperatura inicial. En cada paso, el ligando explora
+el espacio a conformar y se agrega un desplazamiento aleatorio pequeño
+en cada ángulo que puede conformar y se evalúa la energía, compuesta por
+diferentes interacciones de fuerzas intermoleculares entre la proteína y
+el ligando.
+
+Para garantizar la solución mínima global, se necesitaría un infinito de
+variaciones en la temperatura {[}7{]}. Esto se debe a que este
+algoritmo, similar a otros algoritmos evolutivos de individuo, suele
+encontrar puntos óptimos locales del problema a optimizar. Entonces,
+varias ejecuciones de dicho método pueden devolver diferentes
+conformaciones de energía baja de un complejo. {[}7{]}
+
+\subsection{Algoritmo genético}\label{algoritmo-genuxe9tico}
+
+Estos algoritmos utilizan ideas basadas en el lenguaje de los genéticos
+en la naturaleza y evolución biológica. En el caso del problema del
+acoplamiento los cromosomas se definen con el comportamiento que puede
+tener un ligando con una proteína, basados en sus angulos de traslación,
+rotación, orientación y conformación del ligando con respecto a la
+proteína {[}20{]}. El estado del ligando corresponde con su genotipo,
+sus coordenadas atómicas corresponden con el fenotipo. Los valores de
+adaptación son las interacciones totales de las energías del ligando con
+la proteína, y esto es evaluado utilizando una función de energía.
+
+El genotipo se refiere a la información genética que posee un organismo
+en particular, en forma de ADN {[}18{]}. Normalmente el genoma de una
+especie incluye numerosas variaciones o polimorfismos en muchos de sus
+genes. El genotipado se usa para determinar qué variaciones específicas
+existen en el individuo. El genotipo, junto con factores ambientales que
+actúan sobre el ADN, determina las características del organismo, es
+decir, su fenotipo. De otro modo, el genotipo puede definirse como el
+conjunto de genes de un organismo y el fenotipo como el conjunto de
+rasgos de un organismo.
+
+El espacio genotípico está definido por los operadores genéticos vistos
+(mutación y cruzamiento). El espacio fenotípico está definido
+directamente por el problema.
+
+Se realizan también funciones de evolución, como lo son el cruzamiento
+(crossover), la mutación, el elitismo y la selección, para poder dar a
+luz a la siguiente generación. Para mejorar la eficiencia de algunos
+algoritmos de este tipo se han empleado cruzamientos binarios y mutación
+binaria. También se han implementado áreas de búsqueda local para
+mejorar estos algoritmos.
+
+Un problema muy común en los algoritmos genéticos es que al ejecutarse,
+después de varias generaciones los valores de de aptitud de sus
+poblaciones se quedan estancados en algún punto, normalmente no llegando
+la solución óptima global, a esto se le llama problema de convergencia
+prematura. {[}21{]}
+
+\subsubsection{Selección}\label{selecciuxf3n}
+
+Es la primer etapa del algoritmo, en la cual se seleccionan los
+individuos que serán padres de la siguiente generación. Hay diversos
+métodos para realizarla, cada una con ciertas ventajas y desventajas.
+{[}22{]}
+
+Para definir la pertinencia de uno u otro método se tienen diferentes
+parámetros a considerar. Discutiblemente, el aspecto más importante y
+difícil de equilibrar en un algoritmo evolutivo es conciliar el interés
+de llevar la población a converger a una buena solución con la necesidad
+de mantener la diversidad en ella. Para los algoritmos genéticos se
+tiene una métrica llamada tiempo de \emph{takeover} que se refiere al
+número de generaciones que, dada una población fija, le toma al
+algoritmo en hacer que la población consista en su totalidad de clones
+del individuo más apto. Cabe mencionar que esta métrica es una
+aproximación calculada para un caso ideal. {[}23{]}
+
+Otro aspecto importante a considerar es la complejidad en tiempo del
+método de seleccion que, en conjunto con el tamaño de la poblacion,
+determina el tiempo de ejecución del algoritmo y puede ser decisivo en
+la viabilidad de su uso. {[}23{]}
+
+Para algunos métodos de selección es posible variar la presión. {[}23{]}
+
+De la literatura se conoce un análisis formal comparativo de los
+principales métodos de selección. A continuación se detallan los dos
+empleados en el presente trabajo.
+
+\begin{description}
+\item[Selección por torneo]
+Esta selección se efectúa mediante una comparación entre un pequeño
+subconjunto de individuos elegidos al azar de la población. Con este
+método de selección se previene, en cierto grado, la convergencia
+prematura y es rápido debido a que no se evalúa la población en su
+totalidad, pero la principal desventaja es que se debe establecer el
+parámetro correspondiente al tamaño del subconjunto a evaluar.
+
+Para este método de selección el tiempo de \emph{takeover} para un
+torneo de tamaño \(s\) sobre una población de tamaño \(n\) es
+\(\frac{1}{\ln s} (\ln n + \ln (\ln n))\). En cuanto a la complejidad en
+tiempo es \(O(n)\). {[}23{]}
+\item[Selección de ruleta]
+En esta selección los mejores individuos tienen mayor probabilidad de
+ser elegidos, pero al mismo tiempo no descarta a los peores individuos
+ser elegidos, por lo que permite que haya diversidad. El mayor problema
+de este método es que si hay un grupo de individuos o uno solo con una
+aptitud mucho mayor que la del resto, se provoca un sesgo en la
+probabilidad de la selección, que se traduce en una pérdida de
+diversidad, que a su vez puede llevar a una convergencia prematura.
+
+El funcionamiento de este método consiste en que, dado un conjunto de
+individuos diferentes y el valor de la función objetivo para cada uno,
+la probabilidad de cada uno de ser escogido sea:
+
+\[P(\textrm{ind}_i) = \frac{\textrm{obj}(\textrm{ind}_i)}{\sum_{j=1}^{n_\textrm{ind}} \textrm{obj}(\textrm{ind}_j})\]
+
+Esto se puede conseguir de diferentes formas. Para el caso en que la
+función objetivo es fácilmente integrable, basta sustituir la sumatoria
+por una integral y proveer así de una aproximación contínua.
+
+En caso contrario, se deben evaluar todos los individuos y, en la
+implementación típica, construir un arreglo de la sumatoria de los
+valores resultantes ordenados de forma ascendente. Entonces, dado un
+valor aleatorio dentro de los límites de la suma, para elegir un
+individuo se requiere buscar la posición en el arreglo en que se
+insertaría conservando el orden. El individuo en esa posición sería el
+elegido.
+
+El tiempo de \emph{takeover} para este caso también varía según la forma
+de la función objetivo, pero es de orden \(O(n \log n)\). La complejidad
+en tiempo de la implementación discreta con búsqueda binaria es
+\(O(n \log_2 n)\). {[}23{]}
+\end{description}
+
+\subsubsection{Cruza}\label{cruza}
+
+Una vez seleccionados los padres se procede a hacer la cruza de estos,
+esto consiste en el intercambio de material genético entre 2 cromosomas,
+esperando que el descendiente mejore la aptitud de sus padres. {[}22{]}
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[Cruza en un punto]
+Los 2 cromosomas se cortan en un punto (como se puede ver en la figura
+\ref{cruza1}) y se copia la información genética de uno de los padres
+desde el inicio hasta el punto de cruce y el resto se copia del otro
+progenitor.
+\end{description}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/cruza1.PNG}
+\caption{Cruza en un punto {[}22{]}. \label{cruza1}}
+\end{figure}
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[Cruza en 2 puntos]
+En este caso los padres se cortan en dos puntos. Como se muestra en la
+figura \ref{cruza2} se copiará al descendiente los genes de un cromosoma
+progenitor desde el principio hasta el primer punto de cruce, los genes
+del otro padre desde el primer punto de cruce hasta el segundo y del
+segundo punto de cruce hasta el final se copiará del primer progenitor.
+\end{description}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/cruza2.PNG}
+\caption{Cruza en dos puntos {[}22{]}. \label{cruza2}}
+\end{figure}
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[Cruza uniforme]
+Cada gen descendiente se obtiene de cualquiera de los padres de forma
+aleatoria (figura \ref{cruzauni}). Una opción es generar un número
+aleatorio. Si este número supera cierto umbral se elegirá un padre
+determinado y si no lo supera se elige a otro. Otra opción es
+seleccionar una máscara. En caso de que el bit correspondiente a la
+máscara esté en uno, se copia el gen de un progenitor y en caso de que
+esté en cero se copia el gen de otro progenitor.
+\end{description}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/cruzauni.PNG}
+\caption{Cruza uniforme {[}22{]}. \label{cruzauni}}
+\end{figure}
+
+\subsubsection{Mutación}\label{mutaciuxf3n}
+
+Tras el cruce, tiene lugar la mutación, esto previene a las soluciones
+de la población verse limitadas a un óptimo local. Consiste en modificar
+genes de manera aleatoria atendiendo a una probabilidad de mutación
+establecida anteriormente. Es necesaria para mantener la búsqueda de
+diversidad incluso cuando la población ya haya convergido a un óptimo.
+Sin embardo debe tenerse cuidado al eligir la probabilidad de mutación
+ya que si es demasiado alta se puede caer en el uso del algoritmo como
+una mera búsqueda aleatoria. {[}22{]}
+
+\subsubsection{Reemplazo}\label{reemplazo}
+
+En esta etapa se construye una nueva población a partir de una
+combinación de la población de donde provienen los padres y la que
+recién se generó. Suele aplicarse alguna forma de elitismo para asegurar
+que los mejores individuos se copien integramente a la siguiente
+generación. Existen dos principales esquemas de elitismo, variando en la
+fuente de donde se toman los individuos.
+
+Se siguen las siguientes convenciones. \(\lambda\) es el número de
+individuos generados en la cruza y mutación. \(\mu\) es el número de
+individuos en la población original. A continuación se detallan dichos
+esquemas además de uno propuesto por el equipo de trabajo.
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[\(\lambda + \mu\)]
+Selecciona los mejores \(\mu\) individuos de la unión de la población
+original con la recién creada en tiempo
+\(O((\lambda+\mu) \log(\lambda+\mu))\). Esta estrategia es
+inherentemente elitista, ya que se garantiza que el mejor individuo se
+conserve, a costa de permitir la posibilidad que la nueva población sea
+igual a la original.
+\item[\(\lambda, \mu\)]
+Selecciona los mejores \(\mu\) individuos de la población recién creada
+en tiempo \(O(\lambda \log \lambda)\). Con esta estrategia es posible
+perder al mejor individuo si es que sólo existía en la población
+original, con la ventaja de asegurar un cambio en la población.
+\item[\(\lambda + q \mu\)]
+Selecciona una fracción \(q \mu\) (con \(0 < q < 1\)) de los mejores
+individuos de la población original y el resto \((1-q) \mu\) de los
+mejores individuos de la población recién creada en tiempo
+\(O(\lambda \log \lambda + \mu \log \mu)\). Esta estrategia propuesta
+conjunta las ventajas de las anteriores.
+\end{description}
+
+\subsection{~Algoritmos genéticos
+Lamarckianos}\label{algoritmos-genuxe9ticos-lamarckianos}
+
+Se llama así en honor a Jean-Baptiste de Lamarck y define que las
+características fenotípicas que se adquieren en la vida de un individuo
+pueden ser hereditarias. En términos de la implementación esto se
+traduce en introducir un método adicional de búsqueda local. En la vida
+de un individuo en la población puede haber movimientos que pueden ser
+transmitidos a sus descendientes; esta búsqueda local altera la
+codificación fenotípica del individuo.
+
+\subsection{Marco de trabajo de competición jerárquica justa
+(HFC)}\label{marco-de-trabajo-de-competiciuxf3n-jeruxe1rquica-justa-hfc}
+
+Es un marco de trabajo utilizado en algoritmos genéticos, programación
+genética y otras formas de cómputo evolutivo, fue inspirado en
+principios de competición justa tomando en cuenta la organización
+jerárquica de la competición con diferentes niveles en sistemas
+biológicos y sociales, este modelo está compuesto por tres diferentes
+componentes interdependientes:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  La organización jerárquica de individuos en relación a valores de
+  aptitud establecidos, esto quiere decir que se establecen niveles de
+  jerarquía acordes al valor de aptitud (fitness), en cada nivel de
+  aptitudes puede haber una o más sub-poblaciones y estos niveles pueden
+  forzar la migración entre individuos de las poblaciones dependiendo de
+  su nivel de aptitud.
+\item
+  Fuente de material genético. En el nivel de aptitud menor se generará
+  aleatoriamente nuevo material genético aleatoriamente.
+\item
+  Política de migración entre poblaciones. Este modelo requiere un flujo
+  continuo del material genético entre los diferentes niveles de aptitud
+  en la población, para eso hay que establecer métodos para poder migrar
+  individuos a niveles superiores acorde a su nivel de aptitud.
+\end{enumerate}
+
+\subsection{Estructura de población en capas según edad
+(ALPS)}\label{estructura-de-poblaciuxf3n-en-capas-seguxfan-edad-alps}
+
+Los algoritmos genéticos con estructura de población en capas según edad
+(ALPS) son una mejoría de algoritmos evolutivos sostenibles enfocada a
+la robustez. Es decir, propone un mecanismo de garantizar mejores
+resultados a costa de menor rapidez. Una aproximación para mejorar la
+robustez consiste en la ejecución con diferentes valores iniciales,
+ignorando los óptimos locales donde hayan quedado las corridas menos
+valiosas. ALPS, en su lugar, ejecuta varias instancias del algoritmo,
+fragmentando la población en rangos de edad, y sólo reinicia una de
+ellas. Una de las características mas llamativas en este algoritmo es
+que se pueden correr varias instancias del algoritmo de búsqueda en
+paralelo, ya que se dividen las poblaciones en capas acorde a su edad,
+podemos considerar cada capa como una instancia diferente para poder
+ejecutarlo en paralelo {[}24{]}. Podemos ver el esquema en la figura
+\ref{alps_1}. Cada capa de población tiene una edad máxima y no puede
+contener material genético que sea más viejo que la edad máxima, otra
+característica que podemos resaltar es que el algoritmo de búsqueda en
+una capa en específico puede utilizar materia genético de su población y
+de poblaciones más jóvenes, pero solamente puede reemplazar individuos
+de su propia población.
+
+El algoritmo ALPS puede evitar el problema de convergencia en óptimos
+locales, comúnmente observado en muchos algoritmos genéticos, y realizar
+una convergencia en un óptimo global, esto debido a que se incrementa el
+número de mutaciones en la población total, ya que cada ciertos
+intervalos de tiempo, se proponen nuevas poblaciones en la primera capa
+de edad del algoritmo. La edad en el algoritmo se mide con qué tanto
+tiempo a estado la familia de material genotípico de un individuo en la
+población. Para calcular la edad de los descendientes que se generan en
+el proceso de mutación y cruzamiento, se toma la edad del pariente más
+viejo y se le suma 1. Con base en esto se van acomodando en las
+diferentes capas de edad los individuos. La diferencia crucial de este
+algoritmo con HFC es que ALPS utiliza la edad como atributo para
+competir y generar descendientes y HFC utiliza valores de aptitud, de
+esta manera en ALPS un individuo no se puede quedar en la población para
+siempre, a menos de que sea el óptimo global.
+
+En la figura \ref{alps_plot} se aprecia una gráfica del rendimiento del
+algoritmo ALPS en comparación con un algoritmo evolutivo canónico y uno
+aplicando el modelo HFC, en el cual los niveles de aptitud se ajustan
+cada cierto número de generaciones. Se realizaron 15 pruebas, en cada
+prueba se evaluó 2 millones de veces. En la gráfica se muestra el
+promedio de las evaluaciones acorde al mejor individuo de la población
+de cada algoritmo.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/alps.PNG}
+\caption{Esquema de un sistema utilizando ALPS, con \(n\) capas y \(m\)
+individuos en cada población \label{alps_1} {[}24{]}.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/alps_plot.PNG}
+\caption{Gráfica de comparación entre el algoritmo ALPS, algoritmo
+evolutivo estándar y HFC \label{alps_plot} {[}24{]}.}
+\end{figure}
+
+\section{Trabajo previo}\label{trabajo-previo}
+
+\subsection{AutoDock}\label{autodock}
+
+El sistema AutoDock es uno de los más usados en el campo de acoplamiento
+molecular, ya que predice como las moléculas pequeñas se unen a otra
+molécula que tenga estructura tridimensional conocida {[}20{]}. Este
+sistema utiliza tres diferentes algoritmos de búsqueda: simulated
+annealing (SA), algoritmo genético (GA) y algoritmo genético Lamarckiano
+(LGA). La desventaja con estos algoritmos es que están sujetos al
+problema de optimización local y debido a la naturaleza estocástica de
+los algoritmos, para obtener resultados razonables en el sistema hay que
+correrlo múltiples veces. Esto aumenta significativamente el tiempo
+computacional necesario para el acoplamiento.
+
+\subsection{FRODOCK}\label{frodock}
+
+La herramienta FRODOCK (\emph{Fast Rotational DOCKing}) es un software
+de acoplamiento desarrollado en Chancon lab, parte del Instituto de
+Química Física ``Rocasolano'' de España. Considera macromoléculas y
+ligandos rígidos. Su enfoque al problema es una búsqueda exhaustiva en
+seis dimensiones: tres de traslación y tres de rotación emplea
+proyecciones sobre una cuadrícula tridimensional y aproximaciones
+harmónicas esféricas del potencial electrostático, ofreciendo resultados
+en minutos, donde otras técnicas requieren varias horas. {[}25{]}
+
+\part{Desarrollo del proyecto}
+
+\chapter{Vista general}\label{vista-general}
+
+En la actualidad los software de docking requieren que el usuario
+ingrese las moléculas a acoplar y espere su turno para que su petición
+sea atendida por un CPU remoto; esta petición puede tardar horas e
+incluso días en ser respondida. La propuesta actual es desarrollar un
+algoritmo genético que se use como un módulo del software especializado
+PyMOL. El algoritmo a desarrollar será un algoritmo de tipo genético con
+un paradigma llamado Age-Layered Population Structure (ALPS). Éste
+previene que la población converja en un óptimo local, un problema mayor
+de los algoritmos genético).
+
+El usuario ingresará tres archivos en formato PDB al sistema: el del
+ligando, el de la proteína y el que describe las cavidades de la
+proteína. Este último puede ser obtenido mediante el programa LISE, con
+la libertad de cambiar los parámetros que se requieran para el problema
+específico. Además se requiere el archivo descriptor de la topología del
+ligando en formato ITP que puede ser obtenido por el software ATB.
+
+Una vez hecho esto, el algoritmo genético evaluará, con la ayuda de la
+herramienta externa GROMACS, diversas opciones en que las moléculas
+podrían acoplarse siendo califcada cada opción con una función objetivo
+y el algoritmo devolverá la opción óptima que haya encontrado.
+
+Para obtener el mejor posible desempeño en la predicción se planteó
+utilizar el modelo de Desarrollo Rápido de Aplicaciones (RAD por sus
+siglas en inglés) ya que propone un desarrollo iterativo y flexible,
+enfocado en la implementación. Divide el proceso de desarrollo de
+software en una fase de planeación y obtención de requerimientos; una de
+desarrollo iterativo, llamada ``taller de diseño RAD''; y finalmente la
+de instalación {[}26{]}. Debido a que ésta, como muchas otras
+metodologías modernas de desarrollo se centra en la importancia de la
+toma de requerimientos con un cliente, se le hicieron las adaptaciones
+convenientes para un proyecto enfocado a la funcionalidad de un módulo
+en particular.
+
+El proyecto se divide en tres módulos principales.
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[Módulo de acoplamiento]
+Desarrollo de la representación interna del problema de acoplamiento,
+asñi como de una función heurística que evaúe una propuesta de solución.
+\item[Módulo de optimización]
+Desarrollo del algoritmo de optimización evolutivo.
+\item[Módulo de GUI]
+Diseño e implementación de una interfaz gráfica de usuario, con las
+consideraciones indicadas en la justificación del proyecto.
+\end{description}
+
+Las etapas que contempla el modelo de desarrollo se realizan de la forma
+siguiente: En la primera se hace el análisis y planeación de
+requerimientos de todo el proyecto. La segunda se realiza como se indica
+a continuación, iterando tres veces, una por cada módulo. Cabe mencionar
+que al final de cada fase, como el modelo de desarrollo propone, se
+tendrá una versión funcional de cada módulo del sistema.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Diseño en conjunto: Similar a la propuesta de diseño JAD del método
+  RAD, se desarrolla en conjunto con los directores, expertos en el
+  área, pero en este caso el enfoque es a la funcionalidad del sistema.
+\item
+  Fase de diseño: El cual se basa en los requerimientos obtenidos en el
+  análisis, y en las iteraciones posteriores, se guia por los resultados
+  de las pruebas realizadas en la iteración anterior.
+\item
+  Fase de generación de aplicación: Se realiza la implementación del
+  código, junto con las pruebas de unidad correspondientes.
+\item
+  Revisión de usuario: Para los módulos del método de predicción se
+  realizan pruebas del funcionamiento del algoritmo, comparando el
+  resultado que arroje el sistema con un resultado conocido. Para el
+  módulo de GUI, se sigue el modelo de desarrollo sin adaptaciones
+  {[}26{]}.
+\end{enumerate}
+
+En la tercer etapa se realiza la integración del sistema, junto con las
+pruebas de integración correspondientes y, de ser requerido, la
+instalación del sistema.
+
+Además de las etapas indicadas por el modelo de desarrollo, se realizan
+algunas actividades previas o hasta paralelas al análisis de
+requerimientos. Debido a que el proyecto es un tanto ajeno al área de
+especialidad del equipo, se dará un tiempo para estudiar temas de
+biología molecular relacionados al proyecto y de Bioinformática, con
+particular interés en aproximaciones al problema que se hayan empleado
+en proyectos anteriores. Una vez con este respaldo, se tendrá una fase
+para analizar y decidir sobre las diferentes herramientas y plataformas
+en que se desarrollará el software.
+
+\chapter{Planeación}\label{planeaciuxf3n}
+
+El proyecto de software se lleva a cabo con base en una metodología ágil
+de desarrollo. El equipo de trabajo comparte la idea de dichas
+metodologías de valorar el software funcional y de calidad sobre la
+documentación extensiva, que en casos llega a ser excesiva. Además, ya
+que el proyecto aspira a resolver un problema con muchas soluciones ya
+propuestas, pero ninguna definitiva, su valor será particularmente
+influido por el desempeño del algoritmo. Estas razones, aunadas al
+pequeño tamaño del equipo de trabajo, llevaron a la elección de una
+metodología ágil, a pesar de la relativamente larga duración del
+proyecto.
+
+Se eligió el proceso de software de desarrollo rápido de aplicaciones
+(RAD por sus siglas en inglés). Este esquema contempla un contínuo
+seguimiento del diseño del software por parte del cliente, osea un
+experto en el ámbito del proyecto. En este caso, la pericia en
+Bioinformática de los directores del proyecto es invaluable para el buen
+fin del mismo. Las reuniones propuestas por el proceso para el diseño en
+conjunto del software permiten una decisión más informada y correcta del
+curso a tomar por el equipo de trabajo.
+
+RAD comienza con una fase preliminar de planeación y análisis general
+del proyecto, llamada iteración 0, en que se identifican los
+requerimientos del software y se divide el sistema en módulos.
+Enseguida, se realiza una serie de iteraciones de diseño, implementación
+y prueba de cada uno de los módulos del sistema. Al final de cada
+iteración se tiene un módulo completo y funcional del software, junto
+con su documentación correspondiente. El presente proyecto de software
+se divide en tres módulos: el de generación de predicciones de
+acoplamiento (desarrollado en la iteración 1), seguido por uno de
+valoración y optimización de las soluciones generadas (desarrollado en
+la iteración 2) y finalizando con la integración del software con PyMOL
+y desarrollo de la interfaz de usuario (desarrollado en la iteración 3).
+
+\section{Delimitación de
+iteraciones}\label{delimitaciuxf3n-de-iteraciones}
+
+\subsection{Iteración 0: Estructuración de la solución
+propuesta}\label{iteraciuxf3n-0-estructuraciuxf3n-de-la-soluciuxf3n-propuesta}
+
+El proceso RAD contempla en la iteración 0 la planeación y análisis de
+la totalidad del proyecto. Debido a que el proyecto involucra
+conocimientos típicamente ajenos al área de ciencias de la computación,
+se incluye además una tarea de investigación acerca de desde las
+ciencias de donde surje el problema de acoplamiento, hasta el papel que
+juega la informática en su solución y el estado del arte.
+
+El presente capítulo del reporte técnico del proyecto da fin a esta
+fase. Las iteraciones subsecuentes tendrán un mayor enfoque en la
+generación y pruebas de código que en la documentación.
+
+\subsection{Iteración 1: Generación de predicciones de
+acoplamiento}\label{iteraciuxf3n-1-generaciuxf3n-de-predicciones-de-acoplamiento}
+
+El primer módulo del sistema abarca hasta la generación de una primer
+propuesta de predicción de acoplamiento. Se tienen que validar y
+analizar los archivos PDB e ITP, para obtener una representación interna
+de las moléculas. Una vez teniendo esta representación, se procede a una
+etapa de análisis previo al algoritmo de optimización y se define una
+codificación para toda esta información, de acuerdo a la representación
+empleada por el algoritmo de optimización y se proponen las primeras
+soluciones.
+
+Comprende el requisito funcional de \emph{carga} en su totalidad y una
+primera etapa del de \emph{acoplamiento}. Al término de esta iteración,
+se pueden cargar las moléculas a acoplar y obtener una primera
+predicción del acoplamiento en la representación interna del sistema.
+
+\subsection{Iteración 2: Valoración y optimización de
+soluciones}\label{iteraciuxf3n-2-valoraciuxf3n-y-optimizaciuxf3n-de-soluciones}
+
+El segundo módulo del sistema consiste en el algoritmo de optimización.
+Las soluciones generadas en la primer iteración se van modificando en un
+algoritmo evolutivo según los grados de libertad definidos. Se califican
+los candidatos de solución de acuerdo a una función que considere las
+interacciones entre átomos, minimizando la energía de la conformación.
+El algoritmo propuesto es uno genético con estructura de población en
+capas según edad.
+
+Este módulo comprende el requisito funcional de \emph{acoplamiento} en
+su totalidad. Al término de esta iteración, se pueden cargar las
+moléculas a acoplar y obtener la mejor predicción del acoplamiento en la
+representación interna del sistema.
+
+\subsection{Iteración 3: Integración con PyMOL e interfaz de
+usuario}\label{iteraciuxf3n-3-integraciuxf3n-con-pymol-e-interfaz-de-usuario}
+
+El último módulo del sistema comprende toda la interacción con el
+usuario. El algoritmo desarrollado se integra para funcionar dentro de
+PyMOL como una característica añadida. También se agrega una interfaz
+para obtener un archivo de estructura PDB a partir de la representación
+interna del complejo acoplado.
+
+Este módulo comprende el resto de los requisitos funcionales, es decir
+\emph{vista de progreso}, \emph{visualización} y \emph{almacenamiento}.
+Al término de esta iteración, se pueden cargar las moléculas a acoplar,
+solicitar la predicción del acoplamiento, ver el progreso de la
+predicción. Una vez finalizado, se puede visualizar el complejo acoplado
+en 3D o bien, almacenar la estructura del complejo en disco. Todo esto
+se realiza dentro de la aplicación PyMOL.
+
+\section{Línea de tiempo}\label{luxednea-de-tiempo}
+
+Las actividades a realizar en el marco del proyecto de software se
+planifican como se muestra en la tabla.
+
+\begin{longtable}[c]{@{}ll@{}}
+\toprule
+\begin{minipage}[b]{0.47\columnwidth}\raggedright\strut
+Actividades
+\strut\end{minipage} &
+\begin{minipage}[b]{0.47\columnwidth}\raggedright\strut
+Fecha
+\strut\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.47\columnwidth}\raggedright\strut
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Investigación documental
+
+  \begin{itemize}
+  \itemsep1pt\parskip0pt\parsep0pt
+  \item
+    Fundamento científico
+  \item
+    Bioinformática
+  \item
+    Aproximaciones previas
+  \end{itemize}
+\end{itemize}
+\strut\end{minipage} &
+\begin{minipage}[t]{0.47\columnwidth}\raggedright\strut
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  21 de Septiembre al 2 de Octubre del 2015
+\end{itemize}
+\strut\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright\strut
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Propuesta de solución
+
+  \begin{itemize}
+  \itemsep1pt\parskip0pt\parsep0pt
+  \item
+    Delimitación del proyecto
+  \item
+    Planeación
+  \item
+    Análisis
+  \end{itemize}
+\end{itemize}
+\strut\end{minipage} &
+\begin{minipage}[t]{0.47\columnwidth}\raggedright\strut
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  5 de Octubre al 23 de Octubre del 2015
+
+  \begin{itemize}
+  \itemsep1pt\parskip0pt\parsep0pt
+  \item
+    5 al 9 de Octubre
+  \item
+    12 al 21 de Octubre
+  \item
+    19 al 23 de Octubre
+  \end{itemize}
+\end{itemize}
+\strut\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright\strut
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Iteración 1: Generacion de predicciones de acoplamiento
+
+  \begin{itemize}
+  \itemsep1pt\parskip0pt\parsep0pt
+  \item
+    Diseño
+  \item
+    Implementación
+  \item
+    Pruebas
+  \end{itemize}
+\end{itemize}
+\strut\end{minipage} &
+\begin{minipage}[t]{0.47\columnwidth}\raggedright\strut
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  19 de Octubre al 4 de Diciembre del 2015
+
+  \begin{itemize}
+  \itemsep1pt\parskip0pt\parsep0pt
+  \item
+    19 de Octubre al 13 de Noviembre
+  \item
+    16 de Noviembre al 4 de Diciembre
+  \item
+    30 de Noviembre al 4 de Diciembre
+  \end{itemize}
+\end{itemize}
+\strut\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright\strut
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Iteración 2: Valoración y optimización de soluciones
+
+  \begin{itemize}
+  \itemsep1pt\parskip0pt\parsep0pt
+  \item
+    Diseño
+  \item
+    Implementación
+  \item
+    Pruebas
+  \end{itemize}
+\end{itemize}
+\strut\end{minipage} &
+\begin{minipage}[t]{0.47\columnwidth}\raggedright\strut
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  15 de enero al 15 de marzo del 2016
+
+  \begin{itemize}
+  \itemsep1pt\parskip0pt\parsep0pt
+  \item
+    15 de enero al 25 de enero
+  \item
+    25 de enero al 10 de marzo
+  \item
+    10 de marzo al 15 de marzo
+  \end{itemize}
+\end{itemize}
+\strut\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright\strut
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Iteración 3: Integración con PyMOL e interfaz de usuario
+
+  \begin{itemize}
+  \itemsep1pt\parskip0pt\parsep0pt
+  \item
+    Diseño
+  \item
+    Implementación
+  \item
+    Pruebas
+  \end{itemize}
+\end{itemize}
+\strut\end{minipage} &
+\begin{minipage}[t]{0.47\columnwidth}\raggedright\strut
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  16 de marzo al 15 de mayo del 2016
+
+  \begin{itemize}
+  \itemsep1pt\parskip0pt\parsep0pt
+  \item
+    16 de marzo al 23 de marzo
+  \item
+    23 de marzo al 8 de mayo
+  \item
+    8 de mayo al 15 de mayo
+  \end{itemize}
+\end{itemize}
+\strut\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+\section{Documentación}\label{documentaciuxf3n}
+
+\subsection{Documentación técnica}\label{documentaciuxf3n-tuxe9cnica}
+
+Se entrega este reporte técnico comprendiendo todos las fases del
+proceso de software del proyecto, así como la investigación previa.
+
+\subsection{Documentación para usuario
+final}\label{documentaciuxf3n-para-usuario-final}
+
+Se adjunta una guía para el usuario final que detalle el uso correcto
+del proyecto.
+
+\chapter{Análisis}\label{anuxe1lisis}
+
+\section{Requerimientos del sistema}\label{requerimientos-del-sistema}
+
+\subsection{Requerimientos
+funcionales}\label{requerimientos-funcionales}
+
+\subsubsection{Primarios}\label{primarios}
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[Acoplamiento]
+El usuario podrá realizar el acoplamiento de las moléculas. Una vez
+cargado los archivos se podrá solicitar la mejor predicción del
+acoplamiento del complejo desde el entorno de PyMOL.
+\item[Visualización]
+El usuario podrá visualizar el complejo acoplado resultante dentro del
+entorno de PyMOL. Tras terminada la predicción de acoplamiento, se
+mostrará una representación del complejo acoplado personalizable bajo
+las opciones de PyMOL.
+\item[Almacenamiento]
+El usuario podrá guardar el archivo de estructura del complejo acoplado
+resultante. Tras terminada la predicción de acoplamiento, se habilitará
+la opción de guardar en disco el archivo formato PDB del complejo para
+trabajo posterior.
+\end{description}
+
+\subsubsection{Secundarios}\label{secundarios}
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[Carga ]
+El usuario podrá cargar las moléculas a acoplar a partir de los archivos
+de estructura en formato PDB e ITP.
+\item[Vista de progreso]
+El usuario podrá visualizar el progreso del acoplamiento.
+\end{description}
+
+\subsection{Requerimientos no
+funcionales}\label{requerimientos-no-funcionales}
+
+\subsubsection{Requerimientos
+técnicos}\label{requerimientos-tuxe9cnicos}
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[Eficiencia]
+El algoritmo deberá correr en un tiempo computacional aceptable. Debido
+a la naturaleza NP del problema, una solución trivial sería \(O(n!)\).
+Se sabe, por otro lado, que los algoritmos genéticos tienen un tiempo
+computacional polinomial. El proceso de acoplamiento, iniciando desde el
+análisis de los archivos PDB de estructura molecular y hasta la
+devolución de la mejor predicción, cumplirá la restricción de tiempo
+\(O(n^a)\).
+\item[Robustez]
+El algoritmo, a pesar de incluir un factor estocástico, deberá arrojar
+resultados similares para un mismo caso de prueba.
+\item[Integración con PyMOL]
+La interacción con el usuario se hará, dentro de lo que permitan las
+restricciones técnicas, en la aplicación PyMOL.
+\item[Compatibilidad con PDB e ITP]
+La configuración de moléculas se cargará mediante archivos estándar PDB
+e ITP.
+\end{description}
+
+\subsubsection{Requerimientos de
+políticas}\label{requerimientos-de-poluxedticas}
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[Uso de software con licencia gratuita]
+Al ser un proyecto académico no existe un presupuesto para adquirir
+licencias de software. Se optará por software libre, dentro de lo
+posible.
+\item[Universalidad]
+Será accesible al mayor público posible, dentro de las ramas de la
+Bioinformática, Biofísica, Bioquímica, Química Computacional, etc. Se
+publicará el software bajo una licencia libre a definir. Además se
+solicitará la publicación del proyecto en los medios dispuestos por los
+directores.
+\end{description}
+
+\subsubsection{Requerimientos de
+usabilidad}\label{requerimientos-de-usabilidad}
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[Portabilidad]
+Funcionará íntegramente en cualquier plataforma que soporte en su
+totalidad a las dependencias, particularmente Python y GROMACS.
+\item[Consistencia]
+Donde aplique, se adoptarán las convenciones ya esperadas de interfaz de
+usuario para mejorar la experiencia de uso. Por ejemplo, el ícono de
+diskette sirve para guardar, y otros íconos con los que el usuario ya
+está familiarizado.
+\end{description}
+
+\section{Restricciones del proyecto}\label{restricciones-del-proyecto}
+
+\subsection{Restricciones de tiempo}\label{restricciones-de-tiempo}
+
+El proyecto, comprendiendo el software funcional, las pruebas que se
+realicen sobre él y la documentación correspondiente debe de ser
+desarrollado en su totalidad para una entrega final en mayo de 2016. En
+diciembre de 2015 se realiza una entrega parcial que abarca los avances
+realizados hasta el momento, de acuerdo al cronograma planteado y el
+desempeño del equipo
+
+\subsection{Restricciones de costo}\label{restricciones-de-costo}
+
+Los recursos disponibles para el desarrollo del proyecto consisten en el
+tiempo designado del equipo de trabajo para él, así como los servicios,
+alojamiento y capital intelectual dispuesto por el instituto. No se
+cuenta con presupuesto para software de licencia, por lo que sólo se
+usará software gratuito o libre.
+
+\subsection{Restricciones de alcance}\label{restricciones-de-alcance}
+
+El alcance del proyecto se limita a las etapas del proceso de software
+de análisis, diseño, implementación y pruebas. Debido a que el sistema
+es una aplicación de escritorio, la instalación queda en manos del
+usuario final. No se planea dar un mantenimiento continuado.
+
+\subsection{Restricciones técnicas}\label{restricciones-tuxe9cnicas}
+
+Al ser una aplicación de usuario final, se tiene como objetivo de
+implantación el hardware de escritorio común, sin componenetes
+especializados. Esto se tendrá en cuenta para cualquier optimización que
+se decida realizar.
+
+\section{Reglas de negocio}\label{reglas-de-negocio}
+
+\subsection{Archivos PDB e ITP}\label{archivos-pdb-e-itp}
+
+Los archivos que se cargarán en el sistema únicamente pueden ser de tipo
+PDB e ITP. El archivo PDB del ligando sólo contendrá una cadena, al
+igual que el archivo de las cavidades, el archivo de la proteína puede
+contener n cadenas y el archivo ITP será validado por GROMACS. Se
+validarán los archivos PDB en base a la especificación indicada por el
+Worldwide Protein Data Bank {[}27{]}.
+
+\subsection{Complejo acoplado}\label{complejo-acoplado}
+
+Para iniciar el acoplamiento el usuario deberá de especificar una ruta
+donde guardar el archivo del par acoplado.
+
+\subsection{Archivo PDB de cavidades}\label{archivo-pdb-de-cavidades}
+
+El archivo de las cavidades de la proteína deberá tener el mismo formato
+que los archivos de cavidades del software LISE, como se especifica en
+el apartado \vref{lise}.
+
+\subsection{Archivo ITP}\label{archivo-itp}
+
+Se necesitará el archivo de topología del ligando en formato ITP
+(apartado \vref{itp}), como lo acepte la herramienta auxiliar GROMACS.
+
+\subsection{Archivo PDB de la
+proteína}\label{archivo-pdb-de-la-proteuxedna}
+
+El archivo PDB de la proteína deberá contener únicamente la información
+de la proteína.
+
+\section{Casos de uso}\label{casos-de-uso}
+
+Con base en los requerimientos funcionales, se identifican tres
+diferentes casos de uso principales para el sistema. En la figura
+\ref{cu-general} se muestran dichos casos de uso englobados en un
+diagrama general. Posteriormente se describe cada caso de uso más a
+detalle.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/DiagramasUML/UseCases/usecase_general.png}
+\caption{Casos de uso generales del proyecto.\label{cu-general}}
+\end{figure}
+
+\subsection{Caso de uso: Carga de
+moléculas}\label{caso-de-uso-carga-de-moluxe9culas}
+
+Figura \ref{cu-carga}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/DiagramasUML/UseCases/usecase_1.png}
+\caption{Carga de moléculas.\label{cu-carga}}
+\end{figure}
+
+\subsubsection{Iteración}\label{iteraciuxf3n}
+
+Primera iteración.
+
+\subsubsection{Actor principal}\label{actor-principal}
+
+Usuario.
+
+\subsubsection{Objetivo en contexto}\label{objetivo-en-contexto}
+
+Utilizando la interfaz gráfica del sistema, cargar archivos PDB e ITP
+con las configuraciones de la proteína y el ligando para ser validados
+por el sistema y así poder empezar el proceso de acoplamiento de
+moléculas.
+
+\subsubsection{Precondiciones}\label{precondiciones}
+
+Iniciar el sistema y tener los archivos PDB e ITP correspondientes en
+una ruta válida de la computadora del usuario, es decir que tenga los
+suficientes priviligios de acceso para lectura y escritura.
+
+\subsubsection{Disparador}\label{disparador}
+
+El usuario decide realizar el acoplamiento de dos moléculas.
+
+\subsubsection{Escenario}\label{escenario}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  El usuario inicia la aplicación de escritorio.
+\item
+  El usuario da click en el botón de cargar proteína.
+\item
+  El usuario escoge la ruta donde se encuentra el archivo PDB de la
+  proteína.
+\item
+  El sistema indica si el archivo PDB de la proteína es válido.
+\item
+  El usuario da click en el botón de cargar ligando.
+\item
+  El usuario escoge la ruta donde se encuentra el archivo PDB del
+  ligando a acoplar.
+\item
+  El sistema indica si el archivo PDB del ligando es válido.
+\item
+  El usuario da click en el botón de cargar el archivo que describe los
+  huecos de la proteína.
+\item
+  El usuario escoge la ruta donde se encuentra el archivo PDB que
+  describe los huecos de la proteína.
+\item
+  El sistema indica si el archivo PDB de los huecos de la proteína es
+  válido.
+\item
+  El usuario da click en el botón de cargar el archivo ITP del ligando.
+\item
+  El usuario escoge la ruta donde se encuentra el archivo ITP del
+  ligando.
+\item
+  El sistema indica si el archivo ITP del ligando es válido.
+\item
+  Se habilita el botón de realizar acoplamiento.
+\end{enumerate}
+
+\subsubsection{Excepciones}\label{excepciones}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Los archivos PDB y/o ITP cargados en el sistema no son válidos.
+\end{enumerate}
+
+\subsubsection{Prioridad}\label{prioridad}
+
+Alta, es necesaria para realizar el proceso de acoplamiento de
+moléculas.
+
+\subsubsection{Frecuencia de uso}\label{frecuencia-de-uso}
+
+Frecuencia alta.
+
+\subsubsection{Canal al actor}\label{canal-al-actor}
+
+A través de la interfaz gráfica implementada por el software PyMOL.
+
+\subsubsection{Actores secundarios}\label{actores-secundarios-1}
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[PyMOL]
+Desde la intefaz de usuario de PyMOL se realiza la carga de archivos que
+se utilizarán en el sistema.
+\end{description}
+
+\subsection{Caso de uso: Acoplamiento}\label{caso-de-uso-acoplamiento}
+
+Figura \ref{cu-acoplamiento}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/DiagramasUML/UseCases/usecase_2.png}
+\caption{Realización de acoplamiento. \label{cu-acoplamiento}}
+\end{figure}
+
+\subsubsection{Iteración}\label{iteraciuxf3n-1}
+
+Primera iteración.
+
+\subsubsection{Actor principal}\label{actor-principal-1}
+
+Usuario.
+
+\subsubsection{Objetivo en contexto}\label{objetivo-en-contexto-1}
+
+Realizar el acoplamiento entre dos moléculas, una proteína a elegir por
+el usuario y un ligando a elegir por el usuario y visualizar un
+porcentaje del progreso avanzado por el sistema.
+
+\subsubsection{Precondiciones}\label{precondiciones-1}
+
+Previamente se debió de haber cargado un archivo PDB para la proteína,
+un archivo PDB para el ligando, un archivo PDB que describa las
+cavidades y un archivo ITP del ligando, todos estos validados por el
+sistema. Una vez hecho esto, el botón que ejecuta el proceso del
+acoplamiento de moléculas se activa.
+
+\subsubsection{Disparador}\label{disparador-1}
+
+El usuario decide realizar el acoplamiento de las dos moléculas
+previamente cargadas, una vez que han pasado la validación del sistema.
+
+\subsubsection{Escenario}\label{escenario-1}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  El usuario da click en el botón ``realizar acoplamiento''.
+\item
+  El usuario empieza a visualizar un porcentaje del progreso que ha
+  avanzado el sistema.
+\item
+  El sistema presenta un aviso de que se ha terminado el acoplamiento de
+  las moléculas.
+\end{enumerate}
+
+\subsubsection{Excepciones}\label{excepciones-1}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  El algoritmo de acoplamiento puede tardar un tiempo mayor al propuesto
+  por el sistema.
+\item
+  El sistema mandará un aviso en caso de que ocurra un error interno.
+\end{enumerate}
+
+\subsubsection{Prioridad}\label{prioridad-1}
+
+Alta, el acoplamiento molecular es el objetivo principal del sistema.
+
+\subsubsection{Frecuencia de uso}\label{frecuencia-de-uso-1}
+
+Frecuencia alta.
+
+\subsubsection{Canal al actor}\label{canal-al-actor-1}
+
+A través de la interfaz gráfica implementada por el software PyMOL.
+
+\subsubsection{Actores secundarios}\label{actores-secundarios-2}
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[GROMACS]
+La herramienta auxiliar GROMACS se utilizará para el cálculo de la
+energía entre una propuesta de complejo proteína-ligando, la herramienta
+auxiliar devolverá como salida la energía en KJ/mol
+\item[PyMOL]
+El acoplamiento se realiza desde la interfaz de usuario de PyMOL.
+\end{description}
+
+\subsection{Caso de uso:
+Visualización}\label{caso-de-uso-visualizaciuxf3n}
+
+Figura \ref{cu-visualizacion}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/DiagramasUML/UseCases/usecase_3.png}
+\caption{Visualización de complejo acoplado. \label{cu-visualizacion}}
+\end{figure}
+
+\subsubsection{Iteración}\label{iteraciuxf3n-2}
+
+Primera iteración.
+
+\subsubsection{Actor principal}\label{actor-principal-2}
+
+Usuario.
+
+\subsubsection{Objetivo en contexto}\label{objetivo-en-contexto-2}
+
+Visualizar el complejo acoplado mediante funciones de modelado molecular
+propuestas en PyMOL y guardar la configuración del complejo acoplado.
+
+\subsubsection{Precondiciones}\label{precondiciones-2}
+
+El sistema debió de haber terminado de realizar al 100\% el acoplamiento
+molecular entre dos moléculas previamente cargadas.
+
+\subsubsection{Disparador}\label{disparador-2}
+
+El sistema termina de realizar el acoplamiento de las moléculas
+previamente cargadas.
+
+\subsubsection{Escenario}\label{escenario-2}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  El progreso del acoplamiento de las moléculas llega a un 100\%.
+\item
+  El sistema da un aviso de que el acoplamiento ha sido satisfactorio.
+\item
+  El sistema abre un visor de modelado del complejo acoplado.
+\item
+  El sistema habilita un botón de guardar configuración del complejo.
+\item
+  El usuario puede o no guardar dicha configuración en su computadora.
+\end{enumerate}
+
+\subsubsection{Excepciones}\label{excepciones-2}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  El sistema mandará un aviso en caso de que el proceso de acoplamiento
+  entre moléculas haya fallado.
+\end{enumerate}
+
+\subsubsection{Prioridad}\label{prioridad-2}
+
+Alta, una vez concluido el acoplamiento satisfactoriamente, el sistema
+mostrará el complejo acoplado en el visor molecular.
+
+\subsubsection{Frecuencia de uso}\label{frecuencia-de-uso-2}
+
+Frecuencia de uso alta.
+
+\subsubsection{Canal al actor}\label{canal-al-actor-2}
+
+A través de la interfaz gráfica y el visor molecular implementado por el
+software PyMOL.
+
+\subsubsection{Actores secundarios}\label{actores-secundarios-3}
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[PyMOL]
+Se utiliza la interfaz de usuario de PyMOL para visualizar la propuesta
+de acoplamiento generada.
+\end{description}
+
+\chapter{Iteración 1: Generación de predicciones de
+acoplamiento}\label{iteraciuxf3n-1-generaciuxf3n-de-predicciones-de-acoplamiento-1}
+
+\section{Backlog}\label{backlog}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Definición del algoritmo de búsqueda de cavidades posibles de la
+  proteína.
+\item
+  Definición y diseño del cromosoma a utilizar en el algoritmo genético
+  con estructura de población en capas según edad.
+\item
+  Desarrollo de analizador de archivos PDB.
+\item
+  Modelado de diseño: Diagrama de clases.
+\item
+  Modelado de diseño: Diagrama de actividades.
+\item
+  Modelado de diseño: Diagrama de secuencias.
+\item
+  Modelado de diseño: Diagrama de componentes.
+\item
+  Definición de analizador de cavidades.
+\item
+  Definición de analizador de flexibilidad.
+\end{enumerate}
+
+\section{Modelos de diseño}\label{modelos-de-diseuxf1o}
+
+\subsection{Diagrama de clases}\label{diagrama-de-clases}
+
+Figura \ref{clases_it1}.
+
+\subsubsection{Clase \texttt{Molecule}}\label{clase-molecule}
+
+Representación interna de una molécula. Corresponde a la estructura
+descrita en el archivo PDB \texttt{pdb\_file}. Se compone de estructuras
+secundarias \texttt{SecStructure} organizadas en una colección por
+definir.
+
+\subsubsection{Clase \texttt{Protein}}\label{clase-protein}
+
+Molécula de tipo proteína. Es una especialización de \texttt{Molecule}
+que corresponde a la macromolécula a donde se acoplará el ligando. Añade
+una lista de sus cavidades en \texttt{cavities}.
+
+\subsubsection{Clase \texttt{Ligand}}\label{clase-ligand}
+
+Molécula de tipo ligando. Es una especialización de \texttt{Molecule}
+que corresponde al ligando que se va a acoplar a la proteína. Añade una
+estructura alternativa \texttt{alternate\_structure}, donde se guardarán
+las coordenadas del modo normal que se va a analizar.
+
+\subsubsection{Clase
+\texttt{SecondaryStructure}}\label{clase-secondarystructure}
+
+Estructura secundaria de las que se compone una molécula. Puede ser de
+los tipo \texttt{type}: `Helix', `Sheet' o `Joint'. Tiene una lista de
+los residuos que la componen en \texttt{residue\_chain} y unas
+coordenadas del punto donde termina \texttt{ending\_point}. Además tiene
+una relación con las estructuras anterior en la cadena de la molécula en
+\texttt{prev\_structure}.
+
+\subsubsection{Clase \texttt{PDBParser}}\label{clase-pdbparser}
+
+Analizador de archivos PDB. Sirve para obtener el objeto
+\texttt{Molecule} descrito en el archivo de estructura PDB
+\texttt{pdb\_file}; será \texttt{Protein} o \texttt{Ligand} de acuerdo
+al valor en \texttt{type}. Lanza una excepción \texttt{ValueError} si
+falla la verificación de la regla de negocio \emph{Archivos PDB}.
+
+\subsubsection{Clase \texttt{Complex}}\label{clase-complex}
+
+Complejo proteína-ligando característico del acoplamiento a predecir.
+Define el problema de acoplamiento y, tras la ejecución del algoritmo de
+predicción, su solución. Cuando recibe la señal correspondiente, carga
+una molécula con \texttt{load\_molecule}, empleando un analizador
+\texttt{PDBParser}. Realiza el análisis previo a la predicción en
+\texttt{analyze\_molecules}, i.e.~el análisis de cavidades para la
+proteína y de modos normales para el ligando. Tras la ejecución del
+algoritmo de acoplamiento, contiene el archivo PDB del complejo acoplado
+en \texttt{pdb\_file}.
+
+\subsubsection{Clase
+\emph{\texttt{DockingAlgorithm}}}\label{clase-dockingalgorithm}
+
+Algoritmo abstracto de predicción de acoplamiento. Define las
+características esperadas del método de predicción de acoplamiento,
+consiguiendo una abstracción de la implementación del algoritmo de
+optimización. Contiene la definición de la codificación
+\texttt{encoding} a utilizar en el algoritmo de optimización y la
+función objetivo \texttt{scoring}. Es una especialización de
+\texttt{Thread}, de modo que el algoritmo de optimización se ejecute
+como hilo. Estima el progreso de la optimización en
+\texttt{estimate\_progress}. Recibe las señales para iniciar el
+acoplamiento y mostrar el progreso y envía la señal de acoplamiento
+terminado.
+
+\subsubsection{Clase \texttt{ALPS}}\label{clase-alps}
+
+Implementación del algoritmo de predicción usando un algoritmo genético
+con población separada en capas de edad. Se compone de una serie de
+capas de edad \texttt{layers}, donde se ejecutan las rutinas del
+algoritmo genético. Genera las capas de edad en
+\texttt{generate\_layers} y las redistribuye en
+\texttt{distribute\_layers}.
+
+\subsubsection{Clase \texttt{ALPSLayer}}\label{clase-alpslayer}
+
+Capa de edad de ALPS. Se compone de una colección \texttt{population} de
+cromosomas con un rango de edad limitado por \texttt{max\_age}. Crea una
+nueva generación del algoritmo genético con \texttt{new\_generation}
+para después seleccionar los más aptos con \texttt{perform\_selection}.
+Se relaciona con la siguiente capa de edad \texttt{next\_layer} para
+distribuir los individuos que excedan la edad límite en con
+\texttt{distribute\_population}.
+
+\subsubsection{Clase \texttt{Chromosome}}\label{clase-chromosome}
+
+Cromosoma del algoritmo genético. Es una especialización de
+\texttt{numpy.array}, añadiendo una puntuación de la solución
+\texttt{score}, así como el método de obtenerla en \texttt{scoring}.
+Puede mutar con \texttt{mutate} durante la ejecución del algoritmo
+genético y su edad \texttt{age} requerida para el algoritmo ALPS.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/DiagramasUML/ClassDiagram/clases.png}
+\caption{Diagrama de clases del sistema. \label{clases_it1}}
+\end{figure}
+
+\subsection{Diagramas de actividades}\label{diagramas-de-actividades}
+
+Figura \ref{ac_diag_gral_it1}.
+
+Descripción:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  El usuario tiene que cargar, mediante la interfaz gráfica integrada a
+  PyMOL un archivo PDB del ligando y de la proteína a acoplar.
+\item
+  La interfaz mandará a llamar al PDBParser, el cual validará los
+  archivos PDB y cargará la información del ligando y la proteína
+  necesaria para realizar el acoplamiento.
+\item
+  En caso de que alguno de los archivos PDB sea inválido, la interfaz
+  gráfica avisará al usuario.
+\item
+  Si son válidos los archivos, la interfaz habilitará el botón de
+  realizar acoplamiento, el cual será presionado por el usuario.
+\item
+  Al empezar el acoplamiento se creará una instancia del algoritmo de
+  acoplamiento, en este caso ALPS.
+\item
+  Durante el proceso se mandarán señales asíncronas a la interfaz
+  gráfica de manera que se pueda visualizar el progreso del algoritmo.
+\item
+  Una vez terminado el proceso la interfaz gráfica mostrará los
+  resultados utilizando el visor molecular de PyMOL.
+\item
+  La interfaz le dará la opción al usuario de guardar o no la
+  configuración del complejo acoplado.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/DiagramasUML/ActivityDiagram/ActivityDiagram_general.png}
+\caption{Diagrama de actividades general del sistema.
+\label{ac_diag_gral_it1}}
+\end{figure}
+
+\subsubsection{Carga de moléculas}\label{carga-de-moluxe9culas}
+
+Figura \ref{ac_diag_1_it1}.
+
+Descripción:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  El usuario carga el archivo PDB de la proteína, después la interfaz
+  manda una señal para crear la instancia de un complejo.
+\item
+  El complejo crea la instancia de una proteína, valida el archivo PDB
+  cargado y si es válido guarda la información necesaria de la proteína
+  en su instancia.
+\item
+  Si el archivo no es válido manda un mensaje al usuario.
+\item
+  Si el archivo es válido se termina el flujo.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/DiagramasUML/ActivityDiagram/ActivityDiagram_1.png}
+\caption{Diagrama de actividades para el caso de uso de carga de
+moléculas. \label{ac_diag_1_it1}}
+\end{figure}
+
+\subsubsection{Acoplamiento}\label{acoplamiento}
+
+Figura \ref{ac_diag_2_it1}.
+
+Descripción:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  La interfaz gráfica de usuario manda la señal al algoritmo ALPS.
+\item
+  El algoritmo ALPS crea la instancia de la proteína.
+\item
+  El algoritmo ALPS crea la instancia del ligando.
+\item
+  Una vez obtenido los puntos flexibles del ligando y las cavidades de
+  la proteína se codifica el cromosoma.
+\item
+  Al hacer dicho procesamiento se inicia el algoritmo de acoplamiento
+  ALPS.
+\item
+  Asíncronamente se manda la señal a la interfaz gráfica de usuario el
+  progreso del algoritmo.
+\item
+  La interfaz gráfica muestra el progreso al usuario.
+\item
+  Una vez terminado el proceso de acoplamiento se manda un mensaje a la
+  interfaz gráfica de que se ha terminado la ejecución del algoritmo.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/DiagramasUML/ActivityDiagram/ActivityDiagram_2.png}
+\caption{Diagrama de actividades para el caso de uso de acoplamiento.
+\label{ac_diag_2_it1}}
+\end{figure}
+
+\subsubsection{Visualización}\label{visualizaciuxf3n}
+
+Figura \ref{ac_diag_3_it1}.
+
+Descripción:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  El usuario visualiza el complejo acoplado.
+\item
+  El usuario decide si guardará el archivo PDB del complejo acoplado.
+\item
+  En caso de que decida guardar el complejo, la interfaz gráfica mandará
+  un mensaje donde se podrá escoger la ruta donde se guardará el archivo
+  PDB.
+\item
+  Se guardará el archivo PDB.
+\item
+  En caso de que no decida guardarlo se termina el flujo.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/DiagramasUML/ActivityDiagram/ActivityDiagram_3.png}
+\caption{Diagrama de actividades para el caso de uso de visualización.
+\label{ac_diag_3_it1}}
+\end{figure}
+
+\subsection{Diagramas de secuencias}\label{diagramas-de-secuencias}
+
+\subsubsection{Carga de moléculas}\label{carga-de-moluxe9culas-1}
+
+Figura \ref{sec_carga_it1}.
+
+Actores: Usuario, PyMOL
+
+Descripción(Escenario):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  El usuario da click en el botón de cargar molécula, ya sea proteína o
+  ligando.
+\item
+  PyMOL ejecuta el evento y abre un selector de archivos.
+\item
+  El usuario escoge el archivo PDB a cargar.
+\item
+  PyMOL manda a llamar el evento cargar molécula, en el cual se
+  instanciará la clase Complex, el cual instanciará una proteína o
+  ligando, según sea el caso.
+\item
+  Al instanciar una proteína o ligando, el constructor validará la
+  estructura del archivo PDB y guardará los datos necesarios utilizando
+  la clase PDBParser.
+\item
+  PyMOL mandará un mensaje al usuario una vez validados los archivos.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/DiagramasUML/SequenceDiagrams/Carga.png}
+\caption{Diagrama de secuencia para el caso de uso de carga de
+moléculas. \label{sec_carga_it1}}
+\end{figure}
+
+\subsubsection{Acoplamiento}\label{acoplamiento-1}
+
+Figura \ref{sec_acoplamiento_it1}.
+
+Actores: Usuario, PyMOL
+
+Descripción(Escenario):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  El usuario da click en el botón de realizar acoplamiento.
+\item
+  PyMOL manda la señal de empezar el acoplamiento y crea la instancia
+  del algoritmo de acoplamiento.
+\item
+  El algoritmo de acoplamiento crea la instancia del algoritmo ALPS.
+\item
+  Se obtiene la instancia de la proteína y se checan las cavidades donde
+  se puede acoplar el ligando.
+\item
+  Se obtiene la instancia del ligando y se realiza el análisis de
+  flexibilidad del ligando.
+\item
+  El algoritmo ALPS genera las capas necesarias para ejecutar los
+  algoritmos genéticos necesarios.
+\item
+  PyMOL muestra el progreso del algoritmo al usuario.
+\item
+  Cuando haya terminado de ejecutarse el algoritmo, PyMOL manda un
+  mensaje al usuario de dicho evento.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/DiagramasUML/SequenceDiagrams/Acoplamiento.png}
+\caption{Diagrama de secuencia para el caso de uso de acoplamiento.
+\label{sec_acoplamiento_it1}}
+\end{figure}
+
+\subsubsection{Visualización}\label{visualizaciuxf3n-1}
+
+Figura \ref{sec_visualizacion_it1}
+
+Actores: Usuario, PyMOL
+
+Descripción(Escenario):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  El usuario da click en el botón visualizar complejo.
+\item
+  PyMOL manda a llamar la instancia del complejo donde se encuentra el
+  resultado del acoplamiento.
+\item
+  Se devuelve el archivo PDB del complejo a PyMOL, en caso de que no se
+  encuentre PyMOL mandará un mensaje de error.
+\item
+  PyMOL muestra el complejo acoplado en su visualizador molecular
+  utilizando el archivo PDB del complejo.
+\item
+  PyMOL muestra un mensaje al usuario preguntando si quiere guardar el
+  archivo PDB del complejo acoplado en su computadora.
+\item
+  En caso de que el usuario quiera guardar el archivo, PyMOL guarda el
+  archivo PDB en una ruta previamente especificada del sistema.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/DiagramasUML/SequenceDiagrams/Visualizacion.png}
+\caption{Diagrama de secuencia para el caso de uso de visualización.
+\label{sec_visualizacion_it1}}
+\end{figure}
+
+\subsection{Diagrama de componentes}\label{diagrama-de-componentes}
+
+Figura \ref{componentes_it1}.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Nombre del componente: PyMOL
+\end{enumerate}
+
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Descripción: En el software libre PyMOL implementaremos los métodos
+  necesarios para integrar nuestro sistema.
+\item
+  Puertos:
+
+  \begin{itemize}
+  \itemsep1pt\parskip0pt\parsep0pt
+  \item
+    GUI: El componente estará integrado al software libre PyMOL.
+  \end{itemize}
+\item
+  Interfaces:
+
+  \begin{itemize}
+  \itemsep1pt\parskip0pt\parsep0pt
+  \item
+    Load molecules: Se implementarán los métodos que crearán la
+    instancia de complex, en el cual se cargarán las biomoléculas.
+  \item
+    Run docking algorithm: Se implementarán los métodos que den la señal
+    para empezar la ejecución del algoritmo.
+  \end{itemize}
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Nombre del componente: Complex
+\end{enumerate}
+
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Descripción: Este componente dependerá de la interfaz analizador de
+  moléculas, la cual creará la instancia de las biomoléculas a utilizar.
+\item
+  Interfaces:
+
+  \begin{itemize}
+  \itemsep1pt\parskip0pt\parsep0pt
+  \item
+    Molecule analyzer: Implementará los métodos con los cuales se
+    crearan las instancias de las biomoléculas.
+  \end{itemize}
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Nombre del componente: DockingAlgorithm
+\end{enumerate}
+
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Descripción: En este componente crearemos la instancia de nuestro
+  algoritmo evolutivo a utilizar.
+\item
+  Puertos:
+
+  \begin{itemize}
+  \itemsep1pt\parskip0pt\parsep0pt
+  \item
+    Thread: Se implementará la clase Thread para realizar la
+    paralelización del algoritmo.
+  \end{itemize}
+\item
+  Interfaces:
+
+  \begin{itemize}
+  \itemsep1pt\parskip0pt\parsep0pt
+  \item
+    EA implementation: Se implementará los métodos para poder instanciar
+    y utilizar el algoritmo evolutivo ALPS.
+  \end{itemize}
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Nombre del componente: Molecule
+\end{enumerate}
+
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Descripción: Este componente implementará el analizador de cavidades y
+  el analizador de flexibilidad, también aquí se cargará la información
+  de las biomoléculas.\\
+\item
+  Interfaces:
+
+  \begin{itemize}
+  \itemsep1pt\parskip0pt\parsep0pt
+  \item
+    Analizador de cavidades: Se implementarán funciones para cargar el
+    archivo con las coordenadas de las posibles cavidades de la
+    proteína.
+  \item
+    Analizador de flexibilidad: Se implementarán funciones para cargar
+    el archivo con las coordenadas de los frames del modo normal.
+  \end{itemize}
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{4}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Nombre del componente: ALPS
+\end{enumerate}
+
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Descripción: En este componente se crearán todos los atributos y
+  métodos necesarios para ejecutar el algoritmo de acoplamiento
+  molecular.
+\item
+  Puertos:
+
+  \begin{itemize}
+  \itemsep1pt\parskip0pt\parsep0pt
+  \item
+    \texttt{numpy}: Se empleará un paquete de Python comúnmente usado en
+    cómputo científico llamado \texttt{numpy}. El cual ofrece un gran
+    número de funciones matemáticas y mayor soporte para arreglos
+    multi-dimensionales.
+  \end{itemize}
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/DiagramasUML/ComponentDiagram/ComponentDiagram_v1.png}
+\caption{Diagrama de componentes del sistema. \label{componentes_it1}}
+\end{figure}
+
+\section{Notas de implementación}\label{notas-de-implementaciuxf3n}
+
+El módulo \texttt{docking} contiene la representación interna de un
+problema de acoplamiento, así como sus soluciones posibles y una
+interfaz a la herramienta auxiliar GROMACS.
+
+Como se ha visto anteriormente, el problema de acoplamiento molecular
+suele verse como un problema de optimización exploratoria en un espacio
+de 5 dimensiones reales. Tres de ellas corresponden a una traslación de
+una molécula respecto a la otra, mientras que las otras dos a la
+rotación relativa que presentan respecto a un punto de referencia.
+
+Para el sistema del presente trabajo se tiene como descripción del
+problema las estructuras atómicas de las moléculas a acoplar y una serie
+de cavidades de la proteína. Toda esta información se emplea en la
+representación del problema y su solución.
+
+Las cavidades provistas por la herramienta auxiliar LISE contienen,
+además de las coordenadas de cada una, una distancia al átomo más
+cercano de la proteína y una puntuación de la cavidad. A partir de las
+puntuaciones de las cavidades se construye una ruleta de selección para
+determinar la cavidad a probar en una solución propuesta. La distancia
+al átomo más cercano se ocupa como distancia máxima al centro de la
+cavidad a la que se explorará por soluciones.
+
+\subsection{Codificación del arreglo}\label{codificaciuxf3n-del-arreglo}
+
+El problema se codifica en un arreglo de 6 dimensiones reales,
+representadas como \texttt{float}, con precisión sencilla. El estándar
+de precisión sencilla es de 4 bytes, lo que daría un total de
+\((2^{32})^6 \approx 6.277 \cdot 10^{57}\) combinaciones posibles. Como
+se vio anteriormente, el algoritmo se probó con una versión de la
+función de Rastregin con exactamente la misma codificación con buenos
+resultados. Más importante, esta precisión permite explorar una amplia
+gama de posibles soluciones, a la vez que manitene el uso de memoria en
+apenas 24 bytes por individuo.
+
+A pesar de tener una posición más que la codificación más intuitiva,
+esto permite una búsqueda más limitada a las posiciones más probables de
+tener una mejor solución. Debido a que esta posición se mapea a un
+conjunto pequeño de cavidades candidatas, en realidad las soluciones
+posibles se reducen a
+\(n_{cavs} \cdot (2^{32})^5 \approx 1.461 \cdot 10^{48} n_\mathrm{cavs}\).
+A continuación se detalla lo que representa cada una de las posiciones.
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[\texttt{arr{[}0{]}}]
+Valor del tiro de la ruleta de cavidades. Los límites son de \((0, s)\),
+donde
+\(s = \sum_{i=1}^{n_\mathrm{cavs}}\mathrm{obj}_\mathrm{LISE}(cav_i)\).
+Se ocupa para seleccionar una cavidad de la ruleta previamente creada.
+\item[\texttt{arr{[}1:2{]}}]
+Ángulos \(\alpha\), \(\beta\) de rotación del ligando. Los límites para
+ambos son de \((0, 2\pi)\).
+\item[\texttt{arr{[}3:5{]}}]
+Desfase del ligando en coordenadas esféricas (\(r, \Theta y \Phi\),
+respectivamente) respecto del centro de la cavidad. Los límites son de
+\((0, 1)\) para \(r\) y de \((0, 2\pi)\) para \(\Theta\) y \(\Phi\).
+\end{description}
+
+\subsection{Función objetivo}\label{funciuxf3n-objetivo}
+
+La función a ser minimizada en este problema es la energía potencial en
+el estado propuesto, como se ha mencionado, ya que el estado en que se
+da el acoplamiento en la naturaleza suele tener una energía mínima. En
+el presente trabajo esta energía se calcula mediante la herramienta
+auxiliar GROMACS, como se describe en el desarrollo de la segunda
+iteración.
+
+Además se propone añadir un término a la función como sigue.
+
+\[\mathrm{obj}(\mathrm{par}) = E_\mathrm{pot}(\mathrm{par}) + \frac{\exp(\pi \cdot \mathrm{desp}(\mathrm{par}))}{\mathrm{obj}_\mathrm{LISE}(\mathrm{par})}\]
+
+Donde:
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[\(\mathrm{obj}\)]
+Función objetivo.
+\item[\(\mathrm{par}\)]
+Propuesta de par acoplado a evaluar.
+\item[\(E_\mathrm{pot}\)]
+Energía potencial calculada por GROMACS.
+\item[\(\mathrm{desp}\)]
+Desplazamiento respecto al centro de la cavidad elegida.
+\item[\(\mathrm{obj}_\mathrm{LISE}\)]
+Función objetivo de LISE para la cavidad elegida.
+\end{description}
+
+Se toma una exponencial del desplazamiento entre las moléculas para
+castigar propuestas muy alejadas y eliminar soluciones poco pertinentes
+rápidamente. Se pondera con el inverso de la función objetivo de LISE
+debido a que ésta es de un orden de magnitud similar (\(\sim exp(15)\))
+y se desea darles una ligera ventaja a las cavidades preferidas por
+LISE.
+
+\chapter{Iteración 2: Valoración y optimización de
+soluciones}\label{iteraciuxf3n-2-valoraciuxf3n-y-optimizaciuxf3n-de-soluciones-1}
+
+\section{Backlog}\label{backlog-1}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Diseño del cromosoma a utilizar en el algoritmo genético con
+  estructura de población en capas según edad.
+\item
+  Modelado de diseño: Actualización del diagrama de clases.
+\item
+  Modelado de diseño: Actualización del diagrama de componentes.
+\item
+  Modelado de diseño: Actualización del diagrama de secuencias.
+\item
+  Modelado de diseño: Actualización del diagrama de actividades.
+\item
+  Actualización de las reglas de negocio.
+\item
+  Pruebas de funcionamiento del algoritmo genético ALPS.
+\item
+  Integración con BioPython
+\end{enumerate}
+
+\section{Modelos de diseño}\label{modelos-de-diseuxf1o-1}
+
+\subsection{Diagrama de clases}\label{diagrama-de-clases-1}
+
+Figura \ref{clases_it2}.
+
+\subsubsection{Módulo \texttt{Bio}}\label{muxf3dulo-bio}
+
+Biopython (apartado \ref{biopython}) es un módulo de Python empleado en
+el tratamiento y procesamiento de informacíón especializada contenida en
+los archivos PDB.
+
+\subsubsection{Clase \texttt{Structure}}\label{clase-structure}
+
+Clase que modela a la estructura de una molécula, compuesta por
+\texttt{Model}.
+
+\subsubsection{Clase \texttt{Model}}\label{clase-model}
+
+Clase que modela un modelo, compuesto por \texttt{Chain}.
+
+\subsubsection{Clase \texttt{Chain}}\label{clase-chain}
+
+Clase que modela las cadenas de una molécula, compuesta por
+\texttt{Residue}.
+
+\subsubsection{Clase \texttt{Residue}}\label{clase-residue}
+
+Clase que modela los residuos de una molécula, compuesta por
+\texttt{Atom}.
+
+\subsubsection{Clase \texttt{Atom}}\label{clase-atom}
+
+Unidad mínima que modela los átomos en una molécula.
+
+\subsubsection{Clase \texttt{PDBparser}}\label{clase-pdbparser-1}
+
+Produce un objeto Structure, que puede ser usado para acceder a la
+información atómica del archivo PDB de manera conveniente.
+
+\subsubsection{Clase
+\texttt{DockingProblem}}\label{clase-dockingproblem}
+
+Es una clase abstracta que define el problema de acoplamiento y, tras la
+ejecución del algoritmo de predicción, su solución.
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[Atributo \texttt{ligand\_model}]
+Modelo del ligando.
+\item[Atributo \texttt{ligand\_chain}]
+Contiene la cadena del ligando.
+\item[Atributo \texttt{protein\_struct}]
+Contiene la estructura de la proteína.
+\item[Atributo \texttt{cavities\_chain}]
+Contiene las cadenas de las cavidades.
+\item[Método \texttt{load\_ligand}]
+Carga el ligando.
+\item[Método \texttt{load\_protein}]
+Carga la proteína.
+\item[Método \texttt{load\_cavities}]
+Carga las cavidades.
+\item[Método \texttt{encode}]
+Codifica el problema en un arreglo de longitud 6, se construye una
+\emph{ruleta} de selección para determinar la cavidad a probar en una
+solución propuesta. También se definen los límites superior e inferior
+de cada posición del arreglo.
+\item[Método \texttt{fitness}]
+Se encarga de calificar al complejo acoplado en función de cuánta
+energía libre resulte.
+\item[Método \texttt{estimate\_progress}]
+Devuelve el ratio del avance de la solución al problema de acoplamiento.
+\item[Método \texttt{solve}]
+Inicia la solución del problema.
+\end{description}
+
+\subsubsection{Clase \texttt{DockedPair}}\label{clase-dockedpair}
+
+Representa una posible solución al problema de acoplamiento. Contiene la
+información de un par acoplado.
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[Atributo \texttt{structure}]
+Estructura del complejo ligado.
+\item[Atributo \texttt{ligand}]
+Cadena del ligando.
+\item[Atributo \texttt{protein}]
+Cadena de la proteina.
+\item[Atributo \texttt{cavities}]
+Cadena de las cavidades de la proteína.
+\item[Método \texttt{decode}]
+Transforma el objeto \texttt{DockedPair} a la solución correspondiente
+al arreglo de 6 numeros reales dado.
+\item[Método \texttt{free\_energy}]
+Devuelve la energía libre del complejo acoplado.
+\end{description}
+
+\subsubsection{Clase \texttt{ALPSDocking}}\label{clase-alpsdocking}
+
+Implementación de la clase ALPS para el problema de acoplamiento.
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[Método \texttt{estimate\_progress}]
+Estima el ratio del avance de la solución.
+\item[Método \texttt{solve}]
+Inicia el proceso de solución.
+\item[Método \texttt{ALPS.setup}]
+Constructor de la clase ALPS, configura los parámetros con los que
+correrá el algoritmo, y con los que se iniciará cada capa.
+\end{description}
+
+\subsubsection{Clase \texttt{Chromosome}}\label{clase-chromosome-1}
+
+Los objetos \texttt{Chromosome} son los individuos solución; es la
+abstracción en un arreglo de las propuestas de solución al problema.
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[Atributo \texttt{birth}]
+Define en cuándo se creó el individuo.
+\item[Atributo \texttt{score}]
+Es la calificación otorgada al individuo.
+\item[Método \texttt{fitness}]
+Define la función con la cual asigna el score.
+\item[Método \texttt{mutate}]
+Define como muta el individuo.
+\end{description}
+
+\subsubsection{Clase \texttt{ALPS}}\label{clase-alps-1}
+
+ALPS es una clase abstracta. ALPS es el algoritmo genético que se
+dedicará a explorar el espacio de soluciones en busca de la mejor.
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[Atributo \texttt{pop\_size}]
+Es el tamaño de la población.
+\item[Atributo \texttt{tourn\_size}]
+Es el tamaño del torneo.
+\item[Atributo \texttt{mutate\_cycles}]
+Es el número de ciclos de mutación.
+\item[Atributo \texttt{preservar}]
+Son los individuos que se preservan en el elitismo (cuando aplica).
+\item[Atributo \texttt{reprod\_cycles}]
+Son los ciclos de reproducción.
+\item[Atributo \texttt{n\_parents}]
+Es el número de padres requerido para el método de cruza.
+\item[Atributo \texttt{max\_generations}]
+Es el límite de generaciones.
+\item[Atributo \texttt{generation}]
+Es el número de generación actual.
+\item[Atributo \texttt{limits}]
+Son los límites superior e inferior para los individuos.
+\item[Atributo \texttt{layers}]
+Son las capas del algoritmo.
+\item[Método \texttt{stop\_condition}]
+Describe la condición de paro para el algoritmo.
+\item[Método \texttt{crossover}]
+Define la cruza para dar a luz a un nuevo individuo.
+\item[Método \texttt{elitismo}]
+Es el método de selección del elitismo
+\item[Método \texttt{fitness}]
+Es el método que califica al individuo.
+\item[Método \texttt{start\_layers}]
+Inicializa las capas.
+\item[Método \texttt{join\_layers}]
+Envía la señal de join actual a los hilos.
+\item[Método \texttt{setup}]
+Establece los valores para el algoritmo genético.
+\end{description}
+
+\subsubsection{Clase \texttt{ALPSTest}}\label{clase-alpstest}
+
+Es una clase que implementa ALPS para una función de prueba.
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[Atributo \texttt{lower}]
+Límite inferior.
+\item[Atributo \texttt{upper}]
+Límite superior.
+\item[Método \texttt{decode}]
+Decodifica el cromosoma
+\item[Método \texttt{levi}]
+Establece como función fitness a la funcion Levi.
+\item[Método \texttt{easom}]
+Estabelce como función de fitness a la función Easom.
+\item[Método \texttt{rastrigin}]
+Establece como función fitness a la función Rastrigin.
+\item[Método \texttt{random\_fitness}]
+Le otorga un número random al fitness.
+\item[Método \texttt{run}]
+Método run de la clase.
+\item[Método \texttt{fitnesss}]
+Calcula el fitness del individuo.
+\end{description}
+
+\subsubsection{Clase \texttt{ALPSLayer}}\label{clase-alpslayer-1}
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[Atributo \texttt{name}]
+En el nombre del hilo sobre el que se ejecuta la capa.
+\item[Atributo \texttt{max\_age}]
+El límite superior de edad que puede tener un individuo en esa capa
+\item[Atributo \texttt{prev\_layer}]
+Es la capa anterior a la capa en la que se está trabajando.
+\item[Atributo \texttt{next\_layer}]
+Es la capa siguiente en la que se está trabajando.
+\item[Atributo \texttt{population}]
+Es la población de la capa.
+\item[Método \texttt{rand\_pop}]
+Genera población aleatoriamente y sólo se ocupa para la capa 0.
+\item[Método \texttt{redistribute}]
+Redistribuye la población en las capas según su edad.
+\item[Método \texttt{iterate}]
+Corre una iteración del algoritmo genético.
+\item[Método \texttt{reproduce}]
+Hace que reproduzca la población.
+\item[Método \texttt{mutate}]
+Hace que la población mute.
+\item[Atributo \texttt{run}]
+Inicia la ejecución del hilo de la capa.
+\end{description}
+
+\subsubsection{Clase \texttt{Thread}}\label{clase-thread}
+
+Clase de la librería estándar, es la implementación de un hilo en
+Python.
+
+\subsubsection{Clase \texttt{gmx}}\label{clase-gmx}
+
+Es una interfaz a la herramienta auxiliar GROMACS.
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[Atributo \texttt{protein\_file}]
+Es el archivo de la proteína.
+\item[Atributo \texttt{forcefield}]
+Es el campo de fuerza.
+\item[Atributo \texttt{ligand\_name}]
+El identificador del ligando.
+\item[Atributo \texttt{protein\_ligand\_box\_file}]
+Es el archivo del par acoplado.
+\item[Atributo \texttt{em\_file}]
+Es un archivo de configuración.
+\item[Atributo \texttt{files\_route}]
+La raiz del directorio de trabajo.
+\item[Atributo \texttt{docked\_files\_route}]
+La raiz de los archivos de acoplamiento.
+\item[Atributo \texttt{docked\_pair}]
+El par acoplado.
+\item[Atributo \texttt{protein\_topology}]
+Archivo de topología que describe a la proteína.
+\item[Atributo \texttt{cmd\_hydrogens}]
+Comando que agrega los hidrógenos a una estructura PDB.
+\item[Atributo \texttt{cmd\_fitness}]
+Comando que devuelve el fitness.
+\item[Método \texttt{nspaces}]
+Función que agrega n espacios a una cadena.
+\item[Método \texttt{add\_molecule}]
+Agrega una molécula al sistema.
+\item[Método \texttt{generate\_protein\_topology}]
+Genera la topología de la proteína.
+\item[Método \texttt{add\_hydrogens}]
+Agrega hidrógenos a una estructura.
+\item[Método \texttt{calculate\_fitness}]
+Devuelve la energía libre del sistema.
+\end{description}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/DiagramasUML2/Clases.png}
+\caption{Diagrama de clases del sistema. \label{clases_it2}}
+\end{figure}
+
+\subsection{Diagramas de actividades}\label{diagramas-de-actividades-1}
+
+\subsubsection{Diagrama de actividades de la carga de los
+archivos}\label{diagrama-de-actividades-de-la-carga-de-los-archivos}
+
+Figura \ref{act_diag_1_it2}.
+
+Descripción:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  El usuario selecciona los archivos PDB de la proteína, del ligando y
+  de las cavidades de la proteína.
+\item
+  El usuario presiona el botón ``Realizar acoplamiento''.
+\item
+  La interfaz de PyMol crea un objeto ALPSmain.
+\item
+  ALPSDocking carga los archivos y los valida.
+\item
+  Si los archivos no son válidos, envía a la interfaz un mensaje de
+  error indicando el archivo que no es válido.
+\item
+  Si los archivos son válidos se crea el hilo para iniciar la ejecución
+  del algoritmo.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/DiagramasUML2/ActivityDiagram1.png}
+\caption{Diagrama de actividades de la carga de archivos.
+\label{act_diag_1_it2}}
+\end{figure}
+
+\subsubsection{Diagrama de actividades del algoritmo
+genético}\label{diagrama-de-actividades-del-algoritmo-genuxe9tico}
+
+Figura \ref{act_diag_2_it2}.
+
+Descripción:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  ALPSLayer inicializa una población inicial.
+\item
+  Cada capa de ALPSLayer aplica elitismo a su población.
+\item
+  Cada capa de ALPSLayer aplica operadores de cruzamiento a su
+  población.
+\item
+  La clase Chromosome muta al individuo respectivo, haciendo uso del
+  factor de mutación.
+\item
+  La herramienta auxiliar GROMACS calcula el fitness del individuo.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/DiagramasUML2/ActivityDiagram2.png}
+\caption{Diagrama de actividades del algoritmo genético.
+\label{act_diag_2_it2}}
+\end{figure}
+
+\subsubsection{Diagrama de actividades
+general}\label{diagrama-de-actividades-general}
+
+Figura \ref{act_diag_3_it2}.
+
+Descripción:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Una vez hecha la carga de los archivos PDB, ALPSDocking inicializa el
+  hilo de la capa.
+\item
+  Se inicializa la capa.
+\item
+  Se revisa la condición de paro, y mientras esta no se cumpla:
+\item
+  Se ejecuta el algoritmo genético en ALPSLayer.
+\item
+  ALPSLayer redistribuye la población.
+\item
+  ALPSDocking hace el join de las capas.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/DiagramasUML2/ActivityDiagram3.png}
+\caption{Diagrama de actividades general. \label{act_diag_3_it2}}
+\end{figure}
+
+\subsection{Diagramas de secuencia}\label{diagramas-de-secuencia}
+
+\subsubsection{Carga de moléculas}\label{carga-de-moluxe9culas-2}
+
+Figura \ref{secdiag_carga_it2}.
+
+Actores: Usuario, PyMOL
+
+Descripción(Escenario):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  El usuario carga la ruta de los archivos necesarios para iniciar el
+  acoplamiento: archivo PDB de la proteína, archivo PDB del ligando,
+  archivo ITP del ligando y archivo PDB con las cavidades de la
+  proteína.
+\item
+  Al cargar los archivos se validarán y se habilitará el botón de
+  iniciar acoplamiento en caso de que sean válidos.
+\item
+  En caso de que no lo sean, la interfaz gráfica de usuario, mediante
+  PyMOL, mostrará un mensaje de error al usuario.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/DiagramasUML/SequenceDiagrams/Carga.png}
+\caption{Diagrama de secuencia para el caso de uso de carga de
+moléculas. \label{secdiag_carga_it2}}
+\end{figure}
+
+\subsubsection{Acoplamiento}\label{acoplamiento-2}
+
+Figura \ref{secdiag_acop_it2}.
+
+Actores: Usuario, GROMACS
+
+Descripción (Escenario):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  El usuario inicia el acoplamiento.
+\item
+  ALPSDocking instancía un objeto ALPS.
+\item
+  El objeto ALPS crea un número n de instancias del objeto ALPSLayer, el
+  número de instancias se obtiene del archivo config.
+\item
+  ALPSDocking instancia un objeto DockingProblem, el objeto ALPSDocking
+  hereda de ALPS y DockingProblem.
+\item
+  En el objeto DockingProblem se instanciará una clase PDBParser, la
+  cual se encuentra en BioPython.
+\item
+  El objeto DockingProblem inicia el preprocesamiento llamando a la
+  herramienta auxiliar GROMACS.
+\item
+  Para empezar el preprocesamiento, GROMACS crea una carpeta temporal
+  donde copiará todos los archivos precargados en el sistema, necesarios
+  para iniciar el algoritmo.
+\item
+  Una vez realizado el preprocesamiento se manda la señal a
+  DockingProblem, el cual se correrá en un hilo.
+\item
+  Al iniciar ALPSDocking, empezará a correr ALPS.
+\item
+  ALPS corre cada objeto ALPSLayer en un hilo.
+\item
+  Cada capa de ALPSLayer empieza el ciclo iterate.
+\item
+  En cada iteración corrida se realizará el proceso de cruzamiento, el
+  cual escogerá un número n de padres de la población existente.
+\item
+  Con los padres escogidos se tomarán parejas y se generarán dos hijos
+  por cada pareja.
+\item
+  Se empezará el calculo del fitness.
+\item
+  Para dicho proceso primero se tendrá que decodificar el cromosoma.
+\item
+  Para decodificarlo se creará una instancia de DockedPair, el cual
+  realizará la decodificación y guardará el resultado en un archivo PDB.
+\item
+  Teniendo dicho archivo PDB, mediante la clase estática gmx se
+  calculará la energía libre del complejo.
+\item
+  Esa energía se regresa a la función de score, la cual sumará la
+  energía calculada con el factor de score de la cavidad.
+\item
+  Aquí termina el proceso de cruzamiento.
+\item
+  El siguiente paso de la iteración será aplicar mutación de acuerdo a
+  un factor de probabilidad, el cual se especifica en el archivo config
+  del sistema.
+\item
+  Se calculará el fitness de los individuos mutados.
+\item
+  Una vez aplicada la mutación se construirá la nueva generación de la
+  capa en que esté corriendo dicho proceso.
+\item
+  Al tener los nuevos individuos se aplicará elitismo.
+\item
+  Se redistribuirá la población de acuerdo a su edad, los individuos que
+  hayan pasado la edad máxima de alguna capa migrarán a la siguient
+  capa, a menos que estén en la última capa.
+\item
+  Se repite el proceso hasta que se haya llegado al número máximo de
+  generaciones.
+\item
+  Se asigna una propuesta de mejor individuo a la clase ALPS.
+\item
+  Al terminar el proceso se tendrá al mejor individuo en el atributo
+  best de la clase ALPS
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/DiagramasUML2/SequenceDiagram1.png}
+\caption{Diagrama de secuencia del caso de uso de acoplamiento.
+\label{secdiag_acop_it2}}
+\end{figure}
+
+\subsubsection{Visualización}\label{visualizaciuxf3n-2}
+
+Figura \ref{secdiag_vis_it2}.
+
+Actores: Usuario, PyMOL
+
+Descripción(Escenario):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  El usuario da click en el botón visualizar complejo.
+\item
+  PyMOL manda a llamar la instancia del complejo donde se encuentra el
+  resultado del acoplamiento.
+\item
+  Se devuelve el archivo PDB del complejo a PyMOL, en caso de que no se
+  encuentre PyMOL mandará un mensaje de error.
+\item
+  PyMOL muestra el complejo acoplado en su visualizador molecular
+  utilizando el archivo PDB del complejo.
+\item
+  PyMOL muestra un mensaje al usuario preguntando si quiere guardar el
+  archivo PDB del complejo acoplado en su computadora.
+\item
+  En caso de que el usuario quiera guardar el archivo, PyMOL guarda el
+  archivo PDB en una ruta previamente especificada del sistema.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/DiagramasUML/SequenceDiagrams/Visualizacion.png}
+\caption{Diagrama de secuencia para el caso de uso de visualización.
+\label{secdiag_vis_it2}}
+\end{figure}
+
+\subsection{Diagrama de componentes}\label{diagrama-de-componentes-1}
+
+Figura \ref{compdiag_it2}.
+
+Descripción:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Nombre del componente: DockingProblem
+\end{enumerate}
+
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Descripción: Son las clases DockingProblem, DockedPair y gmx. Son la
+  mayoría de clases que se encargan de la parte Bioinformática de la
+  solución propuesta.
+\item
+  Puertos:
+
+  \begin{itemize}
+  \itemsep1pt\parskip0pt\parsep0pt
+  \item
+    Entrada de usuario: Los archivos que fueron elegidos por el usuario.
+  \item
+    Preprocesamiento de dinámica molecular: A partir de la información
+    obtenida del procesamiento se obtendrá información adicional de
+    dinámica molecular.
+  \item
+    Entrada de dinámica molecular.
+  \end{itemize}
+\item
+  Interfaces:
+
+  \begin{itemize}
+  \itemsep1pt\parskip0pt\parsep0pt
+  \item
+    Parseo de archivos de entrada: Se obtendrá la información más
+    relevante de los archivos de entrada mediante un procesamiento
+    usando PDBParser.
+  \item
+    Agregar hidrógenos: Mediante el programa externo GROMACS se van a
+    agregar hidrógenos que fueron pasados por alto en el archivo PDB.
+  \item
+    Generación de topología: El programa GROMACS generará la topología
+    necesaria para la solución.
+  \item
+    Preprocesamiento de dinámica molecular.
+  \item
+    Análisis de dinámica molecular.
+  \item
+    ALPSDocking: Interfaz entre DockingProblem y ALPS.
+  \end{itemize}
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Nombre del componente: ALPS
+\end{enumerate}
+
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Descripción: Son las clases ALPS, Chromosome y ALPSLayer. Son la parte
+  de la solución que implementan el algoritmo ALPS.
+\item
+  Interfaces:
+
+  \begin{itemize}
+  \itemsep1pt\parskip0pt\parsep0pt
+  \item
+    Se conecta mediante ALPSDocking al componente DockingProblem.
+  \end{itemize}
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Nombre del componente: PDBParser
+\end{enumerate}
+
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Descripción: Función de la librería Biopython que extrae información
+  relevante de los archivos PDB de entrada. -Interfaces:
+
+  \begin{itemize}
+  \itemsep1pt\parskip0pt\parsep0pt
+  \item
+    Parseo de archivos de entrada: Se obtendrá la información más
+    relevante de los archivos de entrada mediante un procesamiento
+    usando PDBParser.
+  \end{itemize}
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Nombre del componente: GROMACS
+\end{enumerate}
+
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Descripción: Programa externo usado para funciones de Bioinformática.
+\item
+  Interfaces:
+
+  \begin{itemize}
+  \itemsep1pt\parskip0pt\parsep0pt
+  \item
+    Agregar hidrógenos: Mediante el programa externo GROMACS se van a
+    agregar hidrógenos que fueron pasados por alto en el archivo PDB.
+  \item
+    Generación de topología: El programa GROMACS generará la topología
+    necesaria para la solución.
+  \item
+    Preprocesamiento de dinámica molecular.
+  \item
+    Análisis de dinámica molecular.
+  \end{itemize}
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{4}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Nombre del componente: ALPSDocking
+\end{enumerate}
+
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Descripción: Es el componente que une a DockingProblem con ALPS.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/DiagramasUML2/ComponentDiagram1.png}
+\caption{Diagrama de componentes del sistema. \label{compdiag_it2}}
+\end{figure}
+
+\section{Pruebas}\label{pruebas-2}
+
+La implementación del algoritmo genético con ALPS se probó con un par de
+funciones de optimización considerardas difíciles de minimizar. Son,
+además, similares al problema de acoplamiento en cuanto al tamaño del
+espacio de búsqueda y interés de encontrar un punto en particular con
+valor óptimo.
+
+En ambos casos se usó un factor de esquema de envejecimiento de 3, las
+poblaciones eran de 35 individuos, con una taza de mutación de 0.1 y 7
+capas.
+
+Se observa que el algoritmo genético con ALPS es, en realidad, una gran
+herramienta de exploración de soluciones óptimas en espacios de búsqueda
+muy grandes, pues con las relativamente pocas iteraciones se llegó a una
+muy buena aproximación al óptimo global. Se concluye, también, que
+mantiene su utilidad al enfrentarse a casos extremos como la falta de
+variedad en los valores de la función objetivo en el caso de la de Easom
+o como la abundancia de mínimos locales en la de Rastregin.
+
+\subsection{Easom}\label{easom}
+
+La función de Easom es comunmente usada para probar algoritmos de
+optimización. Es constante en casi todo el plano y el mínimo global
+tiene un área pequeña en relación al espacio de búsqueda. {[}28{]}
+
+El problema de minimización está dado por:
+\[f(x) = -cos(x_1)cos(x_2) exp(-(x_1 - \pi)^2 - (x_2 - \pi)^2)\]
+\[\text{mínimo en} f(\pi, \pi) = -1\]
+
+Y en la figura \ref{graf_easom} se grafica la función.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/easom.png}
+\caption{Gráfica de la función de Easom {[}28{]} \label{graf_easom} .}
+\end{figure}
+
+En la figura \ref{easom_prueba} se muestran los mejores individuos
+obtenidos por capa y al final el mejor individuo tiene una aptitud de
+-0.98. Se nota claramente cómo las soluciones van convergiendo hacia el
+óptimo global a pesar de que el espacio de búsqueda es amplio.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/pruebas/easom.jpg}
+\caption{Gráfica de convergencia para la función de prueba de Easom
+\label{easom_prueba}.}
+\end{figure}
+
+\subsection{Rastrigin}\label{rastrigin}
+
+La función de Rastrigin es una función descrita por el matemático del
+mismo nombre que es usada comunmente para probar algoritmos de
+optimización debido a que tiene varios mínimos locales. Es altamente
+multimodal pero los mínimos están distribuidos regularmente. {[}29{]}
+
+Esta función es destacable en su similitud al problema de acoplamiento
+molecular, central en este trabajo, tanto en la dimensionalidad del
+problema, como en el carácter multimodal del espacio de soluciones.
+
+El problema es de minimización dado por la función:
+
+\[f(x_1 \cdots x_n) = 10n + \sum_{i=1}^n (x_i^2 -10cos(2\pi x_i))\]
+\[-5.12 \leq x_i \leq 5.12\] \[\text{mínimo en }f(0, \cdots, 0) = 0\]
+
+Y en la figura \ref{graf_rastr} se grafica la función.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/rastrigin.png}
+\caption{Gráfica de la función de Rastrigin para dos variables {[}29{]}.
+\label{graf_rastr}}
+\end{figure}
+
+En la figura \ref{rastrigin_prueba} se aprecian los mejores individuos
+de cada iteración. Se aprecia claramente cómo las soluciones van
+convergiendo rapidamente hacia el óptimo global y al final de la
+ejecución el mejor individuo tiene una aptitud de 0.79.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/pruebas/rastrigin.jpg}
+\caption{Gráfica de convergencia para la función de prueba de
+Rastrigin.\label{rastrigin_prueba}}
+\end{figure}
+
+\section{Notas de implementación}\label{notas-de-implementaciuxf3n-1}
+
+El algoritmo genético se implementó en un módulo totalmente
+independiente \texttt{alps}. Contiene toda la lógica del algoritmo, pero
+sin función objetivo a evaluar. Esta parte del proyecto es multihilos;
+como se observó en el apartado
+\vref{iteraciuxf3n-2-valoraciuxf3n-y-optimizaciuxf3n-de-soluciones-1},
+cada capa de población ejecuta el algoritmo genético en un hilo
+sincronizado con los demás.
+
+Como se revisó en el apartado \vref{algoritmo-genuxe9tico}, en la
+ejecución del algoritmo genético existen diversos parámetros que deben
+ser variados según el problema para la obtención eficiente de los
+resultados deseados. Los parámetros principales considerados en la
+implementación son los siguientes.
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[\(\mu\)]
+Número de individuos en la población.
+\item[\(\mathrm{tasa}_\mathrm{muta}\)]
+Tasa con la que se presentan mutaciones en la creación de una población
+nueva.
+\item[\(\mathrm{tasa}_\mathrm{cruza}\)]
+Proporción de la población que se genera a partir de la cruza de
+individuos.
+\item[\(\mathrm{cond}_\mathrm{paro}\)]
+Condición de paro del sistema.
+\item[\(\mathrm{reemp}\)]
+Función de reemplazo de la población al final de una iteración.
+\item[\(\mathrm{cruza}\)]
+Función de cruza.
+\item[\(\mathrm{gen}_\mathrm{max}\)]
+Límite de generaciones del algoritmo.
+\item[\(n_\mathrm{capas}\)]
+Numero de capas ALPS a ejecutar.
+\item[\(\mathrm{esq}_\mathrm{edad}\)]
+Esquema de asignación de los límites de edad de cada capa ALPS.
+\end{description}
+
+De los anteriores, a continuación se explican a mayor detalle los que,
+al parecer del equipo, constituyen una aportación más importante a la
+resolución del problema y la innovación en el ámbito de algoritmos
+evolutivos.
+
+\subsection{Esquemas de edad}\label{esquemas-de-edad}
+
+Se proponen, de acuerdo a la literatura {[}24{]}, diversos esquemas para
+los límites de edad en cada capa. La importancia de estos es doble:
+según el esquema indicado se darán las migraciones entre capas; además,
+el valor del límite de cada capa se emplea para calcular el tamaño del
+torneo en cada capa y así, tener una presión variante como se menciona
+en el apartado \vref{selecciuxf3n-1}. Las siguientes funciones se
+implementaron como generadores de Python.
+
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Fibonacci
+\item
+  Lineal
+\item
+  Polinomial
+\item
+  Exponencial
+\end{itemize}
+
+\subsection{Selección}\label{selecciuxf3n-1}
+
+El método de selección implementado es el de torneo. Se eligió este
+métdodo por ser el de menor costo computacional y por la facilidad de
+ajustar la presión con sólo variar el tamaño del torneo.
+
+Se optó por una presión diferente en cada capa, para generar mayor
+variedad en las primeras capas y una selección más elitista conforme se
+acerca a la útlima. Esto se consigue proponiendo un tiempo de
+\emph{takeover} (apartado \vref{selecciuxf3n}) deseado en cada capa de
+edad de acuerdo a:
+
+\[t_\mathit{takeover} = (\frac{\mathrm{gen}_\mathrm{max}}{\mathrm{edad}_\mathrm{max}})^2\]
+
+Donde:
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[\(t_\mathit{takeover}\)]
+Tiempo deseado de \emph{takeover}.
+\item[\(\mathrm{edad}_\mathrm{max}\)]
+Límite de edad en la capa.
+\end{description}
+
+Se propone el cociente para causar que haya una selección más elitista
+tanto en las capas con límites de edad altos, como para ejecuciones del
+algoritmo con pocas generaciones. El exponente al cuadrado busca
+conseguir una diferencia más marcada en la presión entre diferentes
+capas.
+
+Y, a partir de esto, se obtiene el tamaño del torneo necesario como:
+
+\[\mathrm{n}_\mathrm{torneo} = \mu \ln \mu \cdot \exp{t_\mathit{takeover}^{-1}}\]
+
+Con:
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[\(n_\mathrm{torneo}\)]
+Número de individos a seleccionar en cada torneo.
+\end{description}
+
+\subsection{Reemplazo}\label{reemplazo-1}
+
+De los métodos de reemplazo definidos en el apartado \vref{reemplazo},
+se optó por el propuesto, \(\lambda + q \mu\). Se ocupa el parámetro del
+algoritmo genético \(\mathrm{taza}_\mathrm{cruza}\), que define la taza
+de cruza al crear una población nueva. Se toma que
+\(q = 1 - \mathrm{taza}_\mathrm{cruza}\).
+
+\chapter{Iteración 3: Integración con PyMOL e interfaz de
+usuario}\label{iteraciuxf3n-3-integraciuxf3n-con-pymol-e-interfaz-de-usuario-1}
+
+\section{Backlog}\label{backlog-2}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Diseño de la arquitectura con la interfaz gráfica de usuario.
+\item
+  Modelado de diseño: Actualización del diagrama de componentes.
+\item
+  Modelado de diseño: Actualización del diagrama de secuencias.
+\item
+  Actualización de las reglas de negocio.
+\item
+  Desarrollo de interfaz gráfica de usuario.
+\item
+  Integración con PyMOL como plugin.
+\item
+  Pruebas con casos de estudio.
+\end{enumerate}
+
+\section{Modelos de diseño}\label{modelos-de-diseuxf1o-2}
+
+\subsection{Diagrama de clases}\label{diagrama-de-clases-2}
+
+Figura \ref{clases-it3}.
+
+\subsubsection{Módulo \texttt{Bio}}\label{muxf3dulo-bio-1}
+
+Biopython (apartado \ref{biopython}) es un módulo de Python empleado en
+el tratamiento y procesamiento de informacíón especializada contenida en
+los archivos PDB.
+
+\subsubsection{Clase \texttt{Structure}}\label{clase-structure-1}
+
+Clase que modela a la estructura de una molécula, compuesta por
+\texttt{Model}.
+
+\subsubsection{Clase \texttt{Model}}\label{clase-model-1}
+
+Clase que modela un modelo, compuesto por \texttt{Chain}.
+
+\subsubsection{Clase \texttt{Chain}}\label{clase-chain-1}
+
+Clase que modela las cadenas de una molécula, compuesta por
+\texttt{Residue}.
+
+\subsubsection{Clase \texttt{Residue}}\label{clase-residue-1}
+
+Clase que modela los residuos de una molécula, compuesta por
+\texttt{Atom}.
+
+\subsubsection{Clase \texttt{Atom}}\label{clase-atom-1}
+
+Unidad mínima que modela los átomos en una molécula.
+
+\subsubsection{Clase \texttt{PDBparser}}\label{clase-pdbparser-2}
+
+Produce un objeto Structure, que puede ser usado para acceder a la
+información atómica del archivo PDB de manera conveniente.
+
+\subsubsection{Clase
+\texttt{DockingProblem}}\label{clase-dockingproblem-1}
+
+Es una clase abstracta que define el problema de acoplamiento y, tras la
+ejecución del algoritmo de predicción, su solución.
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[Atributo \texttt{ligand\_model}]
+Modelo del ligando.
+\item[Atributo \texttt{ligand\_chain}]
+Contiene la cadena del ligando.
+\item[Atributo \texttt{protein\_struct}]
+Contiene la estructura de la proteína.
+\item[Atributo \texttt{cavities\_chain}]
+Contiene las cadenas de las cavidades.
+\item[Método \texttt{load\_ligand}]
+Carga el ligando.
+\item[Método \texttt{load\_protein}]
+Carga la proteína.
+\item[Método \texttt{load\_cavities}]
+Carga las cavidades.
+\item[Método \texttt{encode}]
+Codifica el problema en un arreglo de longitud 6, se construye una
+\emph{ruleta} de selección para determinar la cavidad a probar en una
+solución propuesta. También se definen los límites superior e inferior
+de cada posición del arreglo.
+\item[Método \texttt{fitness}]
+Se encarga de calificar al complejo acoplado en función de cuánta
+energía libre resultante.
+\item[Método \texttt{estimate\_progress}]
+Devuelve el ratio del avance de la solución al problema de acoplamiento.
+\item[Método \texttt{solve}]
+Inicia la solución del problema.
+\end{description}
+
+\subsubsection{Clase \texttt{DockedPair}}\label{clase-dockedpair-1}
+
+Representa una posible solución al problema de acoplamiento. Contiene la
+información de un par acoplado.
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[Atributo \texttt{structure}]
+Estructura del complejo ligado.
+\item[Atributo \texttt{ligand}]
+Cadena del ligando.
+\item[Atributo \texttt{protein}]
+Cadena de la proteina.
+\item[Atributo \texttt{cavities}]
+Cadena de las cavidades de la proteína.
+\item[Método \texttt{decode}]
+Transforma el objeto \texttt{DockedPair} a la solución correspondiente
+al arreglo de 6 numeros reales dado.
+\item[Método \texttt{free\_energy}]
+Devuelve la energía libre del complejo acoplado.
+\end{description}
+
+\subsubsection{Clase \texttt{ALPSDocking}}\label{clase-alpsdocking-1}
+
+Implementación de la clase ALPS para el problema de acoplamiento.
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[Método \texttt{estimate\_progress}]
+Estima el avance del algoritmo.
+\item[Método \texttt{solve}]
+Inicia el proceso de solución.
+\item[Método \texttt{ALPS.setup}]
+Constructor de la clase ALPS, configura los parámetros con los que
+correrá el algoritmo, y con los que se iniciará cada capa.
+\end{description}
+
+\subsubsection{Clase \texttt{Chromosome}}\label{clase-chromosome-2}
+
+Los objetos \texttt{Chromosome} son los individuos solución; es la
+abstracción en un arreglo de las propuestas de solución al problema.
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[Atributo \texttt{birth}]
+Define en cuándo se creó el individuo.
+\item[Atributo \texttt{score}]
+Es la calificación otorgada al individuo.
+\item[Método \texttt{fitness}]
+Define la función con la cual asigna el score.
+\item[Método \texttt{mutate}]
+Define como muta el individuo.
+\end{description}
+
+\subsubsection{Clase \texttt{ALPS}}\label{clase-alps-2}
+
+ALPS es una clase abstracta. ALPS es el algoritmo genético que se
+dedicará a explorar el espacio de soluciones en busca de la mejor.
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[Atributo \texttt{pop\_size}]
+Es el tamaño de la población.
+\item[Atributo \texttt{tourn\_size}]
+Es el tamaño del torneo.
+\item[Atributo \texttt{mutate\_cycles}]
+Es el número de ciclos de mutación.
+\item[Atributo \texttt{preservar}]
+Son los individuos que se preservan en el elitismo (cuando aplica).
+\item[Atributo \texttt{reprod\_cycles}]
+Son los ciclos de reproducción.
+\item[Atributo \texttt{n\_parents}]
+Es en número de padres requerido para el método de cruza.
+\item[Atributo \texttt{max\_generations}]
+Es el límite de generaciones.
+\item[Atributo \texttt{generation}]
+Es el número de generación actual.
+\item[Atributo \texttt{limits}]
+Son los límites superior e inferior para los individuos.
+\item[Atributo \texttt{layers}]
+Son las capas del algoritmo.
+\item[Método \texttt{stop\_condition}]
+Describe la condición de paro para el algoritmo.
+\item[Método \texttt{crossover}]
+Define la cruza para dar a luz a un nuevo individuo.
+\item[Método \texttt{elitismo}]
+Es el método de selección del elitismo
+\item[Método \texttt{fitness}]
+Es el método que califica al individuo.
+\item[Método \texttt{start\_layers}]
+Inicializa las capas.
+\item[Método \texttt{join\_layers}]
+Envía la señal de join actual a los hilos.
+\item[Método \texttt{setup}]
+Establece los valores para el algoritmo genético.
+\end{description}
+
+\subsubsection{Clase \texttt{ALPSTest}}\label{clase-alpstest-1}
+
+Es una clase que implementa ALPS para una función de prueba.
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[Atributo \texttt{lower}]
+Límite inferior.
+\item[Atributo \texttt{upper}]
+Límite superior.
+\item[Método \texttt{decode}]
+Decodifica el cromosoma
+\item[Método \texttt{levi}]
+Establece como función fitness a la funcion Levi.
+\item[Método \texttt{easom}]
+Estabelce como función de fitness a la función Easom.
+\item[Método \texttt{rastrigin}]
+Establece como función fitness a la función Rastrigin.
+\item[Método \texttt{random\_fitness}]
+Le otorga un número random al fitness.
+\item[Método \texttt{run}]
+Método run de la clase.
+\item[Método \texttt{fitnesss}]
+Calcula el fitness del individuo.
+\end{description}
+
+\subsubsection{Clase \texttt{ALPSLayer}}\label{clase-alpslayer-2}
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[Atributo \texttt{name}]
+En el nombre del hilo sobre el que se ejecuta la capa.
+\item[Atributo \texttt{max\_age}]
+El límite superior de edad que puede tener un individuo en esa capa
+\item[Atributo \texttt{prev\_layer}]
+Es la capa anterior a la capa en la que se está trabajando.
+\item[Atributo \texttt{next\_layer}]
+Es la capa siguiente en la que se está trabajando.
+\item[Atributo \texttt{population}]
+Es la población de la capa.
+\item[Método \texttt{rand\_pop}]
+Genera población aleatoriamente y sólo se ocupa para la capa 0.
+\item[Método \texttt{redistribute}]
+Redistribuye la población en las capas según su edad.
+\item[Método \texttt{iterate}]
+Corre una iteración del algoritmo genético.
+\item[Método \texttt{reproduce}]
+Hace que reproduzca la población.
+\item[Método \texttt{mutate}]
+Hace que la población mute.
+\item[Atributo \texttt{run}]
+Inicia la ejecución del hilo de la capa.
+\end{description}
+
+\subsubsection{Clase \texttt{Thread}}\label{clase-thread-1}
+
+Clase de la librería estándar, es la implementación de un hilo en
+Python.
+
+\subsubsection{Clase \texttt{gmx}}\label{clase-gmx-1}
+
+Es una interfaz a la herramienta auxiliar GROMACS.
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[Atributo \texttt{protein\_file}]
+Es el archivo de la proteína.
+\item[Atributo \texttt{forcefield}]
+Es el campo de fuerza.
+\item[Atributo \texttt{ligand\_name}]
+El identificador del ligando.
+\item[Atributo \texttt{protein\_ligand\_box\_file}]
+Es el archivo del par acoplado.
+\item[Atributo \texttt{em\_file}]
+Es un archivo de configuración.
+\item[Atributo \texttt{files\_route}]
+La raiz del directorio de trabajo.
+\item[Atributo \texttt{docked\_files\_route}]
+La raiz de los archivos de acoplamiento.
+\item[Atributo \texttt{docked\_pair}]
+El par acoplado
+\item[Atributo \texttt{protein\_topology}]
+Archivo de topología que describe a la proteína.
+\item[Atributo \texttt{cmd\_hydrogens}]
+Comando que agrega los hidrógenos a una estructura PDB.
+\item[Atributo \texttt{cmd\_fitness}]
+Comando que devuelve el fitness.
+\item[Método \texttt{nspaces}]
+Función que agrega n espacios a una cadena.
+\item[Método \texttt{add\_molecule}]
+Agrega una molécula al sistema.
+\item[Método \texttt{generate\_protein\_topology}]
+Genera la topología de la proteína.
+\item[Método \texttt{add\_hydrogens}]
+Agrega hidrógenos a una estructura.
+\item[Método \texttt{calculate\_fitness}]
+Devuelve la energía libre del sistema.
+\end{description}
+
+\subsubsection{Clase \texttt{GUI}}\label{clase-gui}
+
+Es la clase que instanciará el software PyMOL, la cual se encargará de
+mandar señales a algunos módulos del sistema para que se ejecuten.
+Contiene varios widgets como \emph{labels}, \emph{texts}, \emph{buttons}
+y \emph{progress bar} característicos de Tkinter, hereda de la clase
+\texttt{Toplevel}, y se le pasa un parámetro \texttt{master.root}, el
+cual será la ventana principal de PyMOL, contiene un método para
+sincronizar el módulo de acoplamiento con la barra de progreso del
+sistema, ya que se correran en diferentes hilos, de esta manera se
+muestra cuánto ha avanzado el proceso de acoplamiento.
+
+\subsubsection{Clase \texttt{ALPSMain}}\label{clase-alpsmain}
+
+Es la clase que se correrá en un hilo por separado, al recibir la señal
+de la interfaz gráfica de usuario, únicamente se encargará de instanciar
+a la clase \texttt{ALPSDocking} y correr el método correspondiente para
+iniciar el acoplamiento, recibe la ruta absoluta de los archivos
+necesarios para acoplar, la ruta donde se escribirá el archivo de salida
+y el campo de fuerza que se emplea. También recibe la cola para
+sincronizar el proceso de acoplamiento con la barra de progreso de la
+interfaz gráfica.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/DiagramasUML/ClassDiagram/clases_tercerait.png}
+\caption{Diagrama de clases del sistema. \label{clases-it3}}
+\end{figure}
+
+\subsection{Diagramas de secuencia}\label{diagramas-de-secuencia-1}
+
+\subsubsection{Carga de moléculas}\label{carga-de-moluxe9culas-3}
+
+Actores: Usuario, PyMOL
+
+Descripción(Escenario):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  El usuario carga la ruta de los archivos necesarios para iniciar el
+  acoplamiento: archivo PDB de la proteína, archivo PDB del ligando,
+  archivo de topología del ligando y archivo PDB con las cavidades de la
+  proteína.
+\item
+  Al cargar los archivos se validarán y se habilitará el botón de
+  iniciar acoplamiento en caso de que sean válidos.
+\item
+  En caso de que no lo sean, la interfaz gráfica de usuario, mediante
+  PyMOL, mostrará un mensaje de error al usuario.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/DiagramasUML2/SD_Carga_ITER2.png}
+\caption{Diagrama de secuencias para el caso de uso de carga de
+moléculas.}
+\end{figure}
+
+\subsubsection{Acoplamiento}\label{acoplamiento-3}
+
+Actores: Usuario, GROMACS
+
+Descripción (Escenario):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  El usuario inicia el acoplamiento.
+\item
+  ALPSDocking instancía un objeto ALPS.
+\item
+  El objeto ALPS crea un número n de instancias del objeto ALPSLayer, el
+  número de instancias se obtiene del archivo config.
+\item
+  ALPSDocking instancia un objeto DockingProblem, el objeto ALPSDocking
+  hereda de ALPS y DockingProblem.
+\item
+  En el objeto DockingProblem se instanciará una clase PDBParser, la
+  cual se encuentra en BioPython.
+\item
+  El objeto DockingProblem inicia el preprocesamiento llamando a la
+  herramienta auxiliar GROMACS.
+\item
+  Para empezar el preprocesamiento, GROMACS crea una carpeta temporal
+  donde copiará todos los archivos precargados en el sistema, necesarios
+  para iniciar el algoritmo.
+\item
+  Una vez realizado el preprocesamiento se manda la señal a
+  DockingProblem, el cual se correrá en un hilo.
+\item
+  Al iniciar ALPSDocking, empezará a correr ALPS.
+\item
+  ALPS corre cada objeto ALPSLayer en un hilo.
+\item
+  Cada capa de ALPSLayer empieza el ciclo iterate.
+\item
+  En cada iteración corrida se realizará el proceso de cruzamiento, el
+  cual escogerá un número n de padres de la población existente.
+\item
+  Con los padres escogidos se tomarán parejas y se generarán dos hijos
+  por cada pareja.
+\item
+  Se empezará el calculo del fitness.
+\item
+  Para dicho proceso primero se tendrá que decodificar el cromosoma.
+\item
+  Para decodificarlo se creará una instancia de DockedPair, el cual
+  realizará la decodificación y guardará el resultado en un archivo PDB.
+\item
+  Teniendo dicho archivo PDB, mediante la clase estática GMX se
+  calculará la energía libre del complejo.
+\item
+  Esa energía se regresa a la función de score, la cual sumará la
+  energía calculada con el factor de score de la cavidad.
+\item
+  Aquí termina el proceso de cruzamiento.
+\item
+  El siguiente paso de la iteración será aplicar elitismo a la
+  población.
+\item
+  Una vez aplicado el elitismo se construirá la nueva generación de la
+  capa en que esté corriendo dicho proceso.
+\item
+  Al tener los nuevos individuos se mutarán de acuerdo a un factor de
+  probabilidad, el cual se especifica en el archivo config del sistema.
+\item
+  Se calculará el fitness de los individuos mutados.
+\item
+  Se redistribuirá la población de acuerdo a su edad, los individuos que
+  hayan pasado la edad máxima de alguna capa migrarán a la siguient
+  capa, a menos que estén en la última capa.
+\item
+  Se repite el proceso hasta que se haya llegado al número máximo de
+  generaciones.
+\item
+  Se asigna una propuesta de mejor individuo a la clase ALPS.
+\item
+  Al terminar el proceso se tendrá al mejor individuo en el atributo
+  best de la clase ALPS.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/DiagramasUML/SequenceDiagrams/SequenceDiagram_iteraciontres.png}
+\caption{Diagrama de secuencias del sistema.}
+\end{figure}
+
+\subsubsection{Visualización}\label{visualizaciuxf3n-3}
+
+Actores: Usuario, PyMOL
+
+Descripción(Escenario):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  El sistema devuelve el mensaje de que el acoplamiento fue exitoso.
+\item
+  El sistema devuelve la ruta del archivo PDB del par acoplado.
+\item
+  El usuario cierra el mensaje y puede visualizar el par acoplado
+  utilizando el visor de moléculas PyMOL.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/DiagramasUML3/SD_Vis.png}
+\caption{Diagrama de secuencias para el caso de uso de visualización.}
+\end{figure}
+
+\subsection{Diagrama de componentes}\label{diagrama-de-componentes-2}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Nombre del componente: DockingProblem
+\end{enumerate}
+
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Descripción: Son las clases DockingProblem, DockedPair y gmx. Son las
+  clases que se encargan de la parte Bioinformática de la solución
+  propuesta.
+\item
+  Puertos:
+
+  \begin{itemize}
+  \itemsep1pt\parskip0pt\parsep0pt
+  \item
+    Entrada de usuario: Los archivos que fueron elegidos por el usuario.
+  \item
+    Preprocesamiento de dinámica molecular: A partir de la información
+    obtenida del procesamiento se obtendrá información adicional de
+    dinámica molecular.
+  \item
+    Entrada de dinámica molecular.
+  \end{itemize}
+\item
+  Interfaces:
+
+  \begin{itemize}
+  \itemsep1pt\parskip0pt\parsep0pt
+  \item
+    Parseo de archivos de entrada: Se obtendrá la información más
+    relevante de los archivos de entrada mediante un procesamiento
+    usando PDBParser.
+  \item
+    Agregar hidrógenos: Mediante el programa externo GROMACS se van a
+    agregar hidrógenos que fueron pasados por alto en el archivo PDB.
+  \item
+    Generación de topología: El programa GROMACS generará la topología
+    necesaria para la solución.
+  \item
+    Preprocesamiento de dinámica molecular.
+  \item
+    Análisis de dinámica molecular.
+  \item
+    ALPSDocking: Interfaz entre DockingProblem y ALPS.
+  \end{itemize}
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Nombre del componente: ALPS
+\end{enumerate}
+
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Descripción: Son las clases ALPS, chromosome y ALPSLayer. Son la parte
+  de la solución que implementan el algoritmo ALPS.
+\item
+  Interfaces:
+
+  \begin{itemize}
+  \itemsep1pt\parskip0pt\parsep0pt
+  \item
+    Se conecta mediante ALPSDocking al componenete DockingProblem.
+  \end{itemize}
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Nombre del componente: PDBParser
+\end{enumerate}
+
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Descripción: Función de la librería biopython que extrae información
+  relevante de los archivos PDB de entrada. -Interfaces:
+
+  \begin{itemize}
+  \itemsep1pt\parskip0pt\parsep0pt
+  \item
+    Parseo de archivos de entrada: Se obtendrá la información más
+    relevante de los archivos de entrada mediante un procesamiento
+    usando PDBParser.
+  \end{itemize}
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Nombre del componente: GROMACS
+\end{enumerate}
+
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Descripción: Programa externo usado para funciones de Bioinformática.
+\item
+  Interfaces:
+
+  \begin{itemize}
+  \itemsep1pt\parskip0pt\parsep0pt
+  \item
+    Agregar hidrógenos: Mediante el programa externo GROMACS se van a
+    agregar hidrógenos que fueron pasados por alto en el archivo PDB.
+  \item
+    Generación de topología: El programa GROMACS generará la topología
+    necesaria para la solución.
+  \item
+    Preprocesamiento de dinámica molecular.
+  \item
+    Análisis de dinámica molecular.
+  \end{itemize}
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{4}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Nombre del componente: ALPSDocking
+\end{enumerate}
+
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Descripción: Es el componente que une a DockingProblem con ALPS.
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{5}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Nombre del componente: PyMOL
+\end{enumerate}
+
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Descripción: Es visor molecular de código abierto, desarrollado en
+  pyton usada, en este caso, como interfaz gráfica para el usuario.
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{6}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Nombre del componente: GUI
+\end{enumerate}
+
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Descripción: Integrada por las clases GUI y ALPSMain, es el componente
+  encargado de conectar el sistema con la interfaz gráfica para el
+  usuario.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/DiagramasUML3/ComponentDiagram1.png}
+\caption{Diagrama de componentes del sistema.}
+\end{figure}
+
+\section{Pruebas}\label{pruebas-3}
+
+Para probar la versión final del proyecto se utilizaron casos de estudio
+conocidos y publicados por expertos en el área. Se ejecutó el algoritmo
+10 veces y se tomó el promedio de las ejecuciones para cada uno los
+casos con una misma configuración del algoritmo, como se especifica en
+el apartado \vref{notas-de-implementaciuxf3n-2}.
+
+\subsection{Tripsina en complejo con inhibidor
+(3PTB)}\label{tripsina-en-complejo-con-inhibidor-3ptb}
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[Tripsina]
+La tripsina es una enzima peptidasa que rompe enlaces peptídicos de las
+proteínas mediante hidrólisis para formar péptidos de menor tamaño y
+aminoácidos. Se produce en el páncreas y se secreta en el duodeno, donde
+es esencial para la digestión. La activación excesiva de la tripsina
+puede dar lugar a una serie de acontencimientos que causan autodigestión
+pancreatíca, lo que resulta en pancreatitis.
+\item[Benzamidina]
+La benzamidina es un inhibidor reversible de la tripsina, y también es
+usado como ligando en la cristalografía de proteínas para evitar la
+degradación de la proteína de interés.
+\end{description}
+
+El par acoplado se puede observar en la figura \ref{rslt-3ptb}. Las
+líneas rosas son la proteína y también se puede observar dos estructuras
+con un anillo de benceno. La estructura de color violeta es el ligando
+del complejo 3PTB (identficador del PDB (apartado \vref{pdb}); la
+estructura de color verde es la posición de ligando propuesto por
+nuestro sistema. Al calcular el valor RMSD (raíz de la desviación media
+al cuadrado, métrica estadística de desviación) del par acoplado
+resultante con el complejo 3PTB se obtuvo un valor de 0.005, se puede
+ver en la figura \ref{rms-3ptb})); la estructura de color verde es la
+posición de ligando propuesto por nuestro sistema. Al calcular el valor
+RMSD (raíz de la desviación media al cuadrado, métrica estadística de
+desviación) del par acoplado resultante con el complejo 3PTB se obtuvo
+un valor de 0.005, se puede ver en la figura \ref{rms-3ptb}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/casoestudio_3ptb_rmsd.png}
+\caption{Valor RMS calculado con PyMOL.\label{rms-3ptb}}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/casoestudio_3ptb.png}
+\caption{Resultado del caso de prueba 3PTB.\label{rslt-3ptb}}
+\end{figure}
+
+En la figura \ref{plot-3ptb} se aprecia el resultado del promedio de 10
+ejecuciones del algoritmo, con un máximo de 25 generaciones cada una. Se
+puede ver como va evolucionando el mejor individuo de la población,
+hasta converger en la generación 21, donde deja de evolucionar.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/grafica3ptb.png}
+\caption{Gráfica de convergencia para el caso de prueba
+3PTB.\label{plot-3ptb}}
+\end{figure}
+
+\subsection{Transferasa con riboflavina
+(1NB9)}\label{transferasa-con-riboflavina-1nb9}
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[Transferasa]
+Una transferasa es una enzima que cataliza la transferencia de un grupo
+funcional, por ejemplo un metilo o un grupo fosfato, de una molécula
+donadora a otra aceptora.
+\item[Riboflavina]
+La riboflavina es una vitamina B. Se puede encontrar en ciertos
+alimentos como la leche, la carne, los huevos, las nueces, la harina
+enriquecida y las verduras de color verde. La riboflavina es utilizada
+para la prevención de bajos niveles de riboflavina (deficiencia de
+riboflavina), para el cáncer cervical y los dolores de cabeza de
+migraña.
+\end{description}
+
+En la figura \ref{plot-1nb9} se puede ver la evolución del mejor
+individuo a lo largo de 20 generaciones, alrededor de la generación 13,
+se llega al resultado deseado, ya que converge llegando a la estructura
+que ocurre en la naturaleza.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/grafica1nb9.png}
+\caption{Gráfica de convergencia para el caso de prueba
+1NB9.\label{plot-1nb9}}
+\end{figure}
+
+\subsection{Ciclooxigenasa con ibuprofeno
+(4PH9)}\label{ciclooxigenasa-con-ibuprofeno-4ph9}
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[Ciclooxigenasa]
+La Ciclooxigenasa (COX) o prostaglandina-endoperóxido sintasa, es una
+enzima que permite al organismo producir unas sustancias llamadas
+prostaglandinas a partir del ácido araquidónico. Tiene como función
+mediar en los procesos de inflamación y en la señalización por
+prostanoides. La COX-2 se expresa tras inducción inflamatoria, aunque es
+constitutiva en SNC y riñón.
+\item[Ibuprofeno]
+El ibuprofeno es un antiinflamatorio no esteroideo (AINE), utilizado
+frecuentemente como antipirético y para el alivio sintomático del dolor
+de cabeza (cefalea), dolor dental (odontalgia), dolor muscular o
+mialgia, molestias de la menstruación (dismenorrea), dolor neurológico
+de carácter leve y dolor postquirúrgico. También se usa para tratar
+cuadros inflamatorios, como los que se presentan en artritis, artritis
+reumatoide (AR) y artritis gotosa.
+\end{description}
+
+El algoritmo llegó al resultado deseado para este caso de prueba en
+ejecuciones de 25 generaciones, como se puede ver en la figura
+\ref{plot-4ph9}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/grafica4ph9.png}
+\caption{Gráfica de convergencia para el caso de prueba
+4PH9.\label{plot-4ph9}}
+\end{figure}
+
+\subsection{Proteasa del VIH en complejo con inhibidor
+(1EC3)}\label{proteasa-del-vih-en-complejo-con-inhibidor-1ec3}
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[Proteasa]
+Una proteasa es cualquier enzima que comienza el catabolismo por
+hidrólisis de los enlaces péptidos que unen a los aminoácidos en una
+cadena. Algunos viruses expresan su genoma completo en una proteína y
+usan una proteasa para unirla a unidades funcionales del huésped.
+\item[Inhibidor]
+Un inhibidor de enzimas es una molécula que se une a una enzima y
+decrementa su actividad. Como esta acción puede matar un patógeno o
+corregir un desequilibrio metabólico, muchas drogas son inhibidores.
+\end{description}
+
+El par acoplado devuelto por el sistema se observa en color verde en la
+figura \ref{rslt-1ec3}, junto con el resultado esperado del complejo
+1EC3, en color morado. Es claro que el sistema para este caso no arrojó
+el resultado ideal. Esto se puede atribuir al hecho de que el ligando es
+muy largo y ocupa el espacio de dos cavidades. Aunque es un caso
+previsible, el sistema no considera esta posibilidad y requiere un
+análisis manual previo de las cavidades proveidas.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/casoestudio_1ec3.png}
+\caption{Resultado del caso de prueba 1EC3.\label{rslt-1ec3}}
+\end{figure}
+
+\section{Notas de implementación}\label{notas-de-implementaciuxf3n-2}
+
+\subsection{Adecuación del algoritmo al
+problema}\label{adecuaciuxf3n-del-algoritmo-al-problema}
+
+De acuerdo a la aproximación dada al problema de acoplamiento (apartado
+apartado \vref{notas-de-implementaciuxf3n}), se fijaron los parámetros
+del algoritmo genético (apartado \vref{notas-de-implementaciuxf3n-1}) de
+la manera que se encontró óptima durante las pruebas. Los valores de
+cada parámetro modificado son como sigue.
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[\(\mu\)]
+35.
+\item[\(\mathrm{tasa}_\mathrm{muta}\)]
+0.1.
+\item[\(\mathrm{tasa}_\mathrm{cruza}\)]
+0.8.
+\item[\(\mathrm{reemp}\)]
+\(\lambda + \mu\).
+\item[\(\mathrm{cruza}\)]
+Cruza en un punto (apartado \vref{cruza}).
+\item[\(\mathrm{gen}_\mathrm{max}\)]
+25.
+\item[\(n_\mathrm{capas}\)]
+4.
+\item[\(\mathrm{esq}_\mathrm{edad}\)]
+Fibonacci.
+\end{description}
+
+\subsection{Detalles técnicos}\label{detalles-tuxe9cnicos}
+
+Como se ha mencionado desde el apartado \vref{vista-general}, el sistema
+realiza la evaluación de propuestas de solución a través de la
+herramienta auxiliar GROMACS. Por ello se hace uso intensivo de
+operaciones de entrada y salida para comunicarse con dicha herramienta.
+Se trabaja en el directorio temporal del sistema operativo, que puede
+ser modificado facilmente por el usuario. Se recomienda encarecidamente
+considerar el uso de un disco virtual en memoria RAM, como
+\texttt{tmpfs} en Linux/GNU o su equivalente; se aseguró que existen y
+funcionan alternativas para plataformas Windows y OS X.
+
+El sistema se distribuirá como un archivo \emph{zip}, el cual contiene
+los archivos de código fuente, así como ciertos archivos necesarios para
+el correcto funcionamiento del mismo. Dicho archivo se instalará como un
+plugin, haciendo uso de la herramienta auxiliar PyMOL. Los archivos
+necesarios son los siguientes:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Archivo \texttt{em.mdp}: Archivo de configuración que utilizará la
+  herramienta auxiliar GROMACS, necesario para el cálculo de la energía
+  libre.
+\item
+  Carpeta \texttt{gromos54a7\_atb\_pd}: Carpeta que contiene los
+  archivos necesarios para hacer uso del campo de fuerza
+  \texttt{gromos54a7} modificado que se necesita para calcular la
+  energía al hacer uso de ligandos obtenidos de la herramienta auxiliar
+  ATB (apartado \vref{atb}). 
+\item
+  Archivo \texttt{elements.dat}: Archivo necesario para hacer uso del
+  campo de fuerza \texttt{gromos54a7\_atb\_pd}.
+\item
+  Archivo \texttt{residuetypes.dat}: Archivo necesario para hacer uso
+  del campo de fuerza \texttt{gromos54a7\_atb\_pd}.
+\item
+  Archivo \texttt{specbond.dat}: Archivo necesario para hacer uso del
+  campo de fuerza \texttt{gromos54a7\_atb\_pd}.
+\item
+  Archivo \texttt{xlateat.dat}: Archivo necesario para hacer uso del
+  campo de fuerza \texttt{gromos54a7\_atb\_pd}.
+\end{enumerate}
+
+\part{Cierre}
+
+\chapter{Implementación alternativa: Búsqueda
+libre}\label{implementaciuxf3n-alternativa-buxfasqueda-libre}
+
+El sistema presentado, como se detalla en el apartado
+\vref{iteraciuxf3n-1-generaciuxf3n-de-predicciones-de-acoplamiento-1},
+recibe como entrada un archivo que describe un conjunto de cavidades a
+explorar con el formato que provee la herramienta auxiliar LISE
+(apartado \vref{lise}).
+
+Para liberar la dependencia del archivo de cavidades, es factible
+extender el espacio de búsqueda de manera que el ligando explore la
+mayor parte del espacio tridimensional cercano a la proteína, sin
+necesidad de conocer \emph{a priori} la ubicación de las cavidades.
+Además de eliminar la dependencia de una entidad externa como es el
+servidor donde se aloja LISE, esto ahorraría el tiempo de espera del
+procesamiento de esta herramienta.
+
+A modo de prueba de concepto se implementó tal versión alternativa del
+sistema. Para obtener una solución adecuada, dado el considerablemente
+mayor tamaño del espacio de búsqueda en este esquema, es claro que se
+requiere más tiempo de cómputo. Para esta aproximación es
+particularmente importante que el sistema trabaje en un sistema de
+archivos en memoria como se sugiere en el apartado
+\vref{detalles-tuxe9cnicos}. Algunos de los parámetros del algoritmo
+genético se tienen que cambiar respecto a los propuestos para un esquema
+de búsqueda acotada (apartado \vref{notas-de-implementaciuxf3n-2}). Los
+cambios realizados son los que siguen.
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[\(\mathrm{gen}_\mathrm{max}\)]
+250.
+\item[\(n_\mathrm{capas}\)]
+10.
+\item[\(\mathrm{esq}_\mathrm{edad}\)]
+Polinomial (apartado \vref{esquemas-de-edad}).
+\end{description}
+
+En la figura \ref{plot-libre} se puede ver la evolución del mejor
+individuo a lo largo de 250 generaciones. En la generación 113 parece
+estancarse en un óptimo local, pero en realidad vuelve a mejorar
+ligeramente en la 204. Sin embargo, el límite en la búsqueda de
+soluciones no basta para encontrar el resultado deseado, dibujado en
+color verde en la gráfica. Cabe mencionar que el tiempo de ejecución del
+algoritmo para esta prueba fue mayor a cinco horas.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{img/pruebas/busqlibre_3ptb.jpg}
+\caption{Gráfica de convergencia para el caso de prueba 3PTB con un
+esquema de búsqueda libre.\label{plot-libre}}
+\end{figure}
+
+\chapter{Trabajo a futuro}\label{trabajo-a-futuro}
+
+\section{Validación de la implementación con búsqueda
+libre}\label{validaciuxf3n-de-la-implementaciuxf3n-con-buxfasqueda-libre}
+
+En el apartado \vref{implementaciuxf3n-alternativa-buxfasqueda-libre} se
+presenta una implementación alternativa que no restringe la búsqueda a
+un conjunto de cavidades dadas y en su lugar explora todo el espacio de
+soluciones. Debido a que éste no era el enfoque original del proyecto,
+esta implementación se realizó como prueba de concepto y no está
+refinada, ni se consiguió llegar al resultado esperado en el único caso
+probado.
+
+Se sugiere ajustar los parámetros del algoritmo genético (apartados
+\vref{implementaciuxf3n-alternativa-buxfasqueda-libre} y
+\vref{notas-de-implementaciuxf3n-1}) y, posteriormente, verificar la
+validez de los resultados entregados por el sistema, así como definir si
+en general los tiempos de cálculo son aceptables. También puede ser
+necesario revisar la función objetivo como se sugiere en el apartado
+\vref{optimizaciuxf3n-de-la-funciuxf3n-objetivo}.
+
+\section{Redescubrimiento de
+cavidades}\label{redescubrimiento-de-cavidades}
+
+Durante la etapa de pruebas destacó un caso (apartado
+\vref{proteasa-del-vih-en-complejo-con-inhibidor-1ec3}) en que el
+sistema no fue capaz de encontrar el acoplamiento esperado. Para éste y
+posiblemente otros problemas de acoplamiento, las cavidades
+identificadas por la herramienta auxiliar LISE no puedan ser las
+suficientes para resolver el problema. Por lo tanto, alternativamente a
+la sugerencia en el apartado
+\vref{validaciuxf3n-de-la-implementaciuxf3n-con-buxfasqueda-libre}), se
+recomienda adaptar el sistema para que pueda reconocer nuevas posibles
+cavidades de acuerdo al tamaño del ligando.
+
+Se propone el siguiente algoritmo para la búsqueda de cavidades
+adicionales en casos como el antes mencionado.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  \emph{Trazar} todas las rectas posibles uniendo las cavidades.
+\item
+  Detectar si hay paso libre entre ellas, i.e.~no hay ningún átomo a una
+  distancia por definir de la recta.
+
+  \begin{itemize}
+  \itemsep1pt\parskip0pt\parsep0pt
+  \item
+    Si hay paso libre, añadir una cavidad sobre la recta que las une,
+    exactamente a la distancia media. Su puntuación será el promedio de
+    las dos cavidades y su ocupancia tendría que ser definida por el
+    algoritmo.
+  \end{itemize}
+\item
+  Volver al paso 1 hasta que se tenga el número de cavidades deseado.
+\end{enumerate}
+
+\section{Modos normales}\label{modos-normales}
+
+Los modos normales son patrones de movimiento libre en una molécula de
+la que se deriva la mayoría de sus variaciones naturales. La obtención y
+análisis de estos estados aumentaría bastante el espacio de búsqueda del
+algoritmo. Pero devolvería una conformación mucho más cercana a la que
+ocurre en la naturaleza. Por lo tanto se considera importante agregar
+dicho cambio al proyecto en un futuro.
+
+\section{Optimización de la función
+objetivo}\label{optimizaciuxf3n-de-la-funciuxf3n-objetivo}
+
+La función objetivo propuesta le da el mayor peso a la energía libre
+devuelta por la herramienta auxiliar GROMACS. Pero como se vio
+anteriormente (apartado \vref{funciuxf3n-objetivo}) se le agrega un
+término para considerar también la distancia al centro de la cavidad
+elegida. Este término adicional puede ser modificado o reemplazado con
+consideraciones adicionales sobre la física del problema como
+hidrofobicidad para llevar a una aproximación más cercana a la
+naturaleza.
+
+\chapter{Conclusiones}\label{conclusiones}
+
+El presente trabajo muestra el resultado de combinar las ramas de
+Biología y Química con la Ingeniería en Sistemas Computacionales. Al
+hacer una abstracción de un problema muy estudiado en la Biología como
+lo es el acoplamiento molecular es posible modelar una solución haciendo
+uso de sistemas computacionales. Se incorporó conocimiento de diversas
+ramas entre las que destacan el Cómputo Evolutivo, Sistemas Operativos,
+Cómputo Paralelo, Gráficos por Computadora y Bioinformática se ha dado
+una solución eficiente a dicho problema. Esto se sostiene en los
+resultados de pruebas sobre los casos de estudio, a los cuales el
+sistema dio soluciones cercanas a las esperadas.
+
+El algoritmo implementado muestra una rápida convergencia para los casos
+probados, y, además, devuelve una solución consistente en las diferentes
+ejecuciones, gracias a la exhastiva búsqueda lográda con los métodos que
+se expusieron anteriormente (apartado
+\vref{notas-de-implementaciuxf3n}). Se considera que es una aportación
+valiosa sobre la que seguramente se podrá seguir trabajando gracias al
+diseño modular y escalable, aunado a la accesibilidad de la plataforma
+elegida, Python.
+
+\chapter*{Glosario de términos}
+
+\begin{description}
+\itemsep1pt\parskip0pt\parsep0pt
+\item[Acoplamiento]
+Método que predice la conformación preferida de una molécula, al estar
+unida a otra, con el fin de formar un complejo estable.
+\item[Bioinformática]
+Es la aplicación de tecnologías computacionales a la gestión y análisis
+de datos biológicos.
+\item[Canónico]
+Indica que algo es natural, como debe ser e independiente de elecciones
+arbitrarias, que es absoluto y no relativo a un observador, que es
+intrínseco y no depende de un sistema de referencia o de un sistema de
+coordenadas, que pertenece a la estructura propia de lo que estudiamos.
+\item[Capa]
+En el modelo paralelo de algoritmos genéticos \emph{maestro-esclavo}
+{[}30{]}, es cada uno de los procesos esclavos para el algoritmo
+implementado ALPS.
+\item[Catalizador]
+Sustancia que aumenta la velocidad de una reacción química.
+\item[Cluster]
+En física y química, hace referencia a las agrupaciones pequeñas de
+átomos.
+\item[Convergencia]
+Propiedad de dos o más cosas que confluyen en un mismo punto.
+\item[Cuántico]
+Descripción del estado físico que en un momento dado tiene un sistema
+físico en el marco de la mecánica cuántica.
+\item[Estocástico]
+Es aquel cuyo comportamiento es no determinista, en la medida que el
+subsiguiente estado del sistema está determinado tanto por las acciones
+predecibles del proceso como por elementos aleatorios.
+\item[Heurística]
+Es un algoritmo que abandona uno o ambos objetivos; por ejemplo,
+normalmente encuentran buenas soluciones, aunque no hay pruebas de que
+la solución no pueda ser arbitrariamente errónea en algunos casos; o se
+ejecuta razonablemente rápido, aunque no existe tampoco prueba de que
+siempre será así.
+\item[Inhibidor]
+Son moléculas que se unen a enzimas y disminuyen su actividad.
+\item[Ligando]
+Es una sustancia (usualmente una molécula pequeña) que forma un complejo
+con una biomolécula. En un sentido más estricto, es una molécula que
+envía una señal al unirse al centro activo de una proteína.
+\item[Proteína]
+Son biomoléculas formadas por cadenas lineales de aminoácidos.
+\item[Recocido]
+Tratamiento térmico de cuya finalidad es el ablandamiento, la
+recuperación de la estructura o la eliminación de tensiones internas.
+\end{description}
+
+\chapter*{Referencias}
+
+{[}1{]}J. Cohen, ``Bioinformatics---An Introduction for Computer
+Scientists,'' \emph{ACM Computing Surveys}, vol. 36, no. 2, p. 122--158,
+Jun. 2004.
+
+{[}2{]}``Proteínas.'' {[}Online{]}. Available:
+\url{http://laguna.fmedic.unam.mx/~3dmolvis/proteina/}. {[}Accessed:
+10-Oct-2015{]}.
+
+{[}3{]}A. Tramontano, \emph{Protein Structure Prediction, Concepts and
+Applications}, 2nd ed. Weinheim, Germany: Wiley-VCH, 2006.
+
+{[}4{]}L. Pauling, R. B. Corey, and H. R. Branson, ``The Structure of
+Proteins: Two Hydrogen-Bonded Helical Configurations of the Polypeptide
+Chain,'' \emph{ACM Computing Surveys}, vol. 36, no. 2, p. 122--158, Feb.
+1951.
+
+{[}5{]}M. L. Teodoro, G. N. Philips, and L. E. Kavraki, ``Molecular
+docking: A problem with thousands of degrees of freedom,'' \emph{IEEE
+International Conference on Robotics and Automation}, vol. 8, no. 1, pp.
+960--966, 2001.
+
+{[}6{]}M. J. Sternberg, \emph{Protein Structure Prediction : A Practical
+Approach:} 1st ed. London, U.K.: Oxford, 1997.
+
+{[}7{]}C. Leach, \emph{Molecular Modelling, Principles and
+Applications}, 2nd ed. Harlow, U.K.: Pearson Education, 2001.
+
+{[}8{]}H. Berman, J. Westbrook, Z. Feng, G. Gilliland, T. Bhat, H.
+Weissig, I. Shindyalov, and P. Bourne, ``The Protein Data Bank,''
+\emph{Nucleic Acids Research}, no. 28, pp. 235--242, 2000.
+
+{[}9{]}``PyMOL.'' {[}Online{]}. Available:
+\url{http://www.pymol.org/pymol}. {[}Accessed: 2016{]}.
+
+{[}10{]}P. Szilárd, M. J. Abraham, C. Kutzner, B. Hess, and E. Lindahl,
+``Tackling Exascale Software Challenges in Molecular Dynamics
+Simulations with GROMACS,'' presented at the International Conference on
+Exascale Applications and Software, Stockholm, Sweden, 2015, pp. 3--27.
+
+{[}11{]}``Topology Files.'' {[}Online{]}. Available:
+\url{http://manual.gromacs.org/online/gettind_started.html}.
+{[}Accessed: 10-14-2015{]}.
+
+{[}12{]}P. Cock, T. Antao, J. Chang, B. Bradman, C. Cox, A. Dalke, I.
+Friedberg, T. Hamelryck, F. Kauff, B. Wilczynski, and M. Hoon,
+``Biopython: freely available Python tools for computational molecular
+biology and bioinformatics.'' 2009.
+
+{[}13{]}Z.-R. Xie and M.-J. Hwang, ``Ligand Binding Site Prediction
+Using Ligand Interacting and Binding Site-Enriched Protein Triangles,''
+\emph{Bioinformatics}, vol. 28, pp. 1579--1585, Apr. 2012.
+
+{[}14{]}``About ATB.'' {[}Online{]}. Available:
+\url{https://atb.uq.edu.au/index.py?tab=about}. {[}Accessed: 2016{]}.
+
+{[}15{]}``The Truly Staggering Cost Of Inventing New Drugs.''
+{[}Online{]}. Available:
+\url{http://www.forbes.com/sites/matthewherper/2012/02/10/the-truly-staggering-cost-of-inventing-new-drugs}.
+{[}Accessed: 08-Jun-2015{]}.
+
+{[}16{]}``Rational drug design.'' {[}Online{]}. Available:
+\url{http://www.sciencedirect.com/science/article/pii/S0014299909008784}.
+{[}Accessed: 08-Jun-2015{]}.
+
+{[}17{]}``CAPRI.'' {[}Online{]}. Available:
+\url{http://www.ncbi.nlm.nih.gov/pubmed/12784359}. {[}Accessed:
+18-Nov-2015{]}.
+
+{[}18{]}C. Bajaj, R. Chowdhury, and V. Siddavanahalli, ``F2Dock: fast
+Fourier protein-protein docking,'' in \emph{IEEE/ACM. Trans. Comput.
+Biol. Bioinform.}, 2011, vol. 8, no. 1, pp. 45--58.
+
+{[}19{]}T. Geppert, E. Proschak, and G. Schneider, ``Protein-protein
+docking by shape-complementarity and property matching,'' in
+\emph{Journal of Computational Chemistry}, 2010, vol. 31, no. 9, pp.
+1919--1928.
+
+{[}20{]}G. M. Morris, D. S. Goodsell, R. S. Halliday, R. Huey, W. E.
+Hart, R. K. Belew, and A. J. Olson, ``Automated Docking Using a
+Lamarckian Genetic Algorithm and an Empirical Binding Free Energy
+Function,'' \emph{Journal of Computational Chemistry}, vol. 19, no. 4,
+p. 1639--1662, Nov. 1998.
+
+{[}21{]}J. E. Baker, \emph{Genetic Algorithms and their Applications:
+Proceedings of the First International Conference on Genetic
+Algorithms}. 1985, pp. 101--111.
+
+{[}22{]}J. Arranz de la Penia and A. Parra Tuyol, ``Algoritmos
+Geneticos,'' 2007.
+
+{[}23{]}D. E. Goldberg and K. Deb, ``A Comparative Analysis of Selection
+Schemes Used in Genetic Algorithms,'' 1991.
+
+{[}24{]}G. S. Hornby, ``The Age-Layered Population Structure (ALPS)
+Evolutionary Algorithm,'' Jul. 2009.
+
+{[}25{]}J. I. Garzon, J. R. Lopéz-Blanco, C. Pons, J. Kovacs, R.
+Abagyan, J. Fernandez-Recio, and P. Chancon, ``FRODOCK: a new approach
+for fast rotational protein--protein docking,'' \emph{Structural
+bioinformatics}, vol. 25, no. 19, pp. 2544--2551, Jul. 2009.
+
+{[}26{]}K. Kendall and J. Kendall, \emph{Systems analysis and design}.
+Upper Saddle River, N.J., U.S.: Pearson Prentice Hall, 2011.
+
+{[}27{]}``Protein Data Bank Contents Guide.'' {[}Online{]}. Available:
+\url{http://www.wwpdb.org/documentation/file-format-content/format33/v3.3.html}.
+{[}Accessed: 23-Nov-2015{]}.
+
+{[}28{]}``easom.'' {[}Online{]}. Available:
+\url{http://www.sfu.ca/~ssurjano/easom.html}. {[}Accessed:
+20-Jan-2015{]}.
+
+{[}29{]}``Rastrigin.'' {[}Online{]}. Available:
+\url{http://www.sfu.ca/~ssurjano/rastr.html}. {[}Accessed:
+20-Jan-2015{]}.
+
+{[}30{]}G. Luque and E. Alba, \emph{Parallel Genetic Algorithms}. Berlin
+Heidelberg, Germany: Springer-Verlag, 2011.
+
+
+\end{document}

@@ -1,19 +1,19 @@
-% Sistema de acoplamiento molecular
-% D. Espinosa \and J.A. Fernández \and I.A. Almanza \and J.L. Rosas \and R. Palma
-% Escuela Superior de Cómputo I.P.N., Mexico City, Mexico
-
+% A Parallel Evolutionary Approach to the Molecular Docking Problem
+% Daniel Espinosa, Jesus Fernández, Inés A. Almanza, Jorge L. Rosas, Rosaura Palma
 
 # Introduction
 The molecular docking of drug to protein structures is a key step in the rational approach to drug development. When binding certain small ligands to some larger biomolecule great physiological changes occur; the bound conformation shows a complementarity in energy and geometry [[@teodoro01]]. The molecular docking problem is defined as the process of searching ligands that bind to a protein in a geometrically and energetically acceptable way to both molecules. It has been formulated as an energy optimization problem through the posible ligand-protein confromations.
 
 Specialized docking prediction algorithms can be used to face this problem. Any such algorithm would focus on finding the protein-ligand bound conformation with a minimum free energy, and do so in a computable time. This is relevant given the nature of the experiment; there is an infinity of posible docked conformations.
+
 The first molecular docking prediction systems used the Fast Fourier Transform to achieve an efficient representation to the search space [[@bajaj11]]. More recently, other systems have employed biochemical knowledge of the docking process to assess the predictions; these systems include representations of the molecules' shape and physiochemical information [[@geppert10]].
 
-In the present day molecular docking is usually approached as an optimization problem. Parting from the molecular structure of two biomolecules, the protein and the ligand, the most stable bound conformation is to be found. This implies that its free energy is miminum. So an intuitive heuristic naturally presents to find such conformation.
+In the present day, molecular docking is usually approached as an optimization problem. Parting from the molecular structure of two biomolecules, the protein and the ligand, the most stable bound conformation is to be found. This implies that its free energy is miminum. So an intuitive heuristic naturally presents to find such conformation.
 
 Then it is firstly required a scoring function that can highly selectively discriminate valid from invalid conformations, according to their total free energy. On the other hand an exploratory algorithm is required to robust and efficiently obtain the global minimization of such scoring function. It's important to remark that for the molecular docking problem it's particularly important to find the global optimum.
 
-The presented work aims to propose a solution to the docking problem from an approach in which both the protein and the ligand are considered rigid. This case presents in the organism, for example, in transport protein or neurotransmitters [[@klotz74]]. The project is a software to predict the ligand to protein molecular docking, considering geometrical and energetical restrictions through the use of evolutionary and parallelizing techniques.
+The presented work aims to propose a solution to the docking problem from an approach in which both the protein and the ligand are considered rigid. This case appears in the organism, for example, in transport protein or neurotransmitters [[@klotz74]]. The project is a software to predict the ligand to protein molecular docking, considering geometrical and energetical restrictions through the use of evolutionary and parallelization techniques.
+
 
 
 # Methodology
@@ -22,11 +22,11 @@ The proposed solution consists in a modular multiplatform system implemented in 
 ## Docking problem representation
 The molecular docking problem is commonlly seen as an exploratory optimization problem in a five dimensional real-valued space. Three of the variables correspond to the traslation of a molecule in respect of the other, while the remaining two represent the relative rotation of the molecules in respect to a reference. [[@garzon09]]
 
-The system recieves as a descricption of the problem the atomic structures of the molecules to be docked, along with a topology file required by the auxiliary tool GROMACS to compute the free energy.
+The system recieves as a descricption of the problem the atomic structures of the molecules to be docked, along with a topology file required by the GROMACS to compute the free energy.
 
-The problem is encoded then as a five-value floating precision array, as mentioned before. A typical Python installation uses floating precision of 53 bits, which would give a total of $(2^{53})^6 \approx 5.34 \cdot 10^{95} \approx ^1/_{20000} \textrm{gogol} $ posible combinations. This high precision permits to explore practically all of the search space, and makes evident the impossiblility to exhaustively search for the best solution.
+The problem is encoded then as a five-value floating precision array, as mentioned before. A typical Python installation uses floating precision of 53 bits, which would give a total of $(2^{53})^6 \approx 5.34 \cdot 10^{95}$ posible combinations. This high precision permits to explore practically all of the search space, and makes evident the impossiblility to exhaustively search for the best solution since the amount of them approaches a gogol.
 
-On the other hand, the scoring function to be minimized is the potential energy in the proposed state, as mentioned earlier, given that the bound conformation with a minimum energy is the one that appears in nature. This energy is obtained by generating the atomic structure corresponding to the proposed conformation and then perform the potential energy calculation with pipe IPC to GROMACS executables.
+On the other hand, the scoring function to be minimized is the potential energy in the proposed state, as mentioned earlier, given that the bound conformation with a minimum energy is the one that appears in nature. This energy is obtained by generating the atomic structure corresponding to the proposed conformation and then perform the potential energy calculation with pipe IPC to GROMACS binaries.
 
 
 ## Optimization algorithm: ALPS GA
@@ -51,36 +51,45 @@ $\mathrm{iter}_\textrm{max}$
   ~ Iteration hard limit for the algorithm.
 
 $n_{layers}$
-  $ Number of ALPS layers to be parallelly executed.
+  ~ Number of ALPS layers to be parallelly executed.
 
-### Selection
+### Selection.
 The selection method used is thee tournament selection, selected due to its low computational complexity and the ease to adjust the selecting pressure or elitism by simply varying the tournament size. A varying pressure is used in each layer to generate greater variety in the first layers and a more elitist selection as approaching to the last one.
 
-From the literature ([[@goldberg91]]), once the best possible solution exists in the population of a GA with tournament selection, a method for calculating the takeover time exists. This is the number of iterations needed for the best solution to take over the entire population, i.e. the population consists solely of clones of the best individual. So, the variable pression is achieved by proposing a desired takeover time as follows.
+From the literature [[@goldberg91]], once the best possible solution exists in the population of a GA with tournament selection, a method for calculating the takeover time is known. This is the number of iterations needed for the best solution to take over the entire population, i.e. the population consists solely of clones of this best individual.
 
-$$t_\mathit{takeover} = \frac{\mathrm{iter}_\mathrm{max}}{\mathrm{age}_\mathrm{max}}^2$$
+$$t_\mathrm{takeover} = \frac{1}{\ln n_\mathrm{tourn}} (\ln \mu + \ln (\ln \mu))$$
 
-Donde:
+Having:
 
-$t_\mathit{takeover}$
+$t_\mathrm{takeover}$
   ~ Desired takeover time.
 
-$\mathrm{age}_\mathrm{max}$
-  ~ Age limit in the layer.
-
-And, from this, the tournament size required:
-
-$$\mathrm{n}_\mathrm{tournament} = exp(\frac{\ln \mu + \ln(\ln \mu)}{t_\mathit{takeover}})$$
-
-With:
-
-$n_\mathrm{tournament}$
+$n_\mathrm{tourn}$
   ~ Number of individuals to participate in each tournament.
 
-### Replacement
-From the replacement methods reviewed [[@self16]], the selected version was the proposed one, $\lambda + q \mu$. The previously mentioned parameter $\mathrm{ratio}_\mathrm{crossover}$ is used to define the proportion of individuals to be taken from the original population as $q = 1 - \mathrm{ratio}_{crossover}$.
+So, the variable pression is achieved by proposing a desired takeover time in funciton of both the age limit in the layer, $\mathrm{age}_\mathrm{max}$, and the overall iteration limit, $\mathrm{iter}_\mathrm{max}$.
+
+$$t_\mathrm{takeover} = (\frac{\mathrm{iter}_\mathrm{max}}{\mathrm{age}_\mathrm{max}})^2$$
+
+And, from this, the required tournament size:
+
+$$n_\mathrm{tourn} = (\mu \ln \mu) ^ {t_\mathrm{takeover}^{-1}}$$
+
+### Replacement.
+From the reviewed replacement methods [[@self16]], the proposed version, $\lambda + q \mu$, was selected. The previously mentioned parameter $\mathrm{ratio}_\mathrm{crossover}$ is used to define the proportion of individuals to be taken in an elitist manner from the original population as $q = 1 - \mathrm{ratio}_{crossover}$, while the rest are obtained from crossover.
+
+### Implementation.
+
+
+
+# Results
+
+
 
 # Conclusion
-The present work incorporates knowledge from very diverse disciplines, mainly Evolutionary Computing, Operating Systems, Parallel Computing, Computer Graphics and Bioinformatics to propose an efficient solution to this well defined problem within molecular biology. The effectiveness for the test cases presented is mainly close to the known conformations, with a percentage of 75%, which, being an auxiliary system is quite acceptable and can be a great aid to assess the viability of a proposed drug.
+The present work incorporates knowledge from diverse disciplines, mainly Evolutionary Computing, Operating Systems, Parallel Computing, Computer Graphics and Bioinformatics to propose an efficient solution to this well defined problem within molecular biology. The effectiveness for the test cases presented is mainly close to the known conformations, with a percentage of 75%, which, being an auxiliary system is quite acceptable and can be a great aid to assess the viability of a proposed drug.
 
 The performance on the other hand is better than expected even when running on suboptimal hardware. On the test cases the algorithm shows a fast convergence and returns consistently the best solution throughout several executions, thanks to the ample search achieved with the methods presented.
+
+# References

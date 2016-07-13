@@ -513,18 +513,22 @@ references:
 - id: self16
   type: thesis
   author:
-  - family: Espinosa
-    given: D.
-  - family: Fernández
-    given: J.A.
-  - family: Almanza
-    given: I.A.
+  - family: Espinosa-Galindo
+    given: Daniel
+  - family: Fernández-Flores
+    given: Jesús
+  - family: Almanza-Román
+    given: Inés A.
+  - family: Rosas-Trigueros
+    given: Jorge L.
+  - family: Palma-Orozco
+    given: Rosaura
   issued:
     date-parts:
     - - 2016
       - 6
   title: 'Sistema de acoplamiento molecular'
-  publisher: Escuela Superior de Cómputo - IPN
+  publisher: Escuela Superior de Cómputo del Instituto Politécnico Nacional
   publisher-place: Ciudad de México, México.
   language: es-MX
 
@@ -543,5 +547,15 @@ references:
   publisher: Springer-Verlag
   publisher-place: Berlin Heidelberg, Germany
   language: en-UK
+
+- id: python-gil15
+  type: webpage
+  URL: https://wiki.python.org/moin/GlobalInterpreterLock
+  accessed:
+    date-parts:
+    - - 2016
+      - 07
+      - 10
+  title: 'GlobalInterpreterLock'
 
 ...

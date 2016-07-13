@@ -27,7 +27,7 @@
 \usepackage{listings}
 \usepackage{caption}
 
-\newcounter{nalg} % defines algorithm counter for chapter-level
+\newcounter{nalg} % defines algorithm counter
 % \renewcommand{\thenalg}{\arabic{nalg}} %defines appearance of the algorithm counter
 \DeclareCaptionLabelFormat{algocaption}{Algorithm \thenalg} % defines a new caption label as Algorithm x.y
 
@@ -49,6 +49,15 @@
 }
 {}
 \usepackage{longtable,booktabs}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
 \ifxetex
   \usepackage[setpagesize=false, % page size defined by xetex
               unicode=false, % unicode breaks when used with xetex
@@ -58,7 +67,7 @@
 \fi
 \hypersetup{breaklinks=true,
             bookmarks=true,
-            pdfauthor={Daniel Espinosa-Galindo Jesus A. Fernández-Flores Inés A. Almanza-Román Jorge L. Rosas-Trigueros Rosaura Palma-Orozco},
+            pdfauthor={Daniel Espinosa-Galindo Jesus Fernández-Flores Inés A. Almanza-Román Jorge L. Rosas-Trigueros Rosaura Palma-Orozco},
             pdftitle={A Parallel Evolutionary Approach to the Molecular Docking Problem},
             colorlinks=true,
             citecolor=blue,
@@ -72,7 +81,7 @@
 \setcounter{secnumdepth}{5}
 
 \title{A Parallel Evolutionary Approach to the Molecular Docking Problem}
-  \author{Daniel Espinosa-Galindo \and Jesus A. Fernández-Flores \and Inés A.
+  \author{Daniel Espinosa-Galindo \and Jesus Fernández-Flores \and Inés A.
 Almanza-Román \and Jorge L. Rosas-Trigueros \and Rosaura Palma-Orozco}
 \institute{Laboratorio Transdisciplinario de Investigación en Sistemas Evolutivos de la Escuela Superior de Cómputo del Instituto Politécnico Nacional, Juan de Dios Bátiz s/n, Ciudad de México, México \linebreak \email{\{jlrosas, rpalma\}@ipn.mx}}
 \date{}
@@ -91,12 +100,12 @@ The ligand-protein molecular docking is a key unsolved problem in Bioinformatics
 The molecular docking of drug to protein structures is a key step in the
 rational approach to drug development. When binding certain small
 ligands to some larger biomolecule great physiological changes occur;
-the bound conformation shows a complementarity in energy and geometry
+the docked conformation shows a complementarity in energy and geometry
 {[}1{]}. The molecular docking problem is defined as the process of
 searching ligands that bind to a protein in a geometrically and
 energetically acceptable way to both molecules. It has been formulated
 as an energy optimization problem through the posible ligand-protein
-confromations.
+conformations.
 
 Specialized docking prediction algorithms can be used to face this
 problem. Any such algorithm would focus on finding the protein-ligand
@@ -111,24 +120,24 @@ knowledge of the docking process to assess the predictions; these
 systems include representations of the molecules' shape and
 physiochemical information {[}3{]}.
 
-In the present day, molecular docking is usually approached as an
+In present day, molecular docking is usually approached as an
 optimization problem. Parting from the molecular structure of two
 biomolecules, the protein and the ligand, the most stable bound
 conformation is to be found. This implies that its free energy is
-mininum. So an intuitive heuristic naturally presents to find such
-conformation.
+mininum. So an intuitive heuristic naturally presents to find the
+naturally occuring conformation.
 
-Then it is firstly required a scoring function that can highly
-selectively discriminate valid from invalid conformations, according to
-their total free energy. On the other hand an exploratory algorithm is
-required to robust and efficiently obtain the global minimization of
-such scoring function. It's important to remark that for the molecular
-docking problem it's particularly important to find the global optimum.
+Firstly it's required a scoring function that can highly selectively
+discriminate valid from invalid conformations, based on their total free
+energy. On the other hand an exploratory algorithm is needed to robust
+and efficiently obtain the global minimization of such scoring function.
+It's important to remark that for the molecular docking problem it's
+particularly important to find the global optimum.
 
 The presented work aims to propose a solution to the docking problem
 from an approach in which both the protein and the ligand are considered
-rigid. This case appears in the organism, for example, in transport
-protein or neurotransmitters {[}4{]}. The project is a software to
+rigid. This case appears in living organisms, for example, in transport
+proteins or neurotransmitters {[}4{]}. The project is a software to
 predict the ligand to protein molecular docking, considering geometrical
 and energetical restrictions through the use of evolutionary and
 parallelization techniques.
@@ -136,14 +145,14 @@ parallelization techniques.
 \section{Methodology}\label{methodology}
 
 The proposed solution consists in a modular multiplatform system
-implemented in the Python platform. It is distributed as an add-on to
-the popular molecular structure visualization program PyMOL {[}5{]}. As
-an auxiliary tool, the de-facto molecular dynamics simulation package,
-GROMACS {[}6{]}, is used to obtain the free energy in any proposed
-conformations, so to have an heuristic to optimize. The problem is then
-optimized by a Genetic Algorithm following the Age Layered Population
-Structure (ALPS) paradigm {[}7{]}, which presents a parallel nature and
-accomodates the requirements of the problem.
+implemented in the Python 2.7 platform. It is distributed as an add-on
+to the popular molecular structure visualization program PyMOL {[}5{]}.
+As an auxiliary tool, the de-facto molecular dynamics simulation
+package, GROMACS {[}6{]}, is used to obtain the free energy in any
+proposed conformations, so to have an heuristic to optimize. The problem
+is then optimized by a Genetic Algorithm following the Age Layered
+Population Structure (ALPS) model {[}7{]}, which presents a parallel
+nature and accomodates the requirements of the problem.
 
 \subsection{Docking problem
 representation}\label{docking-problem-representation}
@@ -173,17 +182,30 @@ energy is obtained by generating the atomic structure corresponding to
 the proposed conformation to then perform the potential energy
 calculation with a pipe IPC to GROMACS binaries.
 
+\subsubsection{Limiting exploration to preidentified
+cavities.}\label{limiting-exploration-to-preidentified-cavities.}
+
+The prediction system was initially developed aiming for a more limited
+search, in which a set of previously identified cavities of the protein
+was given as an input. The format of the input file is as stablished by
+external binding site prediction tool LISE {[}9{]}. Both the execution
+time and the accuracy of the results are dramatically better in this
+implementation, allowing for quick assessments when performing in a drug
+screening kind of scenario, given that the target protein structure has
+to be previously processed by LISE or otherwise analyzed. This version
+of the system is throughly documented in the full report {[}10{]}, but
+the focus of development is currently an autonomous free search.
+
 \subsection{Optimization algorithm: ALPS
 GA}\label{optimization-algorithm-alps-ga}
 
 Given the nature of the problem and the importance of finding
 consistently the global optimum, the algorithm selected to find the best
 conformation was the Age Layered Population Structure Genetic Algorithm.
-This paradigm was designed with the goal of reducing premature
-convergence and has shown to achieve better results than other
-techniques {[}7{]}.
+This model was designed with the goal of reducing premature convergence
+and has shown to achieve better results than other techniques {[}7{]}.
 
-The ALPS paradigm proposes to execute a population-based optimization
+The ALPS model proposes to execute a population-based optimization
 technique in several semi-independent \emph{layers}, each with its own
 population. An \emph{age} concept is introduced, describing the number
 of iterations for which the information of each solution has been
@@ -202,41 +224,97 @@ then on the recombination stage. Lastly the population is replaced from
 the original parents population and the newly created one and used as a
 starting point for the next generation.
 
-The following parameters were set as they were found performing best
-during testing. They can also be manually reset through a configuration
-file.
+The parameters in Table \ref{params} were set as they were found
+performing best during testing. They can also be manually reset through
+a configuration file.
 
-\begin{longtable}[c]{@{}ll@{}}
+Among the most particular ones is the age limit on the first layer
+\(\mathrm{age}_\mathrm{max}^0\). This is relevant since, when the
+population on layer zero migrates in its entirety, it is to be be
+replaced by new randomized individuals and thus implies the rate at
+which fully random genetic material is introduced to the algorithm.
+
+This along with the overall aging distribution scheme
+\(\mathrm{scheme}_\mathrm{aging}\) gives the actual limits on all the
+layers. Besides being used by the ALPS model, these limits influence the
+selection pressure in each layer, as detailed in Sect. \ref{selection.}.
+The available distribution schemes are: lineal, polynomial, exponential
+and Fibonacci, as proposed in the literature {[}7{]}.
+
+\begin{longtable}[c]{@{}cl@{}}
 \caption{Variable parameters for the GA. \label{params}}\tabularnewline
 \toprule
-\emph{Parameter} & \emph{Description}\tabularnewline
+\begin{minipage}[b]{0.26\columnwidth}\centering\strut
+Parameter
+\strut\end{minipage} &
+\begin{minipage}[b]{0.68\columnwidth}\raggedright\strut
+Description
+\strut\end{minipage}\tabularnewline
 \midrule
 \endfirsthead
 \toprule
-\emph{Parameter} & \emph{Description}\tabularnewline
+\begin{minipage}[b]{0.26\columnwidth}\centering\strut
+Parameter
+\strut\end{minipage} &
+\begin{minipage}[b]{0.68\columnwidth}\raggedright\strut
+Description
+\strut\end{minipage}\tabularnewline
 \midrule
 \endhead
-\(\mu\) & Number of individuals in each population.\tabularnewline
-\(\mathrm{rate}_\mathrm{mutation}\) & Rate at which mutations occur in
-the recombination stage.\tabularnewline
-\(\mathrm{ratio}_\mathrm{crossover}\) & Ratio of the members of the
-population obtained from crossover.\tabularnewline
-\(\mathrm{iter}_\textrm{max}\) & Iteration hard limit for the
-algorithm.\tabularnewline
-\(n_{layers}\) & Number of ALPS layers to be parallelly
-executed.\tabularnewline
+\begin{minipage}[t]{0.26\columnwidth}\centering\strut
+\(\mathrm{age}_ \mathrm{max}^0\)
+\strut\end{minipage} &
+\begin{minipage}[t]{0.68\columnwidth}\raggedright\strut
+Age limit for the first layer (layer zero).
+\strut\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.26\columnwidth}\centering\strut
+\(\mu\)
+\strut\end{minipage} &
+\begin{minipage}[t]{0.68\columnwidth}\raggedright\strut
+Number of individuals in each population.
+\strut\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.26\columnwidth}\centering\strut
+\(\mathrm{rate}_ \mathrm{mutation}\)
+\strut\end{minipage} &
+\begin{minipage}[t]{0.68\columnwidth}\raggedright\strut
+Rate at which mutations occur in the recombination stage.
+\strut\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.26\columnwidth}\centering\strut
+\(\mathrm{ratio}_ \mathrm{crossover}\)
+\strut\end{minipage} &
+\begin{minipage}[t]{0.68\columnwidth}\raggedright\strut
+Ratio of the members of the population obtained from crossover.
+\strut\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.26\columnwidth}\centering\strut
+\(\mathrm{scheme}_ \mathrm{aging}\)
+\strut\end{minipage} &
+\begin{minipage}[t]{0.68\columnwidth}\raggedright\strut
+Age distribution scheme to be used.
+\strut\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.26\columnwidth}\centering\strut
+\(\mathrm{iter}_ \textrm{max}\)
+\strut\end{minipage} &
+\begin{minipage}[t]{0.68\columnwidth}\raggedright\strut
+Iteration hard limit for the algorithm.
+\strut\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.26\columnwidth}\centering\strut
+\(n_{layers}\)
+\strut\end{minipage} &
+\begin{minipage}[t]{0.68\columnwidth}\raggedright\strut
+Number of ALPS layers to be parallelly executed.
+\strut\end{minipage}\tabularnewline
 \bottomrule
 \end{longtable}
 
 \subsubsection{Selection.}\label{selection.}
 
 The selection method used is the tournament selection, chosen due to its
-low computational complexity and the ease to adjust the selecting
+low computational complexity and the ease to adjust the selective
 pressure or elitism by simply varying the tournament size. A varying
 pressure is used in each layer to generate greater variety in the first
 layers and a more elitist selection as approaching to the last one.
 
-From the literature {[}9{]}, once the best possible solution exists in
+From the literature {[}11{]}, once the best possible solution exists in
 the population of a GA with tournament selection, a method for
 calculating the takeover time is known. This is the number of iterations
 needed for the best solution to take over the entire population,
@@ -269,25 +347,26 @@ n_\mathrm{tourn} = (\mu \ln \mu) ^ {t_\mathrm{takeover}^{-1}} = (\mu \ln \mu) ^ 
 
 From the reviewed replacement methods {[}10{]}, the proposed version,
 \(\lambda + q \mu\), was selected. The parameter
-\(\mathrm{ratio}_\mathrm{crossover}\) (Tab. \ref{params}) is used to
+\(\mathrm{ratio}_\mathrm{crossover}\) (Table \ref{params}) is used to
 define the proportion of individuals to be taken in an elitist manner
 from the original population as \(q = 1 - \mathrm{ratio}_{crossover}\),
 while the rest are obtained from crossover.
 
-\subsubsection{Implementation.}\label{implementation.}
+\subsubsection{Parallel implementation.}\label{parallel-implementation.}
 
-Being an island model paradigm, ALPS is of a parallel nature. Each
+Being an island population model, ALPS is of a parallel nature. Each
 population layer executes a semi-independent version of a GA with
 eventual migrations between layers. In this work, the layers were
 implemented as threads.
 
 After the initialization, each layer iterates the standard selection,
-reproduction and replacement phases of a GA. There are only two kinds of
-interaction between layers: when taking the pool of individuals from
-which selection occurs; and when redistributing the layer population
-according to its age limit. To maintain consistency, thread
+recombination and replacement phases of a GA, with the addition of a
+population redistribution stage as defined by ALPS. There are only two
+kinds of interaction between layers: when taking the pool of individuals
+from which selection occurs; and when redistributing the layer
+population according to its age limit. To maintain consistency, thread
 synchronization at this points had to be added. This was achieved
-through an event-oriented approach, as shown in Alg. \ref{pseudo}.
+through an event-oriented approach, as shown in Algorithm \ref{pseudo}.
 
 \begin{algorithm}[caption={Per layer ALPS GA parallel execution.}, label={pseudo}]
 begin
@@ -306,28 +385,188 @@ end
 \end{algorithm}
 
 By far, the most computationally costly stage of the algorithm happens
-at line 7, since the score of each individual is calculated just in time
-it is required during the sorting. The proposed synchronization ensures
-that this step is executed parallelly besides making all threads run
-uniformly.
+at line 7 (Algorithm \ref{pseudo}), since the score of each individual
+is calculated just in time it is required during the sorting. The
+proposed synchronization allows for this step run fully parallelly while
+ensuring the uniform execution of all threads.
+
+\subsection{Technical details}\label{technical-details}
+
+The prevalecent Python implementation, CPython has an important
+limitation on threaded applications due to its Global Interpreter Lock
+(GIL). The GIL prevents execution of Python bytecode by several threads
+at once, since CPython's memory management is not thread-safe. I/O
+operations block and can be effectively parallelized on threaded
+applications and is the main use of such approach.
+
+The main workaround to exploit muli-core systems with Python consists in
+using multiple processes as opposed to threads; using the
+\texttt{multiprocessing} module instead of \texttt{thread}. One drawback
+is that independent process do not typically share a state and the
+information passing between them must happen through explicit messaging,
+which can add up to a considerable IPC overhead.
+
+Other alternative, and the one used in the present project is to use
+Python to run specialized and fast extensions or external programs that
+can be executed parallelly outside the Python interpreter. The internal
+representation of the atomic structures is handled with the
+Bioinformatics package \texttt{Biopython} {[}12{]}, which in turn uses
+C/Fortran scientific computing extension \texttt{NumPy}. Also, as
+mentioned in Sect. \ref{methodology}, for each GA fitness evaluation,
+the proposed atomic structure is outputted as a file for the software
+GROMACS to perform the energetic analysis. This two considerations allow
+for more efficient use of a multi-threaded environment.
+
+On other note, the interfacing through file system to GROMACS implies a
+heavy I/O load and can lead to a storage access bottleneck. This problem
+can be circunvented with the use of a form of in-memory virtual file
+system, e.g.~open source \texttt{tmpfs} on GNU/Linux or Dataram's
+\emph{RAMDisk} on Windows. Since the software works on the host platform
+temporary directory, it would suffice to point this directory to the
+in-memory file system, also sparing the storage device of unnecessary
+heavy wear.
 
 \section{Results}\label{results}
+
+The system was tested with the case of the Trypsin protein bound with an
+inhibitor, a studied case available in the Protein Data Bank with the
+identifier 3PTB. Both the presented software and an equivalent
+secuential implementation were executed in an 8 core desktop PC running
+Windows 10 Pro with a native GROMACS installation. The variable
+parameters for the ALPS GA (Table \ref{params}) were set as shown in
+Table \ref{values}.
+
+\begin{longtable}[c]{@{}cc@{}}
+\caption{Values for the variable parameters in Table \ref{params}.
+\label{values}}\tabularnewline
+\toprule
+Parameter & Value\tabularnewline
+\midrule
+\endfirsthead
+\toprule
+Parameter & Value\tabularnewline
+\midrule
+\endhead
+\(\mathrm{age}_\mathrm{max}^0\) & 3\tabularnewline
+\(\mu\) & 35\tabularnewline
+\(\mathrm{rate}_\mathrm{mutation}\) & 0.1\tabularnewline
+\(\mathrm{ratio}_\mathrm{crossover}\) & 0.8\tabularnewline
+\(\mathrm{scheme}_\mathrm{aging}\) & Fibonacci\tabularnewline
+\(\mathrm{iter}_\textrm{max}\) & 204\tabularnewline
+\(n_{layers}\) & 10\tabularnewline
+\bottomrule
+\end{longtable}
+
+Figure \ref{plot} shows the evolution of the score of the best
+individual throughout the execution of the algorithm.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{papers/plot.jpg}
+\caption{Convergence plot for the 3PTB test case. \label{plot}}
+\end{figure}
+
+The proposed docked conformation is shown in Fig. \ref{structure}, along
+with the one observed in nature. The backbone of the protein is
+represented as a wireframe, while the full atomic stucture of the ligand
+is shown for both conformations. It is notable that the result of this
+test case did not produce the expected prediction.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{papers/structure.png}
+\caption{Visualization of the predicted docked conformation (green,
+left) and the expected one (orange, right) for the 3PTB test case.
+\label{structure}}
+\end{figure}
+
+To gauge the performance gain of a parallel implementation, the
+presented system was compared to a sequential equivalent implementation,
+as described by Table \ref{performance}. The computation time was almost
+trifold in the secuential variant, while only averaging at 8\% less CPU
+usage and resulting, as expected, in similar accuracy predictions.
+
+\begin{longtable}[c]{@{}lll@{}}
+\caption{Performance evaluation of the system against an equivalent
+sequential implementation. \label{performance}}\tabularnewline
+\toprule
+\begin{minipage}[b]{0.37\columnwidth}\raggedright\strut
+Metric
+\strut\end{minipage} &
+\begin{minipage}[b]{0.27\columnwidth}\raggedright\strut
+Presented system
+\strut\end{minipage} &
+\begin{minipage}[b]{0.27\columnwidth}\raggedright\strut
+Secuential equivalent
+\strut\end{minipage}\tabularnewline
+\midrule
+\endfirsthead
+\toprule
+\begin{minipage}[b]{0.37\columnwidth}\raggedright\strut
+Metric
+\strut\end{minipage} &
+\begin{minipage}[b]{0.27\columnwidth}\raggedright\strut
+Presented system
+\strut\end{minipage} &
+\begin{minipage}[b]{0.27\columnwidth}\raggedright\strut
+Secuential equivalent
+\strut\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.37\columnwidth}\raggedright\strut
+Execution time
+\strut\end{minipage} &
+\begin{minipage}[t]{0.27\columnwidth}\raggedright\strut
+3h 53m 24s
+\strut\end{minipage} &
+\begin{minipage}[t]{0.27\columnwidth}\raggedright\strut
+11h 00m 20s
+\strut\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.37\columnwidth}\raggedright\strut
+Average CPU usage
+\strut\end{minipage} &
+\begin{minipage}[t]{0.27\columnwidth}\raggedright\strut
+22\%
+\strut\end{minipage} &
+\begin{minipage}[t]{0.27\columnwidth}\raggedright\strut
+14\%
+\strut\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.37\columnwidth}\raggedright\strut
+Score of the best prediction
+\strut\end{minipage} &
+\begin{minipage}[t]{0.27\columnwidth}\raggedright\strut
+\(-9133 \mathrm{[kJ / mol]}\)
+\strut\end{minipage} &
+\begin{minipage}[t]{0.27\columnwidth}\raggedright\strut
+\(-9150 \mathrm{[kJ / mol]}\)
+\strut\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
 
 \section{Conclusion}\label{conclusion}
 
 The present work incorporates knowledge from diverse disciplines, mainly
 Evolutionary Computing, Operating Systems, Parallel Computing, Computer
 Graphics and Bioinformatics to propose an efficient solution to this
-well defined problem within molecular biology. The effectiveness for the
-test cases presented is mainly close to the known conformations, with a
-percentage of 75\%, which, being an auxiliary system is quite acceptable
-and can be a great aid to assess the viability of a proposed drug.
+well defined problem within molecular biology. The original version
+mentioned in Sect.
+\ref{limiting-exploration-to-preidentified-cavities.}, and subject of
+the previous work {[}10{]}, displays an effectiveness of 75\% successful
+predictions. Being an auxiliary system, this rate of success is quite
+satisfactory and can be a great aid to assess the viability of a
+proposed drug.
 
-The performance on the other hand is better than expected even when
-running on suboptimal hardware. On the test cases the algorithm shows a
-fast convergence and returns consistently the best solution throughout
-several executions, thanks to the ample search achieved with the methods
-presented.
+For the presented system, the resulting prediction for the test case is
+still not acceptable. Work remains to be done in the scoring of the
+proposed conformation, since it currently doesn't seem to reflect the
+behavior observed in nature. The introduction of some local search is
+also being considered to improve in this respect.
+
+The performance on the other hand is better than originally expected,
+even when running on suboptimal hardware. The algorithm shows a fast
+convergence and returns consistently the best considered solution
+throughout several executions, thanks to the ample search achieved with
+the methods presented.
 
 \section*{References}\label{references}
 \addcontentsline{toc}{section}{References}
@@ -365,11 +604,21 @@ J. Fernandez-Recio, and P. Chancon, ``FRODOCK: a new approach for fast
 rotational protein--protein docking,'' \emph{Structural bioinformatics},
 vol. 25, no. 19, pp. 2544--2551, Jul. 2009.
 
-{[}9{]}D. E. Goldberg and K. Deb, ``A Comparative Analysis of Selection
+{[}9{]}Z.-R. Xie and M.-J. Hwang, ``Ligand Binding Site Prediction Using
+Ligand Interacting and Binding Site-Enriched Protein Triangles,''
+\emph{Bioinformatics}, vol. 28, pp. 1579--1585, Apr. 2012.
+
+{[}10{]}D. Espinosa-Galindo, J. Fernández-Flores, I. A. Almanza-Román,
+J. L. Rosas-Trigueros, and R. Palma-Orozco, ``Sistema de acoplamiento
+molecular,'' Escuela Superior de Cómputo del Instituto Politécnico
+Nacional, Ciudad de México, México., 2016.
+
+{[}11{]}D. E. Goldberg and K. Deb, ``A Comparative Analysis of Selection
 Schemes Used in Genetic Algorithms,'' 1991.
 
-{[}10{]}D. Espinosa, J. Fernández, and I. Almanza, ``Sistema de
-acoplamiento molecular,'' Escuela Superior de Cómputo - IPN, Ciudad de
-México, México., 2016.
+{[}12{]}P. Cock, T. Antao, J. Chang, B. Bradman, C. Cox, A. Dalke, I.
+Friedberg, T. Hamelryck, F. Kauff, B. Wilczynski, and M. Hoon,
+``Biopython: freely available Python tools for computational molecular
+biology and bioinformatics.'' 2009.
 
 \end{document}

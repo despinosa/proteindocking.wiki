@@ -26,7 +26,7 @@ The system recieves as a description of the problem the atomic structures of the
 
 The problem is encoded then as a five-value floating precision array, as mentioned before. A typical Python installation uses floating precision of 53 bits, which would give a total of $(2^{53})^6 \approx 5.34 \cdot 10^{95}$ posible combinations. This high precision permits to explore practically all of the search space, and makes evident the impossiblility to exhaustively search for the best solution since the amount of them approaches a gogol.
 
-On the other hand, the scoring function to be minimized is the potential energy in a given proposed state, as mentioned earlier, given that the bound conformation that appears in nature has the minimum energy. The  energy is obtained by generating the atomic structure corresponding to the proposed conformation to then perform the potential energy calculation with a pipe IPC to GROMACS binaries.
+On the other hand, the scoring function to be minimized is the potential energy in a given proposed state, as mentioned earlier, given that the bound conformation that appears in nature has the minimum energy. The  energy is obtained by generating the atomic structure corresponding to the proposed conformation to then perform the potential energy calculation through _pipe_ Inter-Process Communication (IPC) to GROMACS binaries.
 
 ### Limiting exploration to preidentified cavities.
 The prediction system was initially developed aiming for a more limited search, in which a set of previously identified cavities of the protein was given as an input. The format of the input file is as stablished by external binding site prediction tool LISE [[@xie12]]. Both the execution time and the accuracy of the results are dramatically better in this implementation, allowing for quick assessments when performing in a drug screening kind of scenario, given that the target protein structure has to be previously processed by LISE or otherwise analyzed. This version of the system is throughly documented in the full report [[@self16]], but the focus of development is currently an autonomous free search.
@@ -35,15 +35,15 @@ The prediction system was initially developed aiming for a more limited search, 
 ## Optimization algorithm: ALPS GA
 Given the nature of the problem and the importance of finding consistently the global optimum, the algorithm selected to find the best conformation was the Age Layered Population Structure Genetic Algorithm. This model was designed with the goal of reducing premature convergence and has shown to achieve better results than other techniques [[@hornby09]].
 
-The ALPS model proposes to execute a population-based optimization technique in several semi-independent _layers_, each with its own population. An _age_ concept is introduced, describing the number of iterations for which the information of each solution has been present. The layers are then arranged according to age limits; each layer holds solutions up to a certain age in its population and when a solution reaches the limit, it is sent to the next layer. During the population recombination phase of each iteration in a layer, the candidate solutions to be combined are taken from the union of the populations of the current layer and the previous one.
+The ALPS model proposes to execute a population-based optimization technique in several semi-independent _layers_, each with its own population. An _age_ concept is introduced, describing the number of iterations for which the information of each solution has been present. Individuals born from recombination have the age of their older parent, while the ones created randomly start with age 0; for each iteration that they remain as candidate solutions, their age increases by 1.
+
+The population is then arranged in islands according to age limits. Each layer holds solutions up to a certain age in its population and when a solution reaches the limit, it migrates to the next layer. During the population recombination phase of each iteration in a layer, the candidate solutions to be combined are taken from the union of the populations of the current layer and the previous one.
 
 The genetic algorithm, on the other hand, is a canonical GA. The algorithm parts from a randomly generated population of individuals which encode a candidate solution in an array-like manner. Each iteration begins with the selection of individuals to be used as parents then on the recombination stage. Lastly the population is replaced from the original parents population and the newly created one and used as a starting point for the next generation.
 
-The parameters in Table \ref{params} were set as they were found performing best during testing. They can also be manually reset through a configuration file.
+![Flowchart of the optimization algorithm. \label{flow}](papers/alpsga.png)
 
-Among the most particular ones is the age limit on the first layer $\mathrm{age}_\mathrm{max}^0$. This is relevant since, when the population on layer zero migrates in its entirety, it is to be be replaced by new randomized individuals and thus implies the rate at which fully random genetic material is introduced to the algorithm.
-
-This along with the overall aging distribution scheme $\mathrm{scheme}_\mathrm{aging}$ gives the actual limits on all the layers. Besides being used by the ALPS model, these limits influence the selection pressure in each layer, as detailed in Sect. \ref{selection.}. The available distribution schemes are: lineal, polynomial, exponential and Fibonacci, as proposed in the literature [[@hornby09]].
+Figure \ref{flow} shows the overall sequence of steps of the algorithm. The main interactions with the actual population layers are shown as the non-continous lines; dotted for read and dashed for write operations. It is worth noting that in the first layer, since it has no previous layer to select parents from, the population ages uniformly and periodically migrates in its entirety during redistribution; at this point a new fully random one is generated.
 
 -------------------------------------------------------------------------------
     Parameter         Description
@@ -68,7 +68,13 @@ $\mathrm{iter}_       Iteration hard limit for the algorithm.
 $n_{layers}$          Number of ALPS layers to be parallelly executed.
 -------------------------------------------------------------------------------
 
-Table: Variable parameters for the GA. \label{params}
+Table: Variable parameters for ALPS GA. \label{params}
+
+The parameters in Table \ref{params} were set as they were found performing best during testing. They can also be manually reset through a configuration file.
+
+Among the most particular ones is the age limit on the first layer $\mathrm{age}_\mathrm{max}^0$. This is relevant since, as mentioned previously, when it is reached, the population is replaced by new randomized individuals and thus implies the rate at which fully random information is introduced to the algorithm.
+
+Also this parameter along with the overall aging distribution scheme $\mathrm{scheme}_\mathrm{aging}$ gives the actual limits on all the layers. Besides being used by the ALPS model, these limits influence the selection pressure in each layer, as detailed in Sect. \ref{selection.}. The available distribution schemes are: lineal, polynomial, exponential and Fibonacci, as proposed in the literature [[@hornby09]].
 
 ### Selection.
 The selection method used is the tournament selection, chosen due to its low computational complexity and the ease to adjust the selective pressure or elitism by simply varying the tournament size. A varying pressure is used in each layer to generate greater variety in the first layers and a more elitist selection as approaching to the last one.
@@ -87,7 +93,9 @@ Then the variable pressure is achieved by proposing a desired takeover time in f
 t_\mathrm{takeover} = \frac{\mathrm{iter}_\mathrm{max}}{\mathrm{age}_\mathrm{max}}
 \end{equation}
 
-And, from (\ref{known}), the required tournament size for each layer: <!-- is given by (\ref{result}). -->
+This results in a relaxed, high diversity selection in the lower levels and a more elitist selection through each of the higher layers. Also, the quotient balances each layer's requirements eith the limit of iterations actually available to explore the search space.
+
+From (\ref{known}), the required tournament size for each layer: <!-- is given by (\ref{result}). -->
 
 \begin{equation} \label{result}
 n_\mathrm{tourn} = (\mu \ln \mu) ^ {t_\mathrm{takeover}^{-1}} = (\mu \ln \mu) ^ {\frac{\mathrm{age}_\mathrm{max}}{\mathrm{iter}_\mathrm{max}}}
@@ -99,7 +107,7 @@ From the reviewed replacement methods [[@self16]], the proposed version, $\lambd
 ### Parallel implementation.
 Being an island population model, ALPS is of a parallel nature. Each population layer executes a semi-independent version of a GA with eventual migrations between layers. In this work, the layers were implemented as threads.
 
-After the initialization, each layer iterates the standard selection, recombination and replacement phases of a GA, with the addition of a population redistribution stage as defined by ALPS. There are only two kinds of interaction between layers: when taking the pool of individuals from which selection occurs; and when redistributing the layer population according to its age limit. To maintain consistency, thread synchronization at this points had to be added. This was achieved through an event-oriented approach, as shown in Algorithm \ref{pseudo}.
+As shown in Fig. \ref{flow}, there are only two kinds of interaction between population layers: when taking the pool of individuals from which selection occurs; and when redistributing the layer population according to its age limit. To maintain consistency, thread synchronization at this points had to be added. This was achieved through an event-oriented approach, described in pseudocode in Algorithm \ref{pseudo}.
 
 \begin{algorithm}[caption={Per layer ALPS GA parallel execution.}, label={pseudo}]
 begin
@@ -120,19 +128,17 @@ end
 By far, the most computationally costly stage of the algorithm happens at line 7 (Algorithm \ref{pseudo}), since the score of each individual is calculated just in time it is required during the sorting. The proposed synchronization allows for this step run fully parallelly while ensuring the uniform execution of all threads.
 
 ## Technical details
-The prevalecent Python implementation, CPython has an important limitation on threaded applications due to its Global Interpreter Lock (GIL). The GIL prevents execution of Python bytecode by several threads at once, since CPython's memory management is not thread-safe. I/O operations block and can be effectively parallelized on threaded applications and is the main use of such approach.
+The prevalecent Python implementation, CPython comes with a severe limitation on threaded applications due to its Global Interpreter Lock (GIL). The GIL prevents execution of Python bytecode by several threads at once, since CPython's memory management is not thread-safe. I/O operations block and can be effectively parallelized on threaded applications and is the main use of such approach. [[@python-gil15]]
 
 The main workaround to exploit muli-core systems with Python consists in using multiple processes as opposed to threads; using the `multiprocessing` module instead of `thread`. One drawback is that independent process do not typically share a state and the information passing between them must happen through explicit messaging, which can add up to a considerable IPC overhead.
 
 Other alternative, and the one used in the present project is to use Python to run specialized and fast extensions or external programs that can be executed parallelly outside the Python interpreter. The internal representation of the atomic structures is handled with the Bioinformatics package `Biopython` [[@cock09]], which in turn uses C/Fortran scientific computing extension `NumPy`. Also, as mentioned in Sect. \ref{methodology}, for each GA fitness evaluation, the proposed atomic structure is outputted as a file for the software GROMACS to perform the energetic analysis. This two considerations allow for more efficient use of a multi-threaded environment.
 
-On other note, the interfacing through file system to GROMACS implies a heavy I/O load and can lead to a storage access bottleneck. This problem can be circunvented with the use of a form of in-memory virtual file system, e.g. open source `tmpfs` on GNU/Linux or Dataram's _RAMDisk_ on Windows. Since the software works on the host platform temporary directory, it would suffice to point this directory to the in-memory file system, also sparing the storage device of unnecessary heavy wear.
+On the other hand, interfacing through file system to GROMACS implies a heavy I/O load and can lead to a storage access bottleneck. This issue is easily circunvented with the use of a form of in-memory file system, e.g. open source `tmpfs` on GNU/Linux or Dataram's _RAMDisk_ on Windows. Since the prediction software works on the host platform temporary directory, it would suffice to point this directory to the in-memory file system, also sparing the storage device of unnecessary wear.
 
 
 
 # Results
-The system was tested with the case of the Trypsin protein bound with an inhibitor, a studied case available in the Protein Data Bank with the identifier 3PTB. Both the presented software and an equivalent secuential implementation were executed in an 8 core desktop PC running Windows 10 Pro with a native GROMACS installation. The variable parameters for the ALPS GA (Table \ref{params}) were set as shown in Table \ref{values}.
-
             Parameter                    Value
 -----------------------------------   -----------
 $\mathrm{age}_\mathrm{max}^0$         3
@@ -140,42 +146,44 @@ $\mu$                                 35
 $\mathrm{rate}_\mathrm{mutation}$     0.1
 $\mathrm{ratio}_\mathrm{crossover}$   0.8
 $\mathrm{scheme}_\mathrm{aging}$      Fibonacci
-$\mathrm{iter}_\textrm{max}$          204
+$\mathrm{iter}_\textrm{max}$          200
 $n_{layers}$                          10
 
 Table: Values for the variable parameters in Table \ref{params}. \label{values}
 
+The system was tested with the case of the Trypsin protein in complex with an inhibitor, a studied case available in the Protein Data Bank with the identifier 3PTB [[@pdb-3ptb]]. Both the presented software and an equivalent secuential implementation were executed in an 8 core desktop PC running Windows 10 Pro with a native GROMACS installation. The variable parameters for the ALPS GA (Table \ref{params}) were set as shown in Table \ref{values}.
+
+![Convergence plot for the 3PTB test case. \label{plot}](papers/plot.png)
+
 Figure \ref{plot} shows the evolution of the score of the best individual throughout the execution of the algorithm.
-
-![Convergence plot for the 3PTB test case. \label{plot}](papers/plot.jpg)
-
-The proposed docked conformation is shown in Fig. \ref{structure}, along with the one observed in nature. The backbone of the protein is represented as a wireframe, while the full atomic stucture of the ligand is shown for both conformations. It is notable that the result of this test case did not produce the expected prediction.
 
 ![Visualization of the predicted docked conformation (green, left) and the expected one (orange, right) for the 3PTB test case. \label{structure}](papers/structure.png)
 
-To gauge the performance gain of a parallel implementation, the presented system was compared to a sequential equivalent implementation, as described by Table \ref{performance}. The computation time was almost trifold in the secuential variant, while only averaging at 8% less CPU usage and resulting, as expected, in similar accuracy predictions.
+The proposed docked conformation is shown in Fig. \ref{structure}, along with the one observed in nature. The backbone of the protein is represented as a wireframe, while the full atomic stucture of the ligand is shown for both conformations. It is notable that the prediction for this test case did not produce the expected outcome.
 
 -------------------------------------------------------------------------------
 Metric                          Presented system        Secuential equivalent
 ------------------------------- ----------------------- -----------------------
-Execution time                  3h 53m 24s                11h 00m 20s
+Execution time                  3h 53m 24s              11h 00m 20s
 
-Average CPU usage               22%                       14%
+Average CPU usage               22%                     14%
 
-Score of the best prediction    $-9133                    $-9150
-                                \mathrm{[kJ / mol]}$      \mathrm{[kJ / mol]}$
+Score of the best prediction    $-9133 \:               $-9157 \:
+                                \mathrm{kJ / mol}$      \mathrm{kJ / mol}$
 -------------------------------------------------------------------------------
 
 Table: Performance evaluation of the system against an equivalent sequential implementation. \label{performance}
+
+To gauge the performance gain of a parallel implementation, the presented system was compared to a sequential equivalent implementation, as described by Table \ref{performance}. The computation time was almost threefold in the secuential variant, while only averaging at 8% less CPU usage and resulting, as expected, in similarly accurate predictions.
 
 
 
 # Conclusion
 The present work incorporates knowledge from diverse disciplines, mainly Evolutionary Computing, Operating Systems, Parallel Computing, Computer Graphics and Bioinformatics to propose an efficient solution to this well defined problem within molecular biology. The original version mentioned in Sect. \ref{limiting-exploration-to-preidentified-cavities.}, and subject of the previous work [[@self16]], displays an effectiveness of 75% successful predictions. Being an auxiliary system, this rate of success is quite satisfactory and can be a great aid to assess the viability of a proposed drug.
 
-For the presented system, the resulting prediction for the test case is still not acceptable. Work remains to be done in the scoring of the proposed conformation, since it currently doesn't seem to reflect the behavior observed in nature. The introduction of some local search is also being considered to improve in this respect.
+For the presented system, the observed results are still not acceptable. Work remains to be done in the objective function, since it currently doesn't seem to reflect the behavior observed in nature. The introduction of some local search using Molecular Dynamics simulations is also being considered to improve in this respect.
 
-The performance on the other hand is better than originally expected, even when running on suboptimal hardware. The algorithm shows a fast convergence and returns consistently the best considered solution throughout several executions, thanks to the ample search achieved with the methods presented.
+The performance on the other hand is better than originally expected, even when running on suboptimal hardware [[@self16]]. The algorithm shows a fast convergence and returns consistently the best considered solution throughout several executions, thanks to the ample search achieved with the methods presented.
 
 
 

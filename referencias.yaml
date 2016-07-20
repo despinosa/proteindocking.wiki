@@ -558,4 +558,14 @@ references:
       - 10
   title: 'GlobalInterpreterLock'
 
+- id: pdb-3ptb
+  type: webpage
+  URL: http://www.rcsb.org/pdb/explore/explore.do?structureId=3ptb
+  accessed:
+    date-parts:
+    - - 2015
+      - 14
+      - 10
+  title: 'The Geometry of the Reactive Site and of the Peptide Groups in Trypsin, Trypsinogen and its Complexes with Inhibitors'
+
 ...

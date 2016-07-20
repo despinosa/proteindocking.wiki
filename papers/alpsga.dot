@@ -1,0 +1,48 @@
+digraph alpsga {
+    rankdir=LR;
+    node [shape=box];
+    splines=true;
+    ranksep="1/3 equally";
+    size="3.5, 3.5";
+    graph [dpi=300];
+
+    start [shape=oval];
+    end [shape=oval];
+    check [shape=diamond, label="Reached stop\ncondition?"];
+
+    subgraph cluster_proc {
+        label="Per layer procedure";
+        redistrib [label="Redistribute\noverage individuals"];
+        select [label="Select genetic pool\nfor crossover"];
+        recomb [label="Obtain offspring from\nparents recombination"];
+        mutate [label="Mutate offspring"];
+        evaluate [label="Evaluate fitness\nof offspring"]
+        replace [label="Replace population\nfrom the original\npool and offspring"];
+
+        { rank=same; redistrib, select, recomb, mutate, evaluate, replace }
+    }
+
+    popul [shape=record, height=3, width=1.5, style=rounded,
+           label="... | <Nminus> layer n-1 | <N> layer n |
+                  <Nplus> layer n+1 | ...",
+           xlabel="Population\nislands"];
+
+
+    {rank=source; start}
+    {rank=max; end}
+
+
+    check -> redistrib [label="no"];
+    redistrib -> select;
+    select -> recomb;
+    recomb -> mutate;
+    mutate -> evaluate;
+    evaluate -> replace;
+    replace -> check;
+    check -> end [label="yes"];
+    start -> redistrib;
+    redistrib -> popul:Nplus [style=dashed, arrowhead=none];
+    popul:Nminus -> select [style=dotted, arrowhead=none];
+    popul:N -> select [style=dotted, arrowhead=none];
+    replace -> popul:N [style=dashed, arrowhead=none];
+}

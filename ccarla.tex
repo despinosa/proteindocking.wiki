@@ -180,7 +180,8 @@ energy in a given proposed state, as mentioned earlier, given that the
 bound conformation that appears in nature has the minimum energy. The
 energy is obtained by generating the atomic structure corresponding to
 the proposed conformation to then perform the potential energy
-calculation with a pipe IPC to GROMACS binaries.
+calculation through \emph{pipe} Inter-Process Communication (IPC) to
+GROMACS binaries.
 
 \subsubsection{Limiting exploration to preidentified
 cavities.}\label{limiting-exploration-to-preidentified-cavities.}
@@ -209,9 +210,14 @@ The ALPS model proposes to execute a population-based optimization
 technique in several semi-independent \emph{layers}, each with its own
 population. An \emph{age} concept is introduced, describing the number
 of iterations for which the information of each solution has been
-present. The layers are then arranged according to age limits; each
+present. Individuals born from recombination have the age of their older
+parent, while the ones created randomly start with age 0; for each
+iteration that they remain as candidate solutions, their age increases
+by 1.
+
+The population is then arranged in islands according to age limits. Each
 layer holds solutions up to a certain age in its population and when a
-solution reaches the limit, it is sent to the next layer. During the
+solution reaches the limit, it migrates to the next layer. During the
 population recombination phase of each iteration in a layer, the
 candidate solutions to be combined are taken from the union of the
 populations of the current layer and the previous one.
@@ -224,25 +230,22 @@ then on the recombination stage. Lastly the population is replaced from
 the original parents population and the newly created one and used as a
 starting point for the next generation.
 
-The parameters in Table \ref{params} were set as they were found
-performing best during testing. They can also be manually reset through
-a configuration file.
+\begin{figure}[htbp]
+\centering
+\includegraphics{papers/alpsga.png}
+\caption{Flowchart of the optimization algorithm. \label{flow}}
+\end{figure}
 
-Among the most particular ones is the age limit on the first layer
-\(\mathrm{age}_\mathrm{max}^0\). This is relevant since, when the
-population on layer zero migrates in its entirety, it is to be be
-replaced by new randomized individuals and thus implies the rate at
-which fully random genetic material is introduced to the algorithm.
-
-This along with the overall aging distribution scheme
-\(\mathrm{scheme}_\mathrm{aging}\) gives the actual limits on all the
-layers. Besides being used by the ALPS model, these limits influence the
-selection pressure in each layer, as detailed in Sect. \ref{selection.}.
-The available distribution schemes are: lineal, polynomial, exponential
-and Fibonacci, as proposed in the literature {[}7{]}.
+Figure \ref{flow} shows the overall sequence of steps of the algorithm.
+The main interactions with the actual population layers are shown as the
+non-continous lines; dotted for read and dashed for write operations. It
+is worth noting that in the first layer, since it has no previous layer
+to select parents from, the population ages uniformly and periodically
+migrates in its entirety during redistribution; at this point a new
+fully random one is generated.
 
 \begin{longtable}[c]{@{}cl@{}}
-\caption{Variable parameters for the GA. \label{params}}\tabularnewline
+\caption{Variable parameters for ALPS GA. \label{params}}\tabularnewline
 \toprule
 \begin{minipage}[b]{0.26\columnwidth}\centering\strut
 Parameter
@@ -306,6 +309,23 @@ Number of ALPS layers to be parallelly executed.
 \bottomrule
 \end{longtable}
 
+The parameters in Table \ref{params} were set as they were found
+performing best during testing. They can also be manually reset through
+a configuration file.
+
+Among the most particular ones is the age limit on the first layer
+\(\mathrm{age}_\mathrm{max}^0\). This is relevant since, as mentioned
+previously, when it is reached, the population is replaced by new
+randomized individuals and thus implies the rate at which fully random
+information is introduced to the algorithm.
+
+Also this parameter along with the overall aging distribution scheme
+\(\mathrm{scheme}_\mathrm{aging}\) gives the actual limits on all the
+layers. Besides being used by the ALPS model, these limits influence the
+selection pressure in each layer, as detailed in Sect. \ref{selection.}.
+The available distribution schemes are: lineal, polynomial, exponential
+and Fibonacci, as proposed in the literature {[}7{]}.
+
 \subsubsection{Selection.}\label{selection.}
 
 The selection method used is the tournament selection, chosen due to its
@@ -337,7 +357,12 @@ time in funciton of both the age limit in the layer
 t_\mathrm{takeover} = \frac{\mathrm{iter}_\mathrm{max}}{\mathrm{age}_\mathrm{max}}
 \end{equation}
 
-And, from (\ref{known}), the required tournament size for each layer:
+This results in a relaxed, high diversity selection in the lower levels
+and a more elitist selection through each of the higher layers. Also,
+the quotient balances each layer's requirements eith the limit of
+iterations actually available to explore the search space.
+
+From (\ref{known}), the required tournament size for each layer:
 
 \begin{equation} \label{result}
 n_\mathrm{tourn} = (\mu \ln \mu) ^ {t_\mathrm{takeover}^{-1}} = (\mu \ln \mu) ^ {\frac{\mathrm{age}_\mathrm{max}}{\mathrm{iter}_\mathrm{max}}}
@@ -359,14 +384,13 @@ population layer executes a semi-independent version of a GA with
 eventual migrations between layers. In this work, the layers were
 implemented as threads.
 
-After the initialization, each layer iterates the standard selection,
-recombination and replacement phases of a GA, with the addition of a
-population redistribution stage as defined by ALPS. There are only two
-kinds of interaction between layers: when taking the pool of individuals
-from which selection occurs; and when redistributing the layer
-population according to its age limit. To maintain consistency, thread
+As shown in Fig. \ref{flow}, there are only two kinds of interaction
+between population layers: when taking the pool of individuals from
+which selection occurs; and when redistributing the layer population
+according to its age limit. To maintain consistency, thread
 synchronization at this points had to be added. This was achieved
-through an event-oriented approach, as shown in Algorithm \ref{pseudo}.
+through an event-oriented approach, described in pseudocode in Algorithm
+\ref{pseudo}.
 
 \begin{algorithm}[caption={Per layer ALPS GA parallel execution.}, label={pseudo}]
 begin
@@ -392,12 +416,12 @@ ensuring the uniform execution of all threads.
 
 \subsection{Technical details}\label{technical-details}
 
-The prevalecent Python implementation, CPython has an important
+The prevalecent Python implementation, CPython comes with a severe
 limitation on threaded applications due to its Global Interpreter Lock
 (GIL). The GIL prevents execution of Python bytecode by several threads
 at once, since CPython's memory management is not thread-safe. I/O
 operations block and can be effectively parallelized on threaded
-applications and is the main use of such approach.
+applications and is the main use of such approach. {[}12{]}
 
 The main workaround to exploit muli-core systems with Python consists in
 using multiple processes as opposed to threads; using the
@@ -410,31 +434,23 @@ Other alternative, and the one used in the present project is to use
 Python to run specialized and fast extensions or external programs that
 can be executed parallelly outside the Python interpreter. The internal
 representation of the atomic structures is handled with the
-Bioinformatics package \texttt{Biopython} {[}12{]}, which in turn uses
+Bioinformatics package \texttt{Biopython} {[}13{]}, which in turn uses
 C/Fortran scientific computing extension \texttt{NumPy}. Also, as
 mentioned in Sect. \ref{methodology}, for each GA fitness evaluation,
 the proposed atomic structure is outputted as a file for the software
 GROMACS to perform the energetic analysis. This two considerations allow
 for more efficient use of a multi-threaded environment.
 
-On other note, the interfacing through file system to GROMACS implies a
-heavy I/O load and can lead to a storage access bottleneck. This problem
-can be circunvented with the use of a form of in-memory virtual file
-system, e.g.~open source \texttt{tmpfs} on GNU/Linux or Dataram's
-\emph{RAMDisk} on Windows. Since the software works on the host platform
+On the other hand, interfacing through file system to GROMACS implies a
+heavy I/O load and can lead to a storage access bottleneck. This issue
+is easily circunvented with the use of a form of in-memory file system,
+e.g.~open source \texttt{tmpfs} on GNU/Linux or Dataram's \emph{RAMDisk}
+on Windows. Since the prediction software works on the host platform
 temporary directory, it would suffice to point this directory to the
 in-memory file system, also sparing the storage device of unnecessary
-heavy wear.
+wear.
 
 \section{Results}\label{results}
-
-The system was tested with the case of the Trypsin protein bound with an
-inhibitor, a studied case available in the Protein Data Bank with the
-identifier 3PTB. Both the presented software and an equivalent
-secuential implementation were executed in an 8 core desktop PC running
-Windows 10 Pro with a native GROMACS installation. The variable
-parameters for the ALPS GA (Table \ref{params}) were set as shown in
-Table \ref{values}.
 
 \begin{longtable}[c]{@{}cc@{}}
 \caption{Values for the variable parameters in Table \ref{params}.
@@ -452,25 +468,27 @@ Parameter & Value\tabularnewline
 \(\mathrm{rate}_\mathrm{mutation}\) & 0.1\tabularnewline
 \(\mathrm{ratio}_\mathrm{crossover}\) & 0.8\tabularnewline
 \(\mathrm{scheme}_\mathrm{aging}\) & Fibonacci\tabularnewline
-\(\mathrm{iter}_\textrm{max}\) & 204\tabularnewline
+\(\mathrm{iter}_\textrm{max}\) & 200\tabularnewline
 \(n_{layers}\) & 10\tabularnewline
 \bottomrule
 \end{longtable}
 
-Figure \ref{plot} shows the evolution of the score of the best
-individual throughout the execution of the algorithm.
+The system was tested with the case of the Trypsin protein in complex
+with an inhibitor, a studied case available in the Protein Data Bank
+with the identifier 3PTB {[}14{]}. Both the presented software and an
+equivalent secuential implementation were executed in an 8 core desktop
+PC running Windows 10 Pro with a native GROMACS installation. The
+variable parameters for the ALPS GA (Table \ref{params}) were set as
+shown in Table \ref{values}.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics{papers/plot.jpg}
+\includegraphics{papers/plot.png}
 \caption{Convergence plot for the 3PTB test case. \label{plot}}
 \end{figure}
 
-The proposed docked conformation is shown in Fig. \ref{structure}, along
-with the one observed in nature. The backbone of the protein is
-represented as a wireframe, while the full atomic stucture of the ligand
-is shown for both conformations. It is notable that the result of this
-test case did not produce the expected prediction.
+Figure \ref{plot} shows the evolution of the score of the best
+individual throughout the execution of the algorithm.
 
 \begin{figure}[htbp]
 \centering
@@ -480,11 +498,11 @@ left) and the expected one (orange, right) for the 3PTB test case.
 \label{structure}}
 \end{figure}
 
-To gauge the performance gain of a parallel implementation, the
-presented system was compared to a sequential equivalent implementation,
-as described by Table \ref{performance}. The computation time was almost
-trifold in the secuential variant, while only averaging at 8\% less CPU
-usage and resulting, as expected, in similar accuracy predictions.
+The proposed docked conformation is shown in Fig. \ref{structure}, along
+with the one observed in nature. The backbone of the protein is
+represented as a wireframe, while the full atomic stucture of the ligand
+is shown for both conformations. It is notable that the prediction for
+this test case did not produce the expected outcome.
 
 \begin{longtable}[c]{@{}lll@{}}
 \caption{Performance evaluation of the system against an equivalent
@@ -535,13 +553,19 @@ Average CPU usage
 Score of the best prediction
 \strut\end{minipage} &
 \begin{minipage}[t]{0.27\columnwidth}\raggedright\strut
-\(-9133 \mathrm{[kJ / mol]}\)
+\(-9133 \: \mathrm{kJ / mol}\)
 \strut\end{minipage} &
 \begin{minipage}[t]{0.27\columnwidth}\raggedright\strut
-\(-9150 \mathrm{[kJ / mol]}\)
+\(-9157 \: \mathrm{kJ / mol}\)
 \strut\end{minipage}\tabularnewline
 \bottomrule
 \end{longtable}
+
+To gauge the performance gain of a parallel implementation, the
+presented system was compared to a sequential equivalent implementation,
+as described by Table \ref{performance}. The computation time was almost
+threefold in the secuential variant, while only averaging at 8\% less
+CPU usage and resulting, as expected, in similarly accurate predictions.
 
 \section{Conclusion}\label{conclusion}
 
@@ -556,15 +580,15 @@ predictions. Being an auxiliary system, this rate of success is quite
 satisfactory and can be a great aid to assess the viability of a
 proposed drug.
 
-For the presented system, the resulting prediction for the test case is
-still not acceptable. Work remains to be done in the scoring of the
-proposed conformation, since it currently doesn't seem to reflect the
-behavior observed in nature. The introduction of some local search is
-also being considered to improve in this respect.
+For the presented system, the observed results are still not acceptable.
+Work remains to be done in the objective function, since it currently
+doesn't seem to reflect the behavior observed in nature. The
+introduction of some local search using Molecular Dynamics simulations
+is also being considered to improve in this respect.
 
 The performance on the other hand is better than originally expected,
-even when running on suboptimal hardware. The algorithm shows a fast
-convergence and returns consistently the best considered solution
+even when running on suboptimal hardware {[}10{]}. The algorithm shows a
+fast convergence and returns consistently the best considered solution
 throughout several executions, thanks to the ample search achieved with
 the methods presented.
 
@@ -616,9 +640,19 @@ Nacional, Ciudad de México, México., 2016.
 {[}11{]}D. E. Goldberg and K. Deb, ``A Comparative Analysis of Selection
 Schemes Used in Genetic Algorithms,'' 1991.
 
-{[}12{]}P. Cock, T. Antao, J. Chang, B. Bradman, C. Cox, A. Dalke, I.
+{[}12{]}``GlobalInterpreterLock.'' {[}Online{]}. Available:
+\url{https://wiki.python.org/moin/GlobalInterpreterLock}. {[}Accessed:
+10-Jul-2016{]}.
+
+{[}13{]}P. Cock, T. Antao, J. Chang, B. Bradman, C. Cox, A. Dalke, I.
 Friedberg, T. Hamelryck, F. Kauff, B. Wilczynski, and M. Hoon,
 ``Biopython: freely available Python tools for computational molecular
 biology and bioinformatics.'' 2009.
+
+{[}14{]}``The Geometry of the Reactive Site and of the Peptide Groups in
+Trypsin, Trypsinogen and its Complexes with Inhibitors.'' {[}Online{]}.
+Available:
+\url{http://www.rcsb.org/pdb/explore/explore.do?structureId=3ptb}.
+{[}Accessed: 10-14-2015{]}.
 
 \end{document}

@@ -41,9 +41,11 @@ The population is then arranged in islands according to age limits. Each layer h
 
 The genetic algorithm, on the other hand, is a canonical GA. The algorithm parts from a randomly generated population of individuals which encode a candidate solution in an array-like manner. Each iteration begins with the selection of individuals to be used as parents then on the recombination stage. Lastly the population is replaced from the original parents population and the newly created one and used as a starting point for the next generation.
 
+Figure \ref{flow} shows the overall sequence of steps of the algorithm. The main interactions with the actual population layers are shown as the non-continous lines; dotted for read and dashed for write operations. It is worth noting that in the first layer, since it has no previous layer to select parents from, the population ages uniformly and periodically migrates in its entirety during redistribution; at this point a new fully random one is generated.
+
 ![Flowchart of the optimization algorithm. \label{flow}](papers/alpsga.png)
 
-Figure \ref{flow} shows the overall sequence of steps of the algorithm. The main interactions with the actual population layers are shown as the non-continous lines; dotted for read and dashed for write operations. It is worth noting that in the first layer, since it has no previous layer to select parents from, the population ages uniformly and periodically migrates in its entirety during redistribution; at this point a new fully random one is generated.
+The parameters in Table \ref{params} were set as they were found performing best during testing. They can also be manually reset through a configuration file.
 
 -------------------------------------------------------------------------------
     Parameter         Description
@@ -70,8 +72,6 @@ $n_{layers}$          Number of ALPS layers to be parallelly executed.
 
 Table: Variable parameters for ALPS GA. \label{params}
 
-The parameters in Table \ref{params} were set as they were found performing best during testing. They can also be manually reset through a configuration file.
-
 Among the most particular ones is the age limit on the first layer $\mathrm{age}_\mathrm{max}^0$. This is relevant since, as mentioned previously, when it is reached, the population is replaced by new randomized individuals and thus implies the rate at which fully random information is introduced to the algorithm.
 
 Also this parameter along with the overall aging distribution scheme $\mathrm{scheme}_\mathrm{aging}$ gives the actual limits on all the layers. Besides being used by the ALPS model, these limits influence the selection pressure in each layer, as detailed in Sect. \ref{selection.}. The available distribution schemes are: lineal, polynomial, exponential and Fibonacci, as proposed in the literature [[@hornby09]].
@@ -93,7 +93,7 @@ Then the variable pressure is achieved by proposing a desired takeover time in f
 t_\mathrm{takeover} = \frac{\mathrm{iter}_\mathrm{max}}{\mathrm{age}_\mathrm{max}}
 \end{equation}
 
-This results in a relaxed, high diversity selection in the lower levels and a more elitist selection through each of the higher layers. Also, the quotient balances each layer's requirements eith the limit of iterations actually available to explore the search space.
+This results in a relaxed, high diversity selection in the lower levels and a more elitist selection through each of the higher layers. Also, the quotient balances each layer's requirements with the limit of iterations actually available to explore the search space.
 
 From (\ref{known}), the required tournament size for each layer: <!-- is given by (\ref{result}). -->
 
@@ -109,7 +109,25 @@ Being an island population model, ALPS is of a parallel nature. Each population 
 
 As shown in Fig. \ref{flow}, there are only two kinds of interaction between population layers: when taking the pool of individuals from which selection occurs; and when redistributing the layer population according to its age limit. To maintain consistency, thread synchronization at this points had to be added. This was achieved through an event-oriented approach, described in pseudocode in Algorithm \ref{pseudo}.
 
-\begin{algorithm}[caption={Per layer ALPS GA parallel execution.}, label={pseudo}]
+\begin{algorithm}
+  \caption{Per layer ALPS GA parallel execution}\label{pseudo}
+  \begin{algorithmic}[3]
+    \While{\textbf{not} $\Call{StopCondition}$ }
+      \State $pool \gets thisLayer.population + \Call{Copy}{prevLayer.population}$
+      \State \textbf{signal} $event::copied$
+      \State $offspring \gets \Call{Reproduce}{pool}$
+      \State $offspring \gets \Call{Mutate}{offspring}$
+      \State $\Call{Sort}{offspring}$ \Comment{calculate and sort individuals according to score} \label{sort}
+      \State \textbf{wait} $event::copied$ \textbf{from} $nextLayer$
+      \State \textbf{wait} $event::replaced$ \textbf{from} $prevLayer$
+      \State $thisLayer.population \gets \Call{Elitism}{offspring,\,thisLayer.population}$
+      \State $\Call{Redistribute}{thisLayer.population}$
+      \State \textbf{signal} $event::replaced$
+    \EndWhile
+  \end{algorithmic}
+\end{algorithm}
+
+<!-- \begin{algorithm}[caption={Per layer ALPS GA parallel execution.}, label={pseudo}]
 begin
  while not finished do
   set pool := this_layer.population + copy(prev_layer.population)
@@ -124,8 +142,8 @@ begin
   signal event::replaced
 end
 \end{algorithm}
-
-By far, the most computationally costly stage of the algorithm happens at line 7 (Algorithm \ref{pseudo}), since the score of each individual is calculated just in time it is required during the sorting. The proposed synchronization allows for this step run fully parallelly while ensuring the uniform execution of all threads.
+ -->
+By far, the most computationally costly stage of the algorithm happens at line \ref{sort}, since the score of each individual is calculated just in time it is required during the sorting. The proposed synchronization allows for this step run fully parallelly while ensuring the uniform execution of all threads.
 
 ## Technical details
 The prevalecent Python implementation, CPython comes with a severe limitation on threaded applications due to its Global Interpreter Lock (GIL). The GIL prevents execution of Python bytecode by several threads at once, since CPython's memory management is not thread-safe. I/O operations block and can be effectively parallelized on threaded applications and is the main use of such approach. [[@python-gil15]]
@@ -139,6 +157,10 @@ On the other hand, interfacing through file system to GROMACS implies a heavy I/
 
 
 # Results
+To evaluate the validity of the predictions, the system was tested with a well studied case. "The Geometry of the Reactive Site and of the Peptide Groups in Trypsin, Trypsinogen and its Complexes with Inhibitors" is available in the Protein Data Bank with the identifier 3PTB [[@pdb-3ptb]]. Both the presented software and an equivalent secuential implementation were executed in an 8 core desktop PC running Windows 10 Pro with a native GROMACS installation. The variable parameters for the ALPS GA (Table \ref{params}) were set as shown in Table \ref{values}.
+
+Figure \ref{plot} shows the evolution of the score of the best individual throughout the execution of the algorithm.
+
             Parameter                    Value
 -----------------------------------   -----------
 $\mathrm{age}_\mathrm{max}^0$         3
@@ -151,15 +173,13 @@ $n_{layers}$                          10
 
 Table: Values for the variable parameters in Table \ref{params}. \label{values}
 
-The system was tested with the case of the Trypsin protein in complex with an inhibitor, a studied case available in the Protein Data Bank with the identifier 3PTB [[@pdb-3ptb]]. Both the presented software and an equivalent secuential implementation were executed in an 8 core desktop PC running Windows 10 Pro with a native GROMACS installation. The variable parameters for the ALPS GA (Table \ref{params}) were set as shown in Table \ref{values}.
-
 ![Convergence plot for the 3PTB test case. \label{plot}](papers/plot.png)
 
-Figure \ref{plot} shows the evolution of the score of the best individual throughout the execution of the algorithm.
+The proposed docked conformation is shown in Fig. \ref{structure}, along with the one observed in nature. The backbone of the protein is represented as a wireframe, while the full atomic stucture of the ligand is shown for both conformations. It is notable that the prediction for this test case did not produce the expected outcome.
 
 ![Visualization of the predicted docked conformation (green, left) and the expected one (orange, right) for the 3PTB test case. \label{structure}](papers/structure.png)
 
-The proposed docked conformation is shown in Fig. \ref{structure}, along with the one observed in nature. The backbone of the protein is represented as a wireframe, while the full atomic stucture of the ligand is shown for both conformations. It is notable that the prediction for this test case did not produce the expected outcome.
+To gauge the performance gain of a parallel implementation, the presented system was compared to a sequential equivalent implementation, as described by Table \ref{performance}. The computation time was almost threefold in the secuential variant, while only averaging at 8% less CPU usage and resulting, as expected, in similarly accurate predictions.
 
 -------------------------------------------------------------------------------
 Metric                          Presented system        Secuential equivalent
@@ -174,8 +194,6 @@ Score of the best prediction    $-9133 \:               $-9157 \:
 
 Table: Performance evaluation of the system against an equivalent sequential implementation. \label{performance}
 
-To gauge the performance gain of a parallel implementation, the presented system was compared to a sequential equivalent implementation, as described by Table \ref{performance}. The computation time was almost threefold in the secuential variant, while only averaging at 8% less CPU usage and resulting, as expected, in similarly accurate predictions.
-
 
 
 # Conclusion
@@ -183,7 +201,9 @@ The present work incorporates knowledge from diverse disciplines, mainly Evoluti
 
 For the presented system, the observed results are still not acceptable. Work remains to be done in the objective function, since it currently doesn't seem to reflect the behavior observed in nature. The introduction of some local search using Molecular Dynamics simulations is also being considered to improve in this respect.
 
-The performance on the other hand is better than originally expected, even when running on suboptimal hardware [[@self16]]. The algorithm shows a fast convergence and returns consistently the best considered solution throughout several executions, thanks to the ample search achieved with the methods presented.
+\newpage
+
+The performance on the other hand is better than originally planned, even when running on suboptimal hardware [[@self16]]. Convergence is fast and robust, achieving consistently the best considered solution throughout several executions, thanks to the ample search achieved with the methods presented. The improvement in the execution time of the parallel variant is within the expected; since the layers don't start simultaneously, the intuitive expectation of an ideal ten fold performance gain wouldn't be realistic.
 
 
 

@@ -24,30 +24,32 @@
 \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
 }{}
 % \usepackage[twocolumn]{geometry}
-\usepackage{listings}
-\usepackage{caption}
+\usepackage{algorithm}% http://ctan.org/pkg/algorithms
+\usepackage{algpseudocode}
+% \usepackage{listings}
+% \usepackage{caption}
+% \newcount\nalg % defines algorithm counter
+% \global\nalg 0\relax
+% % \renewcommand{\thenalg}{\arabic{nalg}} %defines appearance of the algorithm counter
+% \DeclareCaptionLabelFormat{algocaption}{Algorithm \number\nalg} % defines a new caption label as Algorithm x.y
 
-\newcounter{nalg} % defines algorithm counter
-% \renewcommand{\thenalg}{\arabic{nalg}} %defines appearance of the algorithm counter
-\DeclareCaptionLabelFormat{algocaption}{Algorithm \thenalg} % defines a new caption label as Algorithm x.y
-
-\lstnewenvironment{algorithm}[1][] %defines the algorithm listing environment
-{   
-    \refstepcounter{nalg} %increments algorithm number
-    \captionsetup{labelformat=algocaption,labelsep=colon} %defines the caption setup for: it ises label format as the declared caption label above and makes label and caption text to be separated by a ':'
-    \lstset{ %this is the stype
-        frame=tB,
-        numbers=left, 
-        numberstyle=\tiny,
-        basicstyle=\scriptsize, 
-        keywordstyle=\color{black}\bfseries,
-        keywords={,input, output, return, datatype, function, in, if, else, foreach, while, begin, end, wait, set, signal, do, from,}
-        numbers=left,
-        xleftmargin=.04\textwidth,
-        #1 % this is to add specific settings to an usage of this environment (for instnce, the caption and referable label)
-    }
-}
-{}
+% \lstnewenvironment{algorithm}[1][] %defines the algorithm listing environment
+% {   
+%     \advance\nalg 1\relax % \refstepcounter{nalg} %increments algorithm number
+%     \captionsetup{labelformat=algocaption,labelsep=colon} %defines the caption setup for: it ises label format as the declared caption label above and makes label and caption text to be separated by a ':'
+%     \lstset{ %this is the stype
+%         frame=tB,
+%         numbers=left, 
+%         numberstyle=\tiny,
+%         basicstyle=\scriptsize, 
+%         keywordstyle=\color{black}\bfseries,
+%         keywords={,input, output, return, datatype, function, in, if, else, foreach, while, begin, end, wait, set, signal, do, from,}
+%         numbers=left,
+%         xleftmargin=.04\textwidth,
+%         #1 % this is to add specific settings to an usage of this environment (for instnce, the caption and referable label)
+%     }
+% }
+% {}
 \usepackage{longtable,booktabs}
 \usepackage{graphicx}
 \makeatletter
@@ -83,7 +85,7 @@
 \title{A Parallel Evolutionary Approach to the Molecular Docking Problem}
   \author{Daniel Espinosa-Galindo \and Jesus Fernández-Flores \and Inés A.
 Almanza-Román \and Jorge L. Rosas-Trigueros \and Rosaura Palma-Orozco}
-\institute{Laboratorio Transdisciplinario de Investigación en Sistemas Evolutivos de la Escuela Superior de Cómputo del Instituto Politécnico Nacional, Juan de Dios Bátiz s/n, Ciudad de México, México \linebreak \email{\{jlrosas, rpalma\}@ipn.mx}}
+\institute{Laboratorio Transdisciplinario de Investigación en Sistemas Evolutivos de la Escuela Superior de Cómputo del Instituto Politécnico Nacional, Av. Juan de Dios Bátiz esq. Av. Miguel Othón de Mendizábal, Ciudad de México C.P. 07738, México \linebreak \email{\{jlrosas, rpalma\}@ipn.mx}}
 \date{}
 
 \begin{document}
@@ -230,12 +232,6 @@ then on the recombination stage. Lastly the population is replaced from
 the original parents population and the newly created one and used as a
 starting point for the next generation.
 
-\begin{figure}[htbp]
-\centering
-\includegraphics{papers/alpsga.png}
-\caption{Flowchart of the optimization algorithm. \label{flow}}
-\end{figure}
-
 Figure \ref{flow} shows the overall sequence of steps of the algorithm.
 The main interactions with the actual population layers are shown as the
 non-continous lines; dotted for read and dashed for write operations. It
@@ -243,6 +239,16 @@ is worth noting that in the first layer, since it has no previous layer
 to select parents from, the population ages uniformly and periodically
 migrates in its entirety during redistribution; at this point a new
 fully random one is generated.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{papers/alpsga.png}
+\caption{Flowchart of the optimization algorithm. \label{flow}}
+\end{figure}
+
+The parameters in Table \ref{params} were set as they were found
+performing best during testing. They can also be manually reset through
+a configuration file.
 
 \begin{longtable}[c]{@{}cl@{}}
 \caption{Variable parameters for ALPS GA. \label{params}}\tabularnewline
@@ -309,10 +315,6 @@ Number of ALPS layers to be parallelly executed.
 \bottomrule
 \end{longtable}
 
-The parameters in Table \ref{params} were set as they were found
-performing best during testing. They can also be manually reset through
-a configuration file.
-
 Among the most particular ones is the age limit on the first layer
 \(\mathrm{age}_\mathrm{max}^0\). This is relevant since, as mentioned
 previously, when it is reached, the population is replaced by new
@@ -359,7 +361,7 @@ t_\mathrm{takeover} = \frac{\mathrm{iter}_\mathrm{max}}{\mathrm{age}_\mathrm{max
 
 This results in a relaxed, high diversity selection in the lower levels
 and a more elitist selection through each of the higher layers. Also,
-the quotient balances each layer's requirements eith the limit of
+the quotient balances each layer's requirements with the limit of
 iterations actually available to explore the search space.
 
 From (\ref{known}), the required tournament size for each layer:
@@ -392,27 +394,29 @@ synchronization at this points had to be added. This was achieved
 through an event-oriented approach, described in pseudocode in Algorithm
 \ref{pseudo}.
 
-\begin{algorithm}[caption={Per layer ALPS GA parallel execution.}, label={pseudo}]
-begin
- while not finished do
-  set pool := this_layer.population + copy(prev_layer.population)
-  signal event::copied
-  set offspring := reproduce(pool)
-  set offspring := mutate(offspring)
-  do sort(offspring) // calculate and sort individuals according to score
-  wait event::copied from next_layer
-  wait event::replaced from prev_layer
-  set this_layer.population := elitism(offspring, this_layer.population)
-  do redistribute(this_layer.population)
-  signal event::replaced
-end
+\begin{algorithm}
+  \caption{Per layer ALPS GA parallel execution}\label{pseudo}
+  \begin{algorithmic}[3]
+    \While{\textbf{not} $\Call{StopCondition}$ }
+      \State $pool \gets thisLayer.population + \Call{Copy}{prevLayer.population}$
+      \State \textbf{signal} $event::copied$
+      \State $offspring \gets \Call{Reproduce}{pool}$
+      \State $offspring \gets \Call{Mutate}{offspring}$
+      \State $\Call{Sort}{offspring}$ \Comment{calculate and sort individuals according to score} \label{sort}
+      \State \textbf{wait} $event::copied$ \textbf{from} $nextLayer$
+      \State \textbf{wait} $event::replaced$ \textbf{from} $prevLayer$
+      \State $thisLayer.population \gets \Call{Elitism}{offspring,\,thisLayer.population}$
+      \State $\Call{Redistribute}{thisLayer.population}$
+      \State \textbf{signal} $event::replaced$
+    \EndWhile
+  \end{algorithmic}
 \end{algorithm}
 
 By far, the most computationally costly stage of the algorithm happens
-at line 7 (Algorithm \ref{pseudo}), since the score of each individual
-is calculated just in time it is required during the sorting. The
-proposed synchronization allows for this step run fully parallelly while
-ensuring the uniform execution of all threads.
+at line \ref{sort}, since the score of each individual is calculated
+just in time it is required during the sorting. The proposed
+synchronization allows for this step run fully parallelly while ensuring
+the uniform execution of all threads.
 
 \subsection{Technical details}\label{technical-details}
 
@@ -452,6 +456,18 @@ wear.
 
 \section{Results}\label{results}
 
+To evaluate the validity of the predictions, the system was tested with
+a well studied case. ``The Geometry of the Reactive Site and of the
+Peptide Groups in Trypsin, Trypsinogen and its Complexes with
+Inhibitors'' is available in the Protein Data Bank with the identifier
+3PTB {[}14{]}. Both the presented software and an equivalent secuential
+implementation were executed in an 8 core desktop PC running Windows 10
+Pro with a native GROMACS installation. The variable parameters for the
+ALPS GA (Table \ref{params}) were set as shown in Table \ref{values}.
+
+Figure \ref{plot} shows the evolution of the score of the best
+individual throughout the execution of the algorithm.
+
 \begin{longtable}[c]{@{}cc@{}}
 \caption{Values for the variable parameters in Table \ref{params}.
 \label{values}}\tabularnewline
@@ -473,22 +489,17 @@ Parameter & Value\tabularnewline
 \bottomrule
 \end{longtable}
 
-The system was tested with the case of the Trypsin protein in complex
-with an inhibitor, a studied case available in the Protein Data Bank
-with the identifier 3PTB {[}14{]}. Both the presented software and an
-equivalent secuential implementation were executed in an 8 core desktop
-PC running Windows 10 Pro with a native GROMACS installation. The
-variable parameters for the ALPS GA (Table \ref{params}) were set as
-shown in Table \ref{values}.
-
 \begin{figure}[htbp]
 \centering
 \includegraphics{papers/plot.png}
 \caption{Convergence plot for the 3PTB test case. \label{plot}}
 \end{figure}
 
-Figure \ref{plot} shows the evolution of the score of the best
-individual throughout the execution of the algorithm.
+The proposed docked conformation is shown in Fig. \ref{structure}, along
+with the one observed in nature. The backbone of the protein is
+represented as a wireframe, while the full atomic stucture of the ligand
+is shown for both conformations. It is notable that the prediction for
+this test case did not produce the expected outcome.
 
 \begin{figure}[htbp]
 \centering
@@ -498,11 +509,11 @@ left) and the expected one (orange, right) for the 3PTB test case.
 \label{structure}}
 \end{figure}
 
-The proposed docked conformation is shown in Fig. \ref{structure}, along
-with the one observed in nature. The backbone of the protein is
-represented as a wireframe, while the full atomic stucture of the ligand
-is shown for both conformations. It is notable that the prediction for
-this test case did not produce the expected outcome.
+To gauge the performance gain of a parallel implementation, the
+presented system was compared to a sequential equivalent implementation,
+as described by Table \ref{performance}. The computation time was almost
+threefold in the secuential variant, while only averaging at 8\% less
+CPU usage and resulting, as expected, in similarly accurate predictions.
 
 \begin{longtable}[c]{@{}lll@{}}
 \caption{Performance evaluation of the system against an equivalent
@@ -561,12 +572,6 @@ Score of the best prediction
 \bottomrule
 \end{longtable}
 
-To gauge the performance gain of a parallel implementation, the
-presented system was compared to a sequential equivalent implementation,
-as described by Table \ref{performance}. The computation time was almost
-threefold in the secuential variant, while only averaging at 8\% less
-CPU usage and resulting, as expected, in similarly accurate predictions.
-
 \section{Conclusion}\label{conclusion}
 
 The present work incorporates knowledge from diverse disciplines, mainly
@@ -586,11 +591,16 @@ doesn't seem to reflect the behavior observed in nature. The
 introduction of some local search using Molecular Dynamics simulations
 is also being considered to improve in this respect.
 
-The performance on the other hand is better than originally expected,
-even when running on suboptimal hardware {[}10{]}. The algorithm shows a
-fast convergence and returns consistently the best considered solution
+\newpage
+
+The performance on the other hand is better than originally planned,
+even when running on suboptimal hardware {[}10{]}. Convergence is fast
+and robust, achieving consistently the best considered solution
 throughout several executions, thanks to the ample search achieved with
-the methods presented.
+the methods presented. The improvement in the execution time of the
+parallel variant is within the expected; since the layers don't start
+simultaneously, the intuitive expectation of an ideal ten fold
+performance gain wouldn't be realistic.
 
 \section*{References}\label{references}
 \addcontentsline{toc}{section}{References}

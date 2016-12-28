@@ -159,7 +159,7 @@ On the other hand, interfacing through file system to GROMACS implies a heavy I/
 # Results
 To evaluate the validity of the predictions, the system was tested with a well studied case. "The Geometry of the Reactive Site and of the Peptide Groups in Trypsin, Trypsinogen and its Complexes with Inhibitors" is available in the Protein Data Bank with the identifier 3PTB [[@pdb-3ptb]]. Both the presented software and an equivalent secuential implementation were executed in an 8 core desktop PC running Windows 10 Pro with a native GROMACS installation. The variable parameters for the ALPS GA (Table \ref{params}) were set as shown in Table \ref{values}.
 
-Figure \ref{plot} shows the evolution of the score of the best individual throughout the execution of the algorithm.
+Figure \ref{plot} shows the evolution of the score of the best individual in average through ten executions of the algorithm, since the it has a stochastic nature it may find different solutions although very similar thanks to the robustness of ALPS GA.
 
             Parameter                    Value
 -----------------------------------   -----------

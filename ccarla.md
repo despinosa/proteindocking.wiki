@@ -4,13 +4,13 @@
 # Introduction
 The molecular docking of drug to protein structures is a key step in the rational approach to drug development. When binding certain small ligands to some larger biomolecule great physiological changes occur; the docked conformation shows a complementarity in energy and geometry [[@teodoro01]]. The molecular docking problem is defined as the process of searching ligands that bind to a protein in a geometrically and energetically acceptable way to both molecules. It has been formulated as an energy optimization problem through the posible ligand-protein conformations.
 
-Specialized docking prediction algorithms can be used to face this problem. Any such algorithm would focus on finding the protein-ligand bound conformation with a minimum free energy, and do so in a computable time. This is relevant given the nature of the experiment; there is an infinity of posible docked conformations.
+Specialized docking prediction algorithms can be used to face this problem. Any such algorithm would focus on finding the protein-ligand bound conformation with a minimum free energy, and do so in a computable time. This is relevant given the nature of the experiment; there is an infinity of posible docking conformations.
 
-The first molecular docking prediction systems used the Fast Fourier Transform to achieve an efficient representation to the search space [[@bajaj11]]. More recently, other systems have employed biochemical knowledge of the docking process to assess the predictions; these systems include representations of the molecules' shape and physiochemical information [[@geppert10]].
+The first molecular docking prediction systems used the Fast Fourier Transform to achieve an efficient representation of the search space [[@bajaj11]]. More recently, other systems have employed biochemical knowledge of the docking process to assess the predictions; these systems include representations of the molecules' shape and physiochemical information [[@geppert10]].
 
 In present day, molecular docking is usually approached as an optimization problem. Parting from the molecular structure of two biomolecules, the protein and the ligand, the most stable bound conformation is to be found. This implies that its free energy is mininum. So an intuitive heuristic naturally presents to find the naturally occuring conformation.
 
-Firstly it's required a scoring function that can highly selectively discriminate valid from invalid conformations, based on their total free energy. On the other hand an exploratory algorithm is needed to robust and efficiently obtain the global minimization of such scoring function. It's important to remark that for the molecular docking problem it's particularly important to find the global optimum.
+It's important to remark that for the molecular docking problem it's particularly important to find the global optimum, for this we need a highly selective scoring function that can differentiate valid from invalid conformations based on their total free energy and a exploratory algorithm to obtain the global minimum of such scoring function in a robust and efficient way.
 
 The presented work aims to propose a solution to the docking problem from an approach in which both the protein and the ligand are considered rigid. This case appears in living organisms, for example, in transport proteins or neurotransmitters [[@klotz74]]. The project is a software to predict the ligand to protein molecular docking, considering geometrical and energetical restrictions through the use of evolutionary and parallelization techniques.
 
@@ -146,7 +146,7 @@ end
 By far, the most computationally costly stage of the algorithm happens at line \ref{sort}, since the score of each individual is calculated just in time it is required during the sorting. The proposed synchronization allows for this step run fully parallelly while ensuring the uniform execution of all threads.
 
 ## Technical details
-The prevalecent Python implementation, CPython comes with a severe limitation on threaded applications due to its Global Interpreter Lock (GIL). The GIL prevents execution of Python bytecode by several threads at once, since CPython's memory management is not thread-safe. I/O operations block and can be effectively parallelized on threaded applications and is the main use of such approach. [[@python-gil15]]
+The prevalent Python implementation, CPython comes with a severe limitation on threaded applications due to its Global Interpreter Lock (GIL). The GIL prevents execution of Python bytecode by several threads at once, since CPython's memory management is not thread-safe. I/O operations block and can be effectively parallelized on threaded applications and is the main use of such approach. [[@python-gil15]]
 
 The main workaround to exploit muli-core systems with Python consists in using multiple processes as opposed to threads; using the `multiprocessing` module instead of `thread`. One drawback is that independent process do not typically share a state and the information passing between them must happen through explicit messaging, which can add up to a considerable IPC overhead.
 

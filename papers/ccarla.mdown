@@ -2,15 +2,15 @@
 % Daniel Espinosa-Galindo  \and Jesus Fernández-Flores \and Inés A. Almanza-Román \and Jorge L. Rosas-Trigueros \and Rosaura Palma-Orozco
 
 # Introduction
-The molecular docking of drug to protein structures is a key step in the rational approach to drug development. When binding certain small ligands to some larger biomolecule great physiological changes occur; the docked conformation shows a complementarity in energy and geometry [[@teodoro01]]. The molecular docking problem is defined as the process of searching ligands that bind to a protein in a geometrically and energetically acceptable way to both molecules. It has been formulated as an energy optimization problem through the posible ligand-protein conformations.
+The molecular docking of drug to protein structures is a key step in the rational approach to drug development. When binding certain small ligands to some larger biomolecule great physical changes occur; the docked conformation shows a complementarity in energy and geometry [[@teodoro01]]. The molecular docking problem is defined as the process of searching ligands that bind to a protein in a geometrically and energetically acceptable way to both molecules. It has been formulated as an energy optimization problem through the posible ligand-protein conformations.
 
-Specialized docking prediction algorithms can be used to face this problem. Any such algorithm would focus on finding the protein-ligand bound conformation with a minimum free energy, and do so in a computable time. This is relevant given the nature of the experiment; there is an infinity of posible docked conformations.
+Specialized docking prediction algorithms can be used to face this problem. Any such algorithm would focus on finding the protein-ligand bound conformation with a minimum free energy, and do so in a computable time. This is relevant given the nature of the experiment; there is an infinity of posible docking conformations.
 
-The first molecular docking prediction systems used the Fast Fourier Transform to achieve an efficient representation to the search space [[@bajaj11]]. More recently, other systems have employed biochemical knowledge of the docking process to assess the predictions; these systems include representations of the molecules' shape and physiochemical information [[@geppert10]].
+The first molecular docking prediction systems used the Fast Fourier Transform to achieve an efficient representation of the search space [[@bajaj11]]. More recently, other systems have employed biochemical knowledge of the docking process to assess the predictions; these systems include representations of the molecules' shape and physiochemical information [[@geppert10]].
 
-In present day, molecular docking is usually approached as an optimization problem. Parting from the molecular structure of two biomolecules, the protein and the ligand, the most stable bound conformation is to be found. This implies that its free energy is mininum. So an intuitive heuristic naturally presents to find the naturally occuring conformation.
+In present day, molecular docking is usually approached as an optimization problem. Parting from the molecular structure of two biomolecules, the protein and the ligand, the most stable bound conformation is to be found. This implies that its free energy is mininum, so an intuitive heuristic presents to find the naturally occuring conformation.
 
-Firstly it's required a scoring function that can highly selectively discriminate valid from invalid conformations, based on their total free energy. On the other hand an exploratory algorithm is needed to robust and efficiently obtain the global minimization of such scoring function. It's important to remark that for the molecular docking problem it's particularly important to find the global optimum.
+On one hand, a scoring function has to selectively discriminate valid from invalid conformations, based on their total free energy. This function is to be minimized by an exploratory algorithm, at which point the predicted docking conformation has been found. Since in nature a protein-ligand pair tends to always find the same conformation, an ideal molecular docking algorithm would need to robustly obtain the global optimization of the objective function.
 
 The presented work aims to propose a solution to the docking problem from an approach in which both the protein and the ligand are considered rigid. This case appears in living organisms, for example, in transport proteins or neurotransmitters [[@klotz74]]. The project is a software to predict the ligand to protein molecular docking, considering geometrical and energetical restrictions through the use of evolutionary and parallelization techniques.
 
@@ -26,7 +26,7 @@ The system recieves as a description of the problem the atomic structures of the
 
 The problem is encoded then as a five-value floating precision array, as mentioned before. A typical Python installation uses floating precision of 53 bits, which would give a total of $(2^{53})^6 \approx 5.34 \cdot 10^{95}$ posible combinations. This high precision permits to explore practically all of the search space, and makes evident the impossiblility to exhaustively search for the best solution since the amount of them approaches a gogol.
 
-On the other hand, the scoring function to be minimized is the potential energy in a given proposed state, as mentioned earlier, given that the bound conformation that appears in nature has the minimum energy. The  energy is obtained by generating the atomic structure corresponding to the proposed conformation to then perform the potential energy calculation through _pipe_ Inter-Process Communication (IPC) to GROMACS binaries.
+On the other hand, the scoring function to be minimized is the potential energy in a given proposed state, as mentioned earlier, given that the bound conformation that appears in nature has the minimum energy. The energy is obtained by generating the atomic structure corresponding to the proposed conformation to then perform the potential energy calculation through _pipe_ Inter-Process Communication (IPC) to GROMACS binaries.
 
 ### Limiting exploration to preidentified cavities.
 The prediction system was initially developed aiming for a more limited search, in which a set of previously identified cavities of the protein was given as an input. The format of the input file is as stablished by external binding site prediction tool LISE [[@xie12]]. Both the execution time and the accuracy of the results are dramatically better in this implementation, allowing for quick assessments when performing in a drug screening kind of scenario, given that the target protein structure has to be previously processed by LISE or otherwise analyzed. This version of the system is throughly documented in the full report [[@self16]], but the focus of development is currently an autonomous free search.
@@ -82,23 +82,23 @@ The selection method used is the tournament selection, chosen due to its low com
 From the literature [[@goldberg91]], once the best possible solution exists in the population of a GA with tournament selection, a method for calculating the takeover time is known. This is the number of iterations needed for the best solution to take over the entire population, i.e. the population consists solely of clones of this best individual.
 
 \begin{equation} \label{known}
-t_\mathrm{takeover} = \frac{1}{\ln n_\mathrm{tourn}} (\ln \mu + \ln (\ln \mu))
+t_\mathrm{takeover} = \frac{1}{\ln n_\mathrm{tourn}} (\ln \mu + \ln (\ln \mu)),
 \end{equation}
 
-Where the desired takeover time $t_\mathrm{takeover}$  is given by (\ref{known}) and $n_\mathrm{tourn}$ is the number of individuals to participate in each tournament.
+where the desired takeover time $t_\mathrm{takeover}$  is given by (\ref{known}) and $n_\mathrm{tourn}$ is the number of individuals to participate in each tournament.
 
 Then the variable pressure is achieved by proposing a desired takeover time in funciton of both the age limit in the layer $\mathrm{age}_\mathrm{max}$ and the overall iteration limit $\mathrm{iter}_\mathrm{max}$: <!-- , as shown in (\ref{proposed}). -->
 
 \begin{equation} \label{proposed}
-t_\mathrm{takeover} = \frac{\mathrm{iter}_\mathrm{max}}{\mathrm{age}_\mathrm{max}}
+t_\mathrm{takeover} = \frac{\mathrm{iter}_\mathrm{max}}{\mathrm{age}_\mathrm{max}}.
 \end{equation}
 
-This results in a relaxed, high diversity selection in the lower levels and a more elitist selection through each of the higher layers. Also, the quotient balances each layer's requirements with the limit of iterations actually available to explore the search space.
+This results in a relaxed, high diversity selection in the lower levels and a more elitist selection throughout each of the higher layers. Also, the quotient balances each layer's requirements with the limit of iterations actually available to explore the search space.
 
 From (\ref{known}), the required tournament size for each layer: <!-- is given by (\ref{result}). -->
 
 \begin{equation} \label{result}
-n_\mathrm{tourn} = (\mu \ln \mu) ^ {t_\mathrm{takeover}^{-1}} = (\mu \ln \mu) ^ {\frac{\mathrm{age}_\mathrm{max}}{\mathrm{iter}_\mathrm{max}}}
+n_\mathrm{tourn} = (\mu \ln \mu) ^ {t_\mathrm{takeover}^{-1}} = (\mu \ln \mu) ^ {\frac{\mathrm{age}_\mathrm{max}}{\mathrm{iter}_\mathrm{max}}}.
 \end{equation}
 
 ### Replacement.
@@ -146,7 +146,7 @@ end
 By far, the most computationally costly stage of the algorithm happens at line \ref{sort}, since the score of each individual is calculated just in time it is required during the sorting. The proposed synchronization allows for this step run fully parallelly while ensuring the uniform execution of all threads.
 
 ## Technical details
-The prevalecent Python implementation, CPython comes with a severe limitation on threaded applications due to its Global Interpreter Lock (GIL). The GIL prevents execution of Python bytecode by several threads at once, since CPython's memory management is not thread-safe. I/O operations block and can be effectively parallelized on threaded applications and is the main use of such approach. [[@python-gil15]]
+The prevalent Python implementation, CPython comes with a severe limitation on threaded applications due to its Global Interpreter Lock (GIL). The GIL prevents execution of Python bytecode by several threads at once, since CPython's memory management is not thread-safe. I/O operations block and can be effectively parallelized on threaded applications and is the main use of such approach. [[@python-gil15]]
 
 The main workaround to exploit muli-core systems with Python consists in using multiple processes as opposed to threads; using the `multiprocessing` module instead of `thread`. One drawback is that independent process do not typically share a state and the information passing between them must happen through explicit messaging, which can add up to a considerable IPC overhead.
 
@@ -159,7 +159,7 @@ On the other hand, interfacing through file system to GROMACS implies a heavy I/
 # Results
 To evaluate the validity of the predictions, the system was tested with a well studied case. "The Geometry of the Reactive Site and of the Peptide Groups in Trypsin, Trypsinogen and its Complexes with Inhibitors" is available in the Protein Data Bank with the identifier 3PTB [[@pdb-3ptb]]. Both the presented software and an equivalent secuential implementation were executed in an 8 core desktop PC running Windows 10 Pro with a native GROMACS installation. The variable parameters for the ALPS GA (Table \ref{params}) were set as shown in Table \ref{values}.
 
-Figure \ref{plot} shows the evolution of the score of the best individual in average through ten executions of the algorithm, since it has a stochastic nature it may find different solutions although very similar thanks to the robustness of ALPS GA.
+Figure \ref{plot} shows the evolution of the score of the best individual throughout the execution of the algorithm.
 
             Parameter                    Value
 -----------------------------------   -----------

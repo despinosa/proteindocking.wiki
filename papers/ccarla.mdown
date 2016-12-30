@@ -2,7 +2,7 @@
 % Daniel Espinosa-Galindo  \and Jesus Fernández-Flores \and Inés A. Almanza-Román \and Jorge L. Rosas-Trigueros \and Rosaura Palma-Orozco
 
 # Introduction
-The molecular docking of drug to protein structures is a key step in the rational approach to drug development. When binding certain small ligands to some larger biomolecule great physical changes occur; the docked conformation shows a complementarity in energy and geometry [[@teodoro01]]. The molecular docking problem is defined as the process of searching ligands that bind to a protein in a geometrically and energetically acceptable way to both molecules. It has been formulated as an energy optimization problem through the posible ligand-protein conformations.
+The molecular docking of drug to protein structures is a key step in the rational approach to drug development. When binding certain small ligands to some larger biomolecule, great physical changes occur; the docked conformation shows a complementarity in energy and geometry [[@teodoro01]]. The molecular docking problem is defined as the process of searching ligands that bind to a protein in a geometrically and energetically acceptable way to both molecules. It has been formulated as an energy optimization problem through the posible ligand-protein conformations.
 
 Specialized docking prediction algorithms can be used to face this problem. Any such algorithm would focus on finding the protein-ligand bound conformation with a minimum free energy, and do so in a computable time. This is relevant given the nature of the experiment; there is an infinity of posible docking conformations.
 
@@ -12,12 +12,12 @@ In present day, molecular docking is usually approached as an optimization probl
 
 On one hand, a scoring function has to selectively discriminate valid from invalid conformations, based on their total free energy. This function is to be minimized by an exploratory algorithm, at which point the predicted docking conformation has been found. Since in nature a protein-ligand pair tends to always find the same conformation, an ideal molecular docking algorithm would need to robustly obtain the global optimization of the objective function.
 
-The presented work aims to propose a solution to the docking problem from an approach in which both the protein and the ligand are considered rigid. This case appears in living organisms, for example, in transport proteins or neurotransmitters [[@klotz74]]. The project is a software to predict the ligand to protein molecular docking, considering geometrical and energetical restrictions through the use of evolutionary and parallelization techniques.
+The presented work aims to propose a solution to the docking problem from an approach in which both the protein and the ligand are considered rigid. This case appears in living organisms, for example, in transport proteins or neurotransmitters [[@klotz74]]. The project is a computational tool to predict the ligand to protein molecular docking, considering certain geometrical and energetical restrictions through the use of evolutionary and parallelization techniques.
 
 
 
 # Methodology
-The proposed solution consists in a modular multiplatform system implemented in the Python 2.7 platform. It is distributed as an add-on to the popular molecular structure visualization program PyMOL [[@pymol16]]. As an auxiliary tool, the de-facto molecular dynamics simulation package, GROMACS [[@szilard15]], is used to obtain the free energy in any proposed conformations, so to have an heuristic to optimize. The problem is then optimized by a Genetic Algorithm following the Age Layered Population Structure (ALPS) model [[@hornby09]], which presents a parallel nature and accomodates the requirements of the problem.
+The proposed solution consists in a modular multiplatform system implemented in the Python 2.7 platform. It is distributed as an add-on to the popular molecular structure visualization program PyMOL [[@pymol16]]. As an auxiliary tool, the de-facto molecular dynamics simulation package, GROMACS [[@szilard15]], is used to obtain the free energy in any proposed conformations, so to have an heuristic to optimize. The problem is then optimized by a Genetic Algorithm (GA) following the Age Layered Population Structure (ALPS) model [[@hornby09]], which presents a parallel nature and accomodates the requirements of the problem.
 
 ## Docking problem representation
 The molecular docking problem is commonlly seen as an exploratory optimization problem in a five dimensional real-valued space. Three of the variables correspond to the traslation of a molecule in respect of the other, while the remaining two represent the relative rotation of the molecules in respect to a reference. [[@garzon09]]
@@ -33,9 +33,11 @@ The prediction system was initially developed aiming for a more limited search, 
 
 
 ## Optimization algorithm: ALPS GA
-Given the nature of the problem and the importance of finding consistently the global optimum, the algorithm selected to find the best conformation was the Age Layered Population Structure Genetic Algorithm. This model was designed with the goal of reducing premature convergence and has shown to achieve better results than other techniques [[@hornby09]].
+Given the nature of the problem and the importance of finding consistently the global optimum, an adequate optimization algorithm would need to be robust and exhaustive, additionally to the implicit concerns for efficiency and correctness. For this reasons the Age Layered Population Structure model was selected.
 
-The ALPS model proposes to execute a population-based optimization technique in several semi-independent _layers_, each with its own population. An _age_ concept is introduced, describing the number of iterations for which the information of each solution has been present. Individuals born from recombination have the age of their older parent, while the ones created randomly start with age 0; for each iteration that they remain as candidate solutions, their age increases by 1.
+ALPS was designed with the goal of reducing premature convergence and has shown to achieve better, more consistent results than other techniques [[@hornby09]].
+
+The ALPS model consists in executing a population-based optimization technique in several semi-independent _layers_, each with its own population. An _age_ concept is introduced, describing the number of iterations for which the information of each solution has been present. Individuals born from recombination have the age of their older parent, while the ones created randomly start with age 0; for each iteration that they remain as candidate solutions, their age increases by 1.
 
 The population is then arranged in islands according to age limits. Each layer holds solutions up to a certain age in its population and when a solution reaches the limit, it migrates to the next layer. During the population recombination phase of each iteration in a layer, the candidate solutions to be combined are taken from the union of the populations of the current layer and the previous one.
 
@@ -45,7 +47,7 @@ Figure \ref{flow} shows the overall sequence of steps of the algorithm. The main
 
 ![Flowchart of the optimization algorithm. \label{flow}](papers/alpsga.png)
 
-The parameters in Table \ref{params} were set as they were found performing best during testing. They can also be manually reset through a configuration file.
+The parameters in Table \ref{params} were set as they were found performing best during testing. This considering, in the following order, computation time, diversity across layers and within the population islands, feasibility to be run on consumer hardware, previous theoretical calculations and quality of resulting predictions. They can be manually reset through a configuration file.
 
 -------------------------------------------------------------------------------
     Parameter         Description
@@ -72,9 +74,13 @@ $n_{layers}$          Number of ALPS layers to be parallelly executed.
 
 Table: Variable parameters for ALPS GA. \label{params}
 
-Among the most particular ones is the age limit on the first layer $\mathrm{age}_\mathrm{max}^0$. This is relevant since, as mentioned previously, when it is reached, the population is replaced by new randomized individuals and thus implies the rate at which fully random information is introduced to the algorithm.
+Among the most particular ones is the age limit on the first layer $\mathrm{age}_\mathrm{max}^0$. This is relevant since, as mentioned previously, when it is reached, the population is replaced by new randomized individuals and thus implies the rate at which fully random information is introduced to the algorithm. It's important to keep this relatively low in order to avoid stagnation when reaching a population with a locally optimum feature set.
 
-Also this parameter along with the overall aging distribution scheme $\mathrm{scheme}_\mathrm{aging}$ gives the actual limits on all the layers. Besides being used by the ALPS model, these limits influence the selection pressure in each layer, as detailed in Sect. \ref{selection.}. The available distribution schemes are: lineal, polynomial, exponential and Fibonacci, as proposed in the literature [[@hornby09]].
+Also this parameter along with the overall aging distribution scheme $\mathrm{scheme}_\mathrm{aging}$ gives the actual limits on all the layers. Besides being used by the ALPS model, these limits influence the selection pressure in each layer, as detailed in Sect. \ref{selection.}. The available distribution schemes are: linear, polynomial, exponential and Fibonacci, as proposed in the literature [[@hornby09]]. The number of layer to be run $n_{layers}$ can be seen as a derived parameter to be set accordingly to the desired age bounds and iteration hard limit $\mathrm{iter}_\textrm{max}$.
+
+In addition to this ALPS specific parameters, the quality of the results is heavily dependent on the population size $\mu$, but so is the computation time. On the other hand, the remaining standard GA parameters, mutation rate $\mathrm{rate}_\mathrm{mutation}$ and crossover ratio $\mathrm{rate}_\mathrm{mutation}$ tend to have more defined values for problems like the present one.
+
+There is a complex interaction between this concepts in the algorithm and the probability of finding the global optimum relies on fitting the ALPS specific parameters along with the population size, according to the search space and computation time requirements.
 
 ### Selection.
 The selection method used is the tournament selection, chosen due to its low computational complexity and the ease to adjust the selective pressure or elitism by simply varying the tournament size. A varying pressure is used in each layer to generate greater variety in the first layers and a more elitist selection as approaching to the last one.

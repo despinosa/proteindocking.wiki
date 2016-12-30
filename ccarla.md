@@ -82,7 +82,7 @@ The selection method used is the tournament selection, chosen due to its low com
 From the literature [[@goldberg91]], once the best possible solution exists in the population of a GA with tournament selection, a method for calculating the takeover time is known. This is the number of iterations needed for the best solution to take over the entire population, i.e. the population consists solely of clones of this best individual.
 
 \begin{equation} \label{known}
-t_\mathrm{takeover} = \frac{1}{\ln n_\mathrm{tourn}} (\ln \mu + \ln (\ln \mu))
+t_\mathrm{takeover} = \frac{1}{\ln n_\mathrm{tourn}} (\ln \mu + \ln (\ln \mu)).
 \end{equation}
 
 Where the desired takeover time $t_\mathrm{takeover}$  is given by (\ref{known}) and $n_\mathrm{tourn}$ is the number of individuals to participate in each tournament.
@@ -90,7 +90,7 @@ Where the desired takeover time $t_\mathrm{takeover}$  is given by (\ref{known})
 Then the variable pressure is achieved by proposing a desired takeover time in funciton of both the age limit in the layer $\mathrm{age}_\mathrm{max}$ and the overall iteration limit $\mathrm{iter}_\mathrm{max}$: <!-- , as shown in (\ref{proposed}). -->
 
 \begin{equation} \label{proposed}
-t_\mathrm{takeover} = \frac{\mathrm{iter}_\mathrm{max}}{\mathrm{age}_\mathrm{max}}
+t_\mathrm{takeover} = \frac{\mathrm{iter}_\mathrm{max}}{\mathrm{age}_\mathrm{max}}.
 \end{equation}
 
 This results in a relaxed, high diversity selection in the lower levels and a more elitist selection through each of the higher layers. Also, the quotient balances each layer's requirements with the limit of iterations actually available to explore the search space.
@@ -98,7 +98,7 @@ This results in a relaxed, high diversity selection in the lower levels and a mo
 From (\ref{known}), the required tournament size for each layer: <!-- is given by (\ref{result}). -->
 
 \begin{equation} \label{result}
-n_\mathrm{tourn} = (\mu \ln \mu) ^ {t_\mathrm{takeover}^{-1}} = (\mu \ln \mu) ^ {\frac{\mathrm{age}_\mathrm{max}}{\mathrm{iter}_\mathrm{max}}}
+n_\mathrm{tourn} = (\mu \ln \mu) ^ {t_\mathrm{takeover}^{-1}} = (\mu \ln \mu) ^ {\frac{\mathrm{age}_\mathrm{max}}{\mathrm{iter}_\mathrm{max}}}.
 \end{equation}
 
 ### Replacement.

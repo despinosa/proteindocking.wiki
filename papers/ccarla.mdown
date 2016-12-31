@@ -10,7 +10,7 @@ The first molecular docking prediction systems used the Fast Fourier Transform t
 
 In present day, molecular docking is usually approached as an optimization problem. Parting from the molecular structure of two biomolecules, the protein and the ligand, the most stable bound conformation is to be found. This implies that its free energy is mininum, so an intuitive heuristic presents to find the naturally occuring conformation.
 
-On one hand, a scoring function has to selectively discriminate valid from invalid conformations, based on their total free energy. This function is to be minimized by an exploratory algorithm, at which point the predicted docking conformation has been found. Since in nature a protein-ligand pair tends to always find the same conformation, an ideal molecular docking algorithm would need to robustly obtain the global optimization of the objective function.
+On one hand, a scoring function has to selectively discriminate valid from invalid conformations, based on their total free energy. This function is to be minimized by an exploratory algorithm, at which point the predicted docking conformation has been found. Since in nature a protein-ligand pair tends to always find the same conformation, an ideal exploratory algorithm for this end would need to robustly obtain the global optimization of the objective function.
 
 The presented work aims to propose a solution to the docking problem from an approach in which both the protein and the ligand are considered rigid. This case appears in living organisms, for example, in transport proteins or neurotransmitters [[@klotz74]]. The project is a computational tool to predict the ligand to protein molecular docking, considering certain geometrical and energetical restrictions through the use of evolutionary and parallelization techniques.
 
@@ -35,7 +35,7 @@ The prediction system was initially developed aiming for a more limited search, 
 ## Optimization algorithm: ALPS GA
 Given the nature of the problem and the importance of finding consistently the global optimum, an adequate optimization algorithm would need to be robust and exhaustive, additionally to the implicit concerns for efficiency and correctness. For this reasons the Age Layered Population Structure model was selected.
 
-ALPS was designed with the goal of reducing premature convergence and has shown to achieve better, more consistent results than other techniques [[@hornby09]].
+ALPS was designed with the goal of reducing premature convergence and has shown to achieve better, more consistent results than other techniques [[@hornby09]]. <!-- poner mas aqui -->
 
 The ALPS model consists in executing a population-based optimization technique in several semi-independent _layers_, each with its own population. An _age_ concept is introduced, describing the number of iterations for which the information of each solution has been present. Individuals born from recombination have the age of their older parent, while the ones created randomly start with age 0; for each iteration that they remain as candidate solutions, their age increases by 1.
 
@@ -206,8 +206,6 @@ Table: Performance evaluation of the system against an equivalent sequential imp
 The present work incorporates knowledge from diverse disciplines, mainly Evolutionary Computing, Operating Systems, Parallel Computing, Computer Graphics and Bioinformatics to propose an efficient solution to this well defined problem within molecular biology. The original version mentioned in Sect. \ref{limiting-exploration-to-preidentified-cavities.}, and subject of the previous work [[@self16]], displays an effectiveness of 75% successful predictions. Being an auxiliary system, this rate of success is quite satisfactory and can be a great aid to assess the viability of a proposed drug.
 
 For the presented system, the observed results are still not acceptable. Work remains to be done in the objective function, since it currently doesn't seem to reflect the behavior observed in nature. The introduction of some local search using Molecular Dynamics simulations is also being considered to improve in this respect.
-
-\newpage
 
 The performance on the other hand is better than originally planned, even when running on suboptimal hardware [[@self16]]. Convergence is fast and robust, achieving consistently the best considered solution throughout several executions, thanks to the ample search achieved with the methods presented. The improvement in the execution time of the parallel variant is within the expected; since the layers don't start simultaneously, the intuitive expectation of an ideal ten fold performance gain wouldn't be realistic.
 

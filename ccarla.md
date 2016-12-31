@@ -37,7 +37,7 @@ This version of the system is throughly documented in the full report [[@self16]
 ## Optimization algorithm: ALPS GA
 Given the nature of the problem and the importance of finding consistently the global optimum, an adequate optimization algorithm would need to be robust and exhaustive, additionally to the implicit concerns for efficiency and correctness. For this reasons the Age Layered Population Structure model was selected.
 
-ALPS was designed with the goal of reducing premature convergence and has shown to achieve better, more consistent results than other techniques [[@hornby09]]. <!-- poner mas aqui -->
+ALPS was designed with the goal of reducing premature convergence and has shown to achieve better, more consistent results than other techniques.  ALPS differs from other EAs in that it segregates the population into multiple layers using a novel measure of age, and it reduces premature convergence by introducing a new group of randomly generated individuals at regular intervals. This approach can be thought of as combining multiple, independent search runs that are done sequentially into a single, multi-layered meta-run [[@hornby09]].
 
 The ALPS model consists in executing a population-based optimization technique in several semi-independent _layers_, each with its own population. An _age_ concept is introduced, describing the number of iterations for which the information of each solution has been present. Individuals born from recombination have the age of their older parent, while the ones created randomly start with age 0; for each iteration that they remain as candidate solutions, their age increases by 1.
 

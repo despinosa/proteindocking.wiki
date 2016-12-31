@@ -33,7 +33,8 @@ The prediction system was initially developed aiming for a more limited search, 
 
 This version of the system is throughly documented in the full report [[@self16]], although the current focus of development is around an autonomous free search.
 
-In some cases, the algorithm tended to return predictions where the molecules were so far away from each other, they were no unfavorable interactions between them. For this reason, a penalty had to be introduced to the scoring function which is then added to the potential energy. It relates the distance between the molecules as follows:
+### Scoring function tuning.
+In some cases, the algorithm tended to return predictions where the molecules were so far away from each other, they were no unfavorable interactions between them, thus returning very low potential energy values when the predictions were obviously unaccurate. For this reason, a penalty was introduced, which is simply added to the potential energy. It relates the distance between the molecules as follows:
 
 \begin{equation} \label{penalty}
 \mathrm{penalty}_\mathrm{pair} = \frac{\exp (\pi s_\mathrm{pair})}{\mathrm{score}_\mathrm{cavity}},
@@ -45,9 +46,9 @@ where $s_\mathrm{pair}$ is the distance between the pair of molecules and $\math
 ## Optimization algorithm: ALPS GA
 Given the nature of the problem and the importance of finding consistently the global optimum, an adequate optimization algorithm would need to be robust and exhaustive, additionally to the implicit concerns for efficiency and correctness. For this reasons the Age Layered Population Structure model was selected.
 
-ALPS was designed with the goal of reducing premature convergence and has shown to achieve better, more consistent results than other techniques.  ALPS differs from other EAs in that it segregates the population into multiple layers using a novel measure of age, and it reduces premature convergence by introducing a new group of randomly generated individuals at regular intervals. This approach can be thought of as combining multiple, independent search runs that are done sequentially into a single, multi-layered meta-run [[@hornby09]].
+ALPS was designed with the goal of reducing premature convergence and has shown to achieve better, more consistent results than other techniques. It differs from other Evollutionary Algorithm models in that it segregates the population into multiple layers using a novel measure of age, and reduces premature convergence by introducing a new group of randomly generated individuals at regular intervals. This approach can be thought of as combining multiple, independent search runs that are done sequentially into a single, multi-layered meta-run. [[@hornby09]]
 
-The ALPS model consists in executing a population-based optimization technique in several semi-independent _layers_, each with its own population. An _age_ concept is introduced, describing the number of iterations for which the information of each solution has been present. Individuals born from recombination have the age of their older parent, while the ones created randomly start with age 0; for each iteration that they remain as candidate solutions, their age increases by 1.
+The ALPS model contemplates executing a population-based optimization technique in several semi-independent _layers_, each with its own population. An _age_ concept is introduced, describing the number of iterations for which the information of each solution has been present. Individuals born from recombination have the age of their older parent, while the ones created randomly start with age 0; for each iteration that they remain as candidate solutions, their age increases by 1.
 
 The population is then arranged in islands according to age limits. Each layer holds solutions up to a certain age in its population and when a solution reaches the limit, it migrates to the next layer. During the population recombination phase of each iteration in a layer, the candidate solutions to be combined are taken from the union of the populations of the current layer and the previous one.
 
@@ -157,11 +158,11 @@ On the other hand, interfacing through file system to GROMACS implies a heavy I/
 
 
 # Results
-To evaluate the validity of the predictions, the system was tested with a set well studied cases on the aided search implementation, which is documented and available in the previous work [[@self16]]. The free search version was tested only with one of the test cases, "The Geometry of the Reactive Site and of the Peptide Groups in Trypsin, Trypsinogen and its Complexes with Inhibitors", which is available in the Protein Data Bank with the identifier 3PTB [[@pdb-3ptb]]. Both the presented software and an equivalent secuential implementation were executed in an 8 core desktop PC running Windows 10 Pro with a native GROMACS installation.
+To evaluate the validity of the predictions, the system was tested with a set of four well studied cases on the aided search implementation. The free search version was tested only with one of the test cases, "The Geometry of the Reactive Site and of the Peptide Groups in Trypsin, Trypsinogen and its Complexes with Inhibitors", which is available in the Protein Data Bank with the identifier 3PTB [[@pdb-3ptb]]. Both the presented software and an equivalent secuential implementation were executed in an 8 core desktop PC running Windows 10 Pro with a native GROMACS installation.
+
+As anticipated, the aided search implementation shows dramatically better both execution times and the result accuracy, with three out of four cases reaching the expected results within 0.01 RMSD (root mean-square deviation). Furthermore, the tests were ran 10 times to ensure the desired robustness and all of them outputted very similar results. Results and convergence data are available in the previous work [[@self16]].
 
 The variable parameters for the ALPS GA (Table \ref{params}) were set mainly empirically as shown in Table \ref{values}.
-
-Both the execution time and the accuracy of the results are dramatically better in the aided search implementation, with three out of four cases reaching the expected results within 0.01 RMSD (root mean-square deviation). Furthermore, the tests were run 10 times to ensure the desired robustness and all of them outputted very similar results. Results and convergence data are not shown for this tests, they can be consulted in [[@self16]].
 
             Parameter                        Value
 -----------------------------------   ------------------
@@ -175,39 +176,39 @@ $n_{layers}$                          10, 4 for aided
 
 Table: Values for the variable parameters in Table \ref{params}. \label{values}
 
-Figure \ref{plot} shows the evolution of the score of the best individual throughout the execution of the free search version. This test, under this conditions, was executed once only and only for this case. Several other less formal runs were required to set the parameters to their current values and all had a tendency to similarly stray from the desired outcome, although in different directions.
+Figure \ref{plot} shows the evolution of the score of the best individual throughout the execution of the free search version. This test, under the mentioned conditions, was executed only once and only for this case. Several other not documented runs were required to set the parameters to their current values and all had a tendency to similarly stray from the desired outcome, although in different directions.
 
 ![Convergence plot for the 3PTB test case. \label{plot}](papers/plot.png)
 
-The proposed docked conformation is shown in Fig. \ref{structure}, along with the one observed in nature. The backbone of the protein is represented as a wireframe, while the full atomic stucture of the ligand is shown for both conformations.
+The proposed docking conformation is shown in Fig. \ref{structure}, along with the one observed in nature. The backbone of the protein is represented as a wireframe, while the full atomic stucture of the ligand is shown for both conformations.
 
 ![Visualization of the predicted docked conformation (green, left) and the expected one (orange, right) for the 3PTB test case. \label{structure}](papers/structure.png)
 
-To gauge the performance gain of a parallel implementation, the presented system was compared to a sequential equivalent implementation, as described by Table \ref{performance}. The computation time was almost threefold in the secuential variant, while only averaging at 8% less CPU usage and resulting, as expected, in similarly accurate predictions.
+To gauge the performance gain of a parallel implementation, the presented system was compared to a sequential implementation of the free search version, as described by Table \ref{performance}. The computation time was almost threefold in the secuential variant, while only averaging at 8% less CPU usage than the parallel free search. Both resulted, as expected, in similar predictions, although not sufficiently accurate. The aided search version, on the other hand, predicted the expected conformation using dramatically less time and resources (see Table \ref{values}).
 
 -------------------------------------------------------------------------------
-Metric                    Aided search      Free search     Free search (seq.)
----------------------- ----------------- ----------------- --------------------
-Execution time         19m 42s           3h 53m 24s        11h 00m 20s
+Metric                   Aided search      Free search     Free search (seq.)
+--------------------- ----------------- ----------------- ---------------------
+Execution time        18m 37s           3h 53m 24s        11h 00m 20s
 
-Average CPU usage      17%               22%               14%
+Average CPU usage     16%               22%               14%
 
-Score of the best      $-9124 \:         $-9133 \:         $-9157 \:
-prediction             \mathrm{kJ/mol}$  \mathrm{kJ/mol}$  \mathrm{kJ/mol}$
+Best score            $-9124 \:         $-9133 \:         $-9157 \:
+                      \mathrm{kJ/mol}$  \mathrm{kJ/mol}$  \mathrm{kJ/mol}$
 -------------------------------------------------------------------------------
 
-Table: Performance evaluation of the system against an equivalent sequential implementation. \label{performance}
+Table: Performance evaluation of both versions of system against an equivalent sequential implementation. \label{performance}
 
-It is notable that the prediction for this test case did not produce the expected outcome. Furthermore the score of the prediction shows a lower value than in the aided search, despite this last one is much more accurate. This fact indicates that the potential energy as returned by GROMACS is no longer a good enough objective function when releasing the constraint of exploring a predefined small cavity.
+It is notable that the prediction for this test case did not produce the expected outcome. Furthermore the scores for the free search show lower values than for the aided search, despite this last one is much more accurate. This fact indicates that the scoring function as presented in Sect. \ref{scoring-function-tuning} is no longer appropiate for the problem when releasing the constraint of exploring a predefined small cavity.
+
+\newpage
 
 
 
 # Conclusion
 Molecular docking is a key unsolved problem in Bioinformatics with important aplications in modern drug design. The present work incorporates knowledge from diverse disciplines, mainly Evolutionary Computing, Operating Systems, Parallel Computing, Computer Graphics and Bioinformatics to propose an efficient solution to this well defined problem within Biology.
 
-Results were mixed, with the free search version underperforming. While this is currently the primary aim of the project, the aided search alternative displays an effectiveness of 75% accurate predictions.
-
-Being an auxiliary system, this rate of success is quite satisfactory and can be a great aid to assess the viability of a proposed drug. This allows for quick assessments when performing in a drug screening kind of scenario, given that the target protein structure has to be previously processed by LISE or otherwise analyzed.
+Results were mixed, with the free search version underperforming. While this is currently the primary aim of the project, the aided search alternative displays an effectiveness of 75% accurate predictions. Being an auxiliary system, that rate of success is quite satisfactory and can be a great aid to assess the viability of a proposed drug. The software allows for quick assessments when performing in a drug screening kind of scenario, given that the target protein structure has to be previously processed by LISE or otherwise analyzed.
 
 Regardless, work remains to be done in the objective function, since it currently doesn't seem to fully reflect the behavior observed in nature. The introduction of some local search using Molecular Dynamics simulations is also being considered to refine the free search process.
 

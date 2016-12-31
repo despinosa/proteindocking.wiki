@@ -26,12 +26,20 @@ The system recieves as a description of the problem the atomic structures of the
 
 The problem is encoded then as a five-value floating precision array, as mentioned before. A typical Python installation uses floating precision of 53 bits, which would give a total of $(2^{53})^6 \approx 5.34 \cdot 10^{95}$ posible combinations. This high precision permits to explore practically all of the search space, and makes evident the impossiblility to exhaustively search for the best solution since the amount of them approaches a gogol.
 
-As mentioned earlier, the scoring function to be minimized is the potential energy in a given proposed state given that the bound conformation that appears in nature has the minimum energy. The energy is obtained by generating the atomic structure corresponding to the proposed conformation to then perform the potential energy calculation through _pipe_ Inter-Process Communication (IPC) to GROMACS binaries.
+As mentioned earlier, the scoring function to be minimized is derived from the potential energy in a given proposed state given that the bound conformation that appears in nature has the minimum energy. The energy is obtained by generating the atomic structure corresponding to the proposed conformation to then perform the potential energy calculation through _pipe_ Inter-Process Communication (IPC) to GROMACS binaries.
 
 ### Limiting exploration to preidentified cavities.
 The prediction system was initially developed aiming for a more limited search, in which a set of previously identified cavities of the protein is given as an input. The format of the input file is as stablished by external binding site prediction tool LISE [[@xie12]]. Both the execution time and the accuracy of the results are dramatically better in this implementation, allowing for quick assessments when performing in a drug screening kind of scenario, given that the target protein structure has to be previously processed by LISE or otherwise analyzed. 
 
 This version of the system is throughly documented in the full report [[@self16]], although the current focus of development is around an autonomous free search.
+
+In some cases, the algorithm tended to return predictions where the molecules were so far away from each other, they were no unfavorable interactions between them. For this reason, a penalty had to be introduced to the scoring function which is then added to the potential energy. It relates the distance between the molecules as follows:
+
+\begin{equation} \label{penalty}
+\mathrm{penalty}_\mathrm{pair} = \frac{\exp (\pi s_\mathrm{pair})}{\mathrm{score}_\mathrm{cavity}},
+\end{equation}
+
+where $s_\mathrm{pair}$ is the distance between the pair of molecules and $\mathrm{score}_\mathrm{cavity}$ is the score assigned to the cavity, which by definition from LISE is of an exponential order. This parameter is set to 1 on the free search implementation where there is no concept of cavities.
 
 
 ## Optimization algorithm: ALPS GA
@@ -95,7 +103,7 @@ t_\mathrm{takeover} = \frac{1}{\ln n_\mathrm{tourn}} (\ln \mu + \ln (\ln \mu)),
 
 where the desired takeover time $t_\mathrm{takeover}$  is given by (\ref{known}) and $n_\mathrm{tourn}$ is the number of individuals to participate in each tournament.
 
-Then the variable pressure is achieved by proposing a desired takeover time in funciton of both the age limit in the layer $\mathrm{age}_\mathrm{max}$ and the overall iteration limit $\mathrm{iter}_\mathrm{max}$: <!-- , as shown in (\ref{proposed}). -->
+Then the variable pressure is achieved by proposing a desired takeover time in funciton of both the age limit in the layer $\mathrm{age}_\mathrm{max}$ and the overall iteration limit $\mathrm{iter}_\mathrm{max}$:
 
 \begin{equation} \label{proposed}
 t_\mathrm{takeover} = \frac{\mathrm{iter}_\mathrm{max}}{\mathrm{age}_\mathrm{max}}.
@@ -135,22 +143,6 @@ As shown in Fig. \ref{flow}, there are only two kinds of interaction between pop
   \end{algorithmic}
 \end{algorithm}
 
-<!-- \begin{algorithm}[caption={Per layer ALPS GA parallel execution.}, label={pseudo}]
-begin
- while not finished do
-  set pool := this_layer.population + copy(prev_layer.population)
-  signal event::copied
-  set offspring := reproduce(pool)
-  set offspring := mutate(offspring)
-  do sort(offspring) // calculate and sort individuals according to score
-  wait event::copied from next_layer
-  wait event::replaced from prev_layer
-  set this_layer.population := elitism(offspring, this_layer.population)
-  do redistribute(this_layer.population)
-  signal event::replaced
-end
-\end{algorithm}
- -->
 By far, the most computationally costly stage of the algorithm happens at line \ref{sort}, since the score of each individual is calculated just in time it is required during the sorting. The proposed synchronization allows for this step run fully parallelly while ensuring the uniform execution of all threads.
 
 ## Technical details
@@ -169,7 +161,7 @@ To evaluate the validity of the predictions, the system was tested with a set we
 
 The variable parameters for the ALPS GA (Table \ref{params}) were set mainly empirically as shown in Table \ref{values}.
 
-Both the execution time and the accuracy of the results are dramatically better in the aided search implementation, with three out of four cases reaching the expected results within 0.01 RMSD (root mean-square deviation). Furthermore, the tests were run 10 times to ensure the desired robustness and all of them outputted very similar results. Convergence data is not shown for this tests; it can be consulted in [[@self16]].
+Both the execution time and the accuracy of the results are dramatically better in the aided search implementation, with three out of four cases reaching the expected results within 0.01 RMSD (root mean-square deviation). Furthermore, the tests were run 10 times to ensure the desired robustness and all of them outputted very similar results. Results and convergence data are not shown for this tests, they can be consulted in [[@self16]].
 
             Parameter                        Value
 -----------------------------------   ------------------
@@ -187,31 +179,33 @@ Figure \ref{plot} shows the evolution of the score of the best individual throug
 
 ![Convergence plot for the 3PTB test case. \label{plot}](papers/plot.png)
 
-The proposed docked conformation is shown in Fig. \ref{structure}, along with the one observed in nature. The backbone of the protein is represented as a wireframe, while the full atomic stucture of the ligand is shown for both conformations. It is notable that the prediction for this test case did not produce the expected outcome.
+The proposed docked conformation is shown in Fig. \ref{structure}, along with the one observed in nature. The backbone of the protein is represented as a wireframe, while the full atomic stucture of the ligand is shown for both conformations.
 
 ![Visualization of the predicted docked conformation (green, left) and the expected one (orange, right) for the 3PTB test case. \label{structure}](papers/structure.png)
 
 To gauge the performance gain of a parallel implementation, the presented system was compared to a sequential equivalent implementation, as described by Table \ref{performance}. The computation time was almost threefold in the secuential variant, while only averaging at 8% less CPU usage and resulting, as expected, in similarly accurate predictions.
 
 -------------------------------------------------------------------------------
-Metric                          Presented system        Secuential equivalent
-------------------------------- ----------------------- -----------------------
-Execution time                  3h 53m 24s              11h 00m 20s
+Metric                    Aided search      Free search     Free search (seq.)
+---------------------- ----------------- ----------------- --------------------
+Execution time         19m 42s           3h 53m 24s        11h 00m 20s
 
-Average CPU usage               22%                     14%
+Average CPU usage      17%               22%               14%
 
-Score of the best prediction    $-9133 \:               $-9157 \:
-                                \mathrm{kJ / mol}$      \mathrm{kJ / mol}$
+Score of the best      $-9124 \:         $-9133 \:         $-9157 \:
+prediction             \mathrm{kJ/mol}$  \mathrm{kJ/mol}$  \mathrm{kJ/mol}$
 -------------------------------------------------------------------------------
 
 Table: Performance evaluation of the system against an equivalent sequential implementation. \label{performance}
+
+It is notable that the prediction for this test case did not produce the expected outcome. Furthermore the score of the prediction shows a lower value than in the aided search, despite this last one is much more accurate. This fact indicates that the potential energy as returned by GROMACS is no longer a good enough objective function when releasing the constraint of exploring a predefined small cavity.
 
 
 
 # Conclusion
 Molecular docking is a key unsolved problem in Bioinformatics with important aplications in modern drug design. The present work incorporates knowledge from diverse disciplines, mainly Evolutionary Computing, Operating Systems, Parallel Computing, Computer Graphics and Bioinformatics to propose an efficient solution to this well defined problem within Biology.
 
-Results were mixed, with the free search version underperforming. While this is currently the primary aim of the project, the aided search alternative displays an effectiveness of 75% successful predictions.
+Results were mixed, with the free search version underperforming. While this is currently the primary aim of the project, the aided search alternative displays an effectiveness of 75% accurate predictions.
 
 Being an auxiliary system, this rate of success is quite satisfactory and can be a great aid to assess the viability of a proposed drug. This allows for quick assessments when performing in a drug screening kind of scenario, given that the target protein structure has to be previously processed by LISE or otherwise analyzed.
 

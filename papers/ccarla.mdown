@@ -4,9 +4,9 @@
 # Introduction
 The molecular docking of drug to protein structures is a key step in the rational approach to drug development. When binding certain small ligands to some larger biomolecule, great physical changes occur; the docked conformation shows a complementarity in energy and geometry [[@teodoro01]]. The molecular docking problem is defined as the process of searching ligands that bind to a protein in a geometrically and energetically acceptable way to both molecules. It has been formulated as an energy optimization problem through the posible ligand-protein conformations.
 
-Specialized docking prediction algorithms can be used to face this problem. Any such algorithm would focus on finding the protein-ligand bound conformation with a minimum free energy, and do so in a computable time. This is relevant given the nature of the experiment; there is an infinity of posible docking conformations.
+Specialized docking prediction algorithms can be used to face this problem. Any such algorithm would focus on finding the protein-ligand bound conformation with a minimum free energy, and do so in a computable time. This is relevant given the nature of the experiment; the amount of posible docking conformations is uncountable.
 
-The first molecular docking prediction systems used the Fast Fourier Transform to achieve an efficient representation of the search space [[@bajaj11]]. More recently, other systems have employed biochemical knowledge of the docking process to assess the predictions; these systems include representations of the molecules' shape and physiochemical information [[@geppert10]].
+The first molecular docking prediction systems used the Fast Fourier Transform to achieve an efficient representation of the search space [[@bajaj11]]. More recently, other systems have employed biochemical knowledge of the docking process to assess the predictions; these systems include representations of the molecules' shape and physicochemical information [[@geppert10]].
 
 In present day, molecular docking is usually approached as an optimization problem. Parting from the molecular structure of two biomolecules, the protein and the ligand, the most stable bound conformation is to be found. This implies that its free energy is mininum, so an intuitive heuristic presents to find the naturally occuring conformation.
 
@@ -24,14 +24,12 @@ The molecular docking problem is commonlly seen as an exploratory optimization p
 
 The system recieves as a description of the problem the atomic structures of the molecules to be docked, along with a topology file required by the GROMACS to compute the free energy.
 
-The problem is encoded then as a five-value floating precision array, as mentioned before. A typical Python installation uses floating precision of 53 bits, which would give a total of $(2^{53})^6 \approx 5.34 \cdot 10^{95}$ posible combinations. This high precision permits to explore practically all of the search space, and makes evident the impossiblility to exhaustively search for the best solution since the amount of them approaches a gogol.
+The problem is encoded then as a five-value floating precision array, as described before. A typical Python installation uses floating precision of 53 bits, which would give a total of $(2^{53})^6 \approx 5.34 \cdot 10^{95}$ posible combinations. This high precision permits to explore practically all of the search space, and makes evident the impossiblility to exhaustively search for the best solution since the amount of them approaches a gogol.
 
 As mentioned earlier, the scoring function to be minimized is derived from the potential energy in a given proposed state given that the bound conformation that appears in nature has the minimum energy. The energy is obtained by generating the atomic structure corresponding to the proposed conformation to then perform the potential energy calculation through _pipe_ Inter-Process Communication (IPC) to GROMACS binaries.
 
 ### Limiting exploration to preidentified cavities.
-The prediction system was initially developed aiming for a more limited search, in which a set of previously identified cavities of the protein is given as an input. The format of the input file is as stablished by external binding site prediction tool LISE [[@xie12]]. Both the execution time and the accuracy of the results are dramatically better in this implementation, allowing for quick assessments when performing in a drug screening kind of scenario, given that the target protein structure has to be previously processed by LISE or otherwise analyzed. 
-
-This version of the system is throughly documented in the full report [[@self16]], although the current focus of development is around an autonomous free search.
+The prediction system was initially developed aiming for a more limited search, in which a set of previously identified cavities of the protein is given as an input. The format of the input file is as stablished by external binding site prediction tool LISE [[@xie12]].  This version of the system is throughly documented in the full report [[@self16]], although the current focus of development is around an autonomous free search.
 
 ### Scoring function tuning.
 In some cases, the algorithm tended to return predictions where the molecules were so far away from each other, they were no unfavorable interactions between them, thus returning very low potential energy values when the predictions were obviously unaccurate. For this reason, a penalty was introduced, which is simply added to the potential energy. It relates the distance between the molecules as follows:
@@ -42,11 +40,16 @@ In some cases, the algorithm tended to return predictions where the molecules we
 
 where $s_\mathrm{pair}$ is the distance between the pair of molecules and $\mathrm{score}_\mathrm{cavity}$ is the score assigned to the cavity, which by definition from LISE is of an exponential order. This parameter is set to 1 on the free search implementation where there is no concept of cavities.
 
+### Molecular dynamics.
+The physics calculations were performed using the GROMACS molecular dynamics package. This package emulates the physical interactions observed in nature through complex hundred (or thousand) parameter Lagrangian Mechanics equations. Given that they all provide just an approximation, it's key to select a force field appropiate to the problem at hand.
+
+During the validation of the project, most of the ligand description files were obtained from the Automated Topology Builder (ATB) [[@atb16]], so the default force field on the system is a modified GROMOS54A7 as used by ATB. It is a good fit since it incorporates the previous revisions in this  Any GROMACS compatible force field can be used.
+
 
 ## Optimization algorithm: ALPS GA
 Given the nature of the problem and the importance of finding consistently the global optimum, an adequate optimization algorithm would need to be robust and exhaustive, additionally to the implicit concerns for efficiency and correctness. For this reasons the Age Layered Population Structure model was selected.
 
-ALPS was designed with the goal of reducing premature convergence and has shown to achieve better, more consistent results than other techniques. It differs from other Evollutionary Algorithm models in that it segregates the population into multiple layers using a novel measure of age, and reduces premature convergence by introducing a new group of randomly generated individuals at regular intervals. This approach can be thought of as combining multiple, independent search runs that are done sequentially into a single, multi-layered meta-run. [[@hornby09]]
+ALPS was designed with the goal of reducing premature convergence and has shown to achieve better, more consistent results than other techniques. It differs from other Evolutionary Algorithm models in that it segregates the population into multiple layers using a novel measure of age, and reduces premature convergence by introducing a new group of randomly generated individuals at regular intervals. This approach can be thought of as combining multiple, independent search runs that are done sequentially into a single, multi-layered meta-run. [[@hornby09]]
 
 The ALPS model contemplates executing a population-based optimization technique in several semi-independent _layers_, each with its own population. An _age_ concept is introduced, describing the number of iterations for which the information of each solution has been present. Individuals born from recombination have the age of their older parent, while the ones created randomly start with age 0; for each iteration that they remain as candidate solutions, their age increases by 1.
 
@@ -87,9 +90,9 @@ Table: Variable parameters for ALPS GA. \label{params}
 
 Among the most particular ones is the age limit on the first layer $\mathrm{age}_\mathrm{max}^0$. This is relevant since, as mentioned previously, when it is reached, the population is replaced by new randomized individuals and thus implies the rate at which fully random information is introduced to the algorithm. It's important to keep this relatively low in order to avoid stagnation when reaching a population with a locally optimum feature set.
 
-Also this parameter along with the overall aging distribution scheme $\mathrm{scheme}_\mathrm{aging}$ gives the actual limits on all the layers. Besides being used by the ALPS model, these limits influence the selection pressure in each layer, as detailed in Sect. \ref{selection.}. The available distribution schemes are: linear, polynomial, exponential and Fibonacci, as proposed in the literature [[@hornby09]]. The number of layer to be run $n_{layers}$ can be seen as a derived parameter to be set accordingly to the desired age bounds and iteration hard limit $\mathrm{iter}_\textrm{max}$.
+Also this parameter along with the overall aging distribution scheme $\mathrm{scheme}_\mathrm{aging}$ gives the actual limits on all the layers. Besides being used by the ALPS model, these limits influence the selection pressure in each layer, as detailed in Sect. \ref{selection.}. The available distribution schemes are: linear, polynomial, exponential and Fibonacci, as proposed in the literature [[@hornby09]]. The number of layers to be run $n_{layers}$ can be seen as a derived parameter to be set accordingly to the desired age bounds and iteration hard limit $\mathrm{iter}_\textrm{max}$.
 
-In addition to this ALPS specific parameters, the quality of the results is heavily dependent on the population size $\mu$, but so is the computation time. On the other hand, the remaining standard GA parameters, mutation rate $\mathrm{rate}_\mathrm{mutation}$ and crossover ratio $\mathrm{rate}_\mathrm{mutation}$ tend to have more defined values for problems like the present one.
+In addition to this ALPS specific parameters, the quality of the results is heavily dependent on the population size $\mu$, but so is the computation time. On the other hand, the remaining standard GA parameters, mutation rate $\mathrm{rate}_\mathrm{mutation}$ and crossover ratio $\mathrm{rate}_\mathrm{mutation}$ tend to have more standard values for the problem at hand.
 
 There is a complex interaction between this concepts in the algorithm and the probability of finding the global optimum relies on fitting the ALPS specific parameters along with the population size, according to the search space and computation time requirements.
 
@@ -199,9 +202,7 @@ Best score            $-9124 \:         $-9133 \:         $-9157 \:
 
 Table: Performance evaluation of both versions of system against an equivalent sequential implementation. \label{performance}
 
-It is notable that the prediction for this test case did not produce the expected outcome. Furthermore the scores for the free search show lower values than for the aided search, despite this last one is much more accurate. This fact indicates that the scoring function as presented in Sect. \ref{scoring-function-tuning} is no longer appropiate for the problem when releasing the constraint of exploring a predefined small cavity.
-
-\newpage
+It is notable that the prediction for this test case did not produce the expected outcome. Furthermore the scores for the free search show lower values than for the aided search, despite this last one is much more accurate. This fact indicates that the scoring function as presented in Sect. \ref{scoring-function-tuning.} is no longer appropiate for the problem when releasing the constraint of exploring a predefined small cavity.
 
 
 

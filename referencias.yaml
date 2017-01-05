@@ -450,12 +450,29 @@ references:
   language: es-ES
 
 - id: atb16
-  type: webpage
-  URL: https://atb.uq.edu.au/index.py?tab=about
+  type: article-journal
+  family: Malde
+  given: A.K.
+  family: Zuo
+  given: L.
+  family: Breeze
+  given: M.
+  family: Stroet
+  given: M.
+  family: Poger
+  given: D.
+  family: Nair
+  given: P.C.
+  family: Oostenbrink
+  given: C.
+  family: Mark
+  given: A.E.
   accessed:
     date-parts:
-    - - 2016
-  title: 'About ATB'
+    - - 2011
+  title: 'An Automated force field Topology Builder (ATB) and repository: version 1.0.'
+  container: 'Journal of Chemical Theory and Computation'
+  
 
 - id: itp15
   type: webpage

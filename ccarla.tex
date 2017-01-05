@@ -112,15 +112,15 @@ conformations.
 Specialized docking prediction algorithms can be used to face this
 problem. Any such algorithm would focus on finding the protein-ligand
 bound conformation with a minimum free energy, and do so in a computable
-time. This is relevant given the nature of the experiment; there is an
-infinity of posible docking conformations.
+time. This is relevant given the nature of the experiment; the amount of
+posible docking conformations is uncountable.
 
 The first molecular docking prediction systems used the Fast Fourier
 Transform to achieve an efficient representation of the search space
 {[}2{]}. More recently, other systems have employed biochemical
 knowledge of the docking process to assess the predictions; these
 systems include representations of the molecules' shape and
-physiochemical information {[}3{]}.
+physicochemical information {[}3{]}.
 
 In present day, molecular docking is usually approached as an
 optimization problem. Parting from the molecular structure of two
@@ -171,7 +171,7 @@ structures of the molecules to be docked, along with a topology file
 required by the GROMACS to compute the free energy.
 
 The problem is encoded then as a five-value floating precision array, as
-mentioned before. A typical Python installation uses floating precision
+described before. A typical Python installation uses floating precision
 of 53 bits, which would give a total of
 \((2^{53})^6 \approx 5.34 \cdot 10^{95}\) posible combinations. This
 high precision permits to explore practically all of the search space,
@@ -192,15 +192,9 @@ cavities.}\label{limiting-exploration-to-preidentified-cavities.}
 The prediction system was initially developed aiming for a more limited
 search, in which a set of previously identified cavities of the protein
 is given as an input. The format of the input file is as stablished by
-external binding site prediction tool LISE {[}9{]}. Both the execution
-time and the accuracy of the results are dramatically better in this
-implementation, allowing for quick assessments when performing in a drug
-screening kind of scenario, given that the target protein structure has
-to be previously processed by LISE or otherwise analyzed.
-
-This version of the system is throughly documented in the full report
-{[}10{]}, although the current focus of development is around an
-autonomous free search.
+external binding site prediction tool LISE {[}9{]}. This version of the
+system is throughly documented in the full report {[}10{]}, although the
+current focus of development is around an autonomous free search.
 
 \subsubsection{Scoring function tuning.}\label{scoring-function-tuning.}
 
@@ -221,6 +215,21 @@ cavity, which by definition from LISE is of an exponential order. This
 parameter is set to 1 on the free search implementation where there is
 no concept of cavities.
 
+\subsubsection{Molecular dynamics.}\label{molecular-dynamics.}
+
+The physics calculations were performed using the GROMACS molecular
+dynamics package. This package emulates the physical interactions
+observed in nature through complex hundred (or thousand) parameter
+Lagrangian Mechanics equations. Given that they all provide just an
+approximation, it's key to select a force field appropiate to the
+problem at hand.
+
+During the validation of the project, most of the ligand description
+files were obtained from the Automated Topology Builder (ATB) {[}11{]},
+so the default force field on the system is a modified GROMOS54A7 as
+used by ATB. It is a good fit since it incorporates the previous
+revisions in this Any GROMACS compatible force field can be used.
+
 \subsection{Optimization algorithm: ALPS
 GA}\label{optimization-algorithm-alps-ga}
 
@@ -232,7 +241,7 @@ Layered Population Structure model was selected.
 
 ALPS was designed with the goal of reducing premature convergence and
 has shown to achieve better, more consistent results than other
-techniques. It differs from other Evollutionary Algorithm models in that
+techniques. It differs from other Evolutionary Algorithm models in that
 it segregates the population into multiple layers using a novel measure
 of age, and reduces premature convergence by introducing a new group of
 randomly generated individuals at regular intervals. This approach can
@@ -363,7 +372,7 @@ layers. Besides being used by the ALPS model, these limits influence the
 selection pressure in each layer, as detailed in Sect. \ref{selection.}.
 The available distribution schemes are: linear, polynomial, exponential
 and Fibonacci, as proposed in the literature {[}7{]}. The number of
-layer to be run \(n_{layers}\) can be seen as a derived parameter to be
+layers to be run \(n_{layers}\) can be seen as a derived parameter to be
 set accordingly to the desired age bounds and iteration hard limit
 \(\mathrm{iter}_\textrm{max}\).
 
@@ -372,7 +381,7 @@ is heavily dependent on the population size \(\mu\), but so is the
 computation time. On the other hand, the remaining standard GA
 parameters, mutation rate \(\mathrm{rate}_\mathrm{mutation}\) and
 crossover ratio \(\mathrm{rate}_\mathrm{mutation}\) tend to have more
-defined values for problems like the present one.
+standard values for the problem at hand.
 
 There is a complex interaction between this concepts in the algorithm
 and the probability of finding the global optimum relies on fitting the
@@ -387,7 +396,7 @@ pressure or elitism by simply varying the tournament size. A varying
 pressure is used in each layer to generate greater variety in the first
 layers and a more elitist selection as approaching to the last one.
 
-From the literature {[}11{]}, once the best possible solution exists in
+From the literature {[}12{]}, once the best possible solution exists in
 the population of a GA with tournament selection, a method for
 calculating the takeover time is known. This is the number of iterations
 needed for the best solution to take over the entire population,
@@ -476,7 +485,7 @@ limitation on threaded applications due to its Global Interpreter Lock
 (GIL). The GIL prevents execution of Python bytecode by several threads
 at once, since CPython's memory management is not thread-safe. I/O
 operations block and can be effectively parallelized on threaded
-applications and is the main use of such approach. {[}12{]}
+applications and is the main use of such approach. {[}13{]}
 
 The main workaround to exploit muli-core systems with Python consists in
 using multiple processes as opposed to threads; using the
@@ -489,7 +498,7 @@ Other alternative, and the one used in the present project is to use
 Python to run specialized and fast extensions or external programs that
 can be executed parallelly outside the Python interpreter. The internal
 representation of the atomic structures is handled with the
-Bioinformatics package \texttt{Biopython} {[}13{]}, which in turn uses
+Bioinformatics package \texttt{Biopython} {[}14{]}, which in turn uses
 C/Fortran scientific computing extension \texttt{NumPy}. Also, as
 mentioned in Sect. \ref{methodology}, for each GA fitness evaluation,
 the proposed atomic structure is outputted as a file for the software
@@ -512,7 +521,7 @@ a set of four well studied cases on the aided search implementation. The
 free search version was tested only with one of the test cases, ``The
 Geometry of the Reactive Site and of the Peptide Groups in Trypsin,
 Trypsinogen and its Complexes with Inhibitors'', which is available in
-the Protein Data Bank with the identifier 3PTB {[}14{]}. Both the
+the Protein Data Bank with the identifier 3PTB {[}15{]}. Both the
 presented software and an equivalent secuential implementation were
 executed in an 8 core desktop PC running Windows 10 Pro with a native
 GROMACS installation.
@@ -663,11 +672,9 @@ It is notable that the prediction for this test case did not produce the
 expected outcome. Furthermore the scores for the free search show lower
 values than for the aided search, despite this last one is much more
 accurate. This fact indicates that the scoring function as presented in
-Sect. \ref{scoring-function-tuning} is no longer appropiate for the
+Sect. \ref{scoring-function-tuning.} is no longer appropiate for the
 problem when releasing the constraint of exploring a predefined small
 cavity.
-
-\newpage
 
 \section{Conclusion}\label{conclusion}
 
@@ -746,19 +753,22 @@ J. L. Rosas-Trigueros, and R. Palma-Orozco, ``Sistema de acoplamiento
 molecular,'' Escuela Superior de Cómputo del Instituto Politécnico
 Nacional, Ciudad de México, México., 2016.
 
-{[}11{]}D. E. Goldberg and K. Deb, ``A Comparative Analysis of Selection
+{[}11{]}``An Automated force field Topology Builder (ATB) and
+repository: version 1.0.''
+
+{[}12{]}D. E. Goldberg and K. Deb, ``A Comparative Analysis of Selection
 Schemes Used in Genetic Algorithms,'' 1991.
 
-{[}12{]}``GlobalInterpreterLock.'' {[}Online{]}. Available:
+{[}13{]}``GlobalInterpreterLock.'' {[}Online{]}. Available:
 \url{https://wiki.python.org/moin/GlobalInterpreterLock}. {[}Accessed:
 10-Jul-2016{]}.
 
-{[}13{]}P. Cock, T. Antao, J. Chang, B. Bradman, C. Cox, A. Dalke, I.
+{[}14{]}P. Cock, T. Antao, J. Chang, B. Bradman, C. Cox, A. Dalke, I.
 Friedberg, T. Hamelryck, F. Kauff, B. Wilczynski, and M. Hoon,
 ``Biopython: freely available Python tools for computational molecular
 biology and bioinformatics.'' 2009.
 
-{[}14{]}``The Geometry of the Reactive Site and of the Peptide Groups in
+{[}15{]}``The Geometry of the Reactive Site and of the Peptide Groups in
 Trypsin, Trypsinogen and its Complexes with Inhibitors.'' {[}Online{]}.
 Available:
 \url{http://www.rcsb.org/pdb/explore/explore.do?structureId=3ptb}.

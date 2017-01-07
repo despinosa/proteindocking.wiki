@@ -32,7 +32,7 @@ As mentioned earlier, the scoring function to be minimized is derived from the p
 The prediction system was initially developed aiming for a more limited search, in which a set of previously identified cavities of the protein is given as an input. The format of the input file is as stablished by external binding site prediction tool LISE [[@xie12]].  This version of the system is throughly documented in the full report [[@self16]], although the current focus of development is around an autonomous free search.
 
 ### Scoring function tuning.
-In some cases, the algorithm tended to return predictions where the molecules were so far away from each other, they were no unfavorable interactions between them, thus returning very low potential energy values when the predictions were obviously unaccurate. For this reason, a penalty was introduced, which is simply added to the potential energy. It relates the distance between the molecules as follows:
+In some cases, the algorithm tended to return predictions where the molecules were so far away from each other, there were no unfavorable interactions between them, thus returning very low potential energy values when the predictions were obviously inaccurate. For this reason, a penalty was introduced, which is simply added to the potential energy. It relates the distance between the molecules as follows:
 
 \begin{equation} \label{penalty}
 \mathrm{penalty}_\mathrm{pair} = \frac{\exp (\pi s_\mathrm{pair})}{\mathrm{score}_\mathrm{cavity}},
@@ -41,9 +41,11 @@ In some cases, the algorithm tended to return predictions where the molecules we
 where $s_\mathrm{pair}$ is the distance between the pair of molecules and $\mathrm{score}_\mathrm{cavity}$ is the score assigned to the cavity, which by definition from LISE is of an exponential order. This parameter is set to 1 on the free search implementation where there is no concept of cavities.
 
 ### Molecular dynamics.
-The physics calculations were performed using the GROMACS molecular dynamics package. This package emulates the physical interactions observed in nature through complex hundred (or thousand) parameter Lagrangian Mechanics equations. Given that they all provide just an approximation, it's key to select a force field appropiate to the problem at hand.
+The physics calculations were performed using the GROMACS molecular dynamics package. This package emulates the physical interactions observed in nature through complex hundred (or thousand) parameter Lagrangian Mechanics equations. Given that they all provide just an approximation, it's key to parametrize them appropiately to the problem at hand.
 
-During the validation of the project, most of the ligand description files were obtained from the Automated Topology Builder (ATB) [[@atb16]], so the default force field on the system is a modified GROMOS54A7 as used by ATB. It is a good fit since it incorporates the previous revisions in this  Any GROMACS compatible force field can be used.
+During the validation of the software, most of the ligand description files were generated through the Automated Topology Builder (ATB) [[@atb16]]. This platform performs classical and Quanctum Mechanical calculations on PDB structure files to obtain topology description files for small molecules.
+
+The default force field on the system is a modified GROMOS54A7 as used by ATB. It is a good fit since it incorporates the previous revisions in this work and achieves improved stability on proteins, the main focus of the present project. Any GROMACS compatible force field can be used otherwise.
 
 
 ## Optimization algorithm: ALPS GA
@@ -200,7 +202,7 @@ Best score            $-9124 \:         $-9133 \:         $-9157 \:
                       \mathrm{kJ/mol}$  \mathrm{kJ/mol}$  \mathrm{kJ/mol}$
 -------------------------------------------------------------------------------
 
-Table: Performance evaluation of both versions of system against an equivalent sequential implementation. \label{performance}
+Table: Performance evaluation of both versions of the system against an equivalent sequential implementation. \label{performance}
 
 It is notable that the prediction for this test case did not produce the expected outcome. Furthermore the scores for the free search show lower values than for the aided search, despite this last one is much more accurate. This fact indicates that the scoring function as presented in Sect. \ref{scoring-function-tuning.} is no longer appropiate for the problem when releasing the constraint of exploring a predefined small cavity.
 
